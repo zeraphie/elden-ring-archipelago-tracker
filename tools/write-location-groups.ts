@@ -3,8 +3,8 @@
  *
  * Reads the Elden Ring apworld's locations.py and writes
  * src/data/checks/location-groups.ts: for each location, what a room's key
- * checks and rules depend on. That's the groups a host can exclude it by,
- * whether the apworld counts it missable, and its region, the table it's
+ * checks and rules depend on. That's the groups a host can exclude it by and
+ * DLC, whether the apworld counts it missable, and its region, the table it's
  * listed in. It mirrors the apworld's own location_groups() and the loops after
  * its tables. Run it as
  * `bun run location-groups <path to locations.py> <path to region_names.py>`.
@@ -14,7 +14,6 @@ import { $ } from "bun";
 import {
   APWORLD_LICENCE,
   callsIn,
-  listAt,
   piecesFrom,
   pythonString,
   regionOrdersFrom,
@@ -23,7 +22,6 @@ import {
 
 /** The groups a host can exclude locations by, in the apworld's own words. */
 export const EXCLUDABLE_GROUPS = [
-  "DLC",
   "Hidden",
   "Rise",
   "Blizzard",
@@ -31,7 +29,14 @@ export const EXCLUDABLE_GROUPS = [
   "Furnace Golem",
   "Out of the Way",
   "Drop",
+  "Final Boss",
   "Dungeon",
+  "Cave",
+  "Tunnel",
+  "Grave",
+  "Catacombs",
+  "Gaol",
+  "Forge",
   "Post Leyndell",
 ] as const;
 
@@ -52,11 +57,37 @@ const OUTPUT = "src/data/checks/location-groups.ts";
 const CAPITAL = "Leyndell, Royal Capital";
 // The DLC's merchants at the Roundtable, valued as Gravesite Plain.
 const ROUNDTABLE_DLC = "Roundtable Hold DLC Only";
+// Tables the apworld counts as caves and as catacombs, though their names don't say so.
+const OTHER_CAVES = ["Sellia Hideaway", "Perfumer's Grotto", "Dragon's Pit"];
+const OTHER_CATACOMBS = ["Auriza Side Tomb", "Hidden Path to the Haligtree"];
+// A grave by its name that the apworld doesn't count as a dungeon.
+const NOT_A_GRAVE = "Charo's Hidden Grave";
+// What a location's name holds when the apworld counts it a drop without its flag.
+const DROP_WORDS = ["enemy drop", "hostile npc drop", "invader drop"];
+
+// The kind of dungeon a table is by its name, as the apworld reads it; undefined for one that isn't.
+function dungeonOf(table: string): string | undefined {
+  if (table.includes("Cave") || OTHER_CAVES.includes(table)) {
+    return "Cave";
+  }
+  if (table.includes("Tunnel")) {
+    return "Tunnel";
+  }
+  if (table.includes(" Grave") && table !== NOT_A_GRAVE) {
+    return "Grave";
+  }
+  if (table.includes("Catacombs") || OTHER_CATACOMBS.includes(table)) {
+    return "Catacombs";
+  }
+  if (table.includes(" Gaol")) {
+    return "Gaol";
+  }
+  return table.includes("Ruined Forge") ? "Forge" : undefined;
+}
 
 /** Each location's facts from the apworld's locations.py and region_names.py sources, events left out. */
 export function locationFactsFrom(source: string, regionNames: string): LocationFacts[] {
   const { base: baseOrder, dlc: dlcOrder } = regionOrdersFrom(regionNames);
-  const dungeons = new Set(listAt(source, "for region in [ # dungeons").map(pythonString));
   const order = [...baseOrder, ...dlcOrder];
   // A table's place in the order, as the apworld's region_value; 0 for a table not in it.
   const valueOf = (table: string): number =>
@@ -69,14 +100,19 @@ export function locationFactsFrom(source: string, regionNames: string): Location
     const colon = entry.indexOf(":");
     const table = pythonString(entry.slice(0, colon).trim());
     const isDlcTable = dlcOrder.includes(table) || table === ROUNDTABLE_DLC;
+    // Only the tables in the region order are read for dungeons, as the apworld's loop reads them.
+    const tableDungeon = order.includes(table) ? dungeonOf(table) : undefined;
     for (const { args } of callsIn(entry, "ERLocationData")) {
       const [quoted = '""', item = "None"] = args;
       if (item === "None") {
         continue;
       }
+      const name = pythonString(quoted);
       const flags = trueKeywords(args);
       const isDlc = isDlcTable || flags.has("dlc");
+      const dungeon = flags.has("criticalpath") ? undefined : tableDungeon;
       const groups = [
+        // No longer a group a host can exclude by, but the region summary counts DLC checks by it.
         isDlc && "DLC",
         (flags.has("hidden") || flags.has("hangingpot")) && "Hidden",
         flags.has("rise") && "Rise",
@@ -84,12 +120,14 @@ export function locationFactsFrom(source: string, regionNames: string): Location
         flags.has("scarab") && !isDlc && "Scarab",
         flags.has("furnacegolem") && "Furnace Golem",
         flags.has("outoftheway") && "Out of the Way",
-        flags.has("drop") && "Drop",
-        dungeons.has(table) && !flags.has("criticalpath") && "Dungeon",
+        (flags.has("drop") || DROP_WORDS.some((words) => name.includes(words))) && "Drop",
+        (flags.has("end") || flags.has("dlc_end")) && "Final Boss",
+        dungeon !== undefined && "Dungeon",
+        dungeon ?? false,
         isPostLeyndell(valueOf(table)) && "Post Leyndell",
       ].filter((group): group is string => group !== false);
       facts.push({
-        name: pythonString(quoted),
+        name,
         groups,
         isMissable: flags.has("missable") || flags.has("exclusive") || table === CAPITAL,
         isDlc,
@@ -97,6 +135,11 @@ export function locationFactsFrom(source: string, regionNames: string): Location
         table,
       });
     }
+  }
+  if (!facts.some((fact) => fact.groups.includes("Dungeon"))) {
+    throw new Error(
+      `Found no dungeon among ${facts.length} locations, expected caves, tunnels, graves and the rest by their tables' names in the region order: is this the apworld's locations.py, with its region_names.py?`
+    );
   }
   return facts;
 }
@@ -117,7 +160,7 @@ export function locationGroupsModule(facts: readonly LocationFacts[]): string {
 
 /** What a room's key checks and rules need to know of a location. */
 export interface LocationGroups {
-  /** The groups a host can exclude it by. */
+  /** The groups a host can exclude it by, and DLC. */
   readonly groups: readonly string[];
   /** Whether the apworld counts it missable, which keeps it out of the priority set. */
   readonly isMissable?: true;
