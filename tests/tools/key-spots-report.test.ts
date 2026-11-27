@@ -58,6 +58,12 @@ describe("priorityGroupsOf", () => {
     ]);
   });
 
+  test("a Revered Spirit Ash an enemy drops is Revered", () => {
+    expect(priorityGroupsOf(fact("GP/A: Item - x", ["enemyrevered"]), NO_BOSSES)).toEqual([
+      "Revered",
+    ]);
+  });
+
   test("a missable key item isn't a Key Item", () => {
     expect(
       priorityGroupsOf(fact("LG/A: Item - x", ["keyitem"], { isMissable: true }), NO_BOSSES)

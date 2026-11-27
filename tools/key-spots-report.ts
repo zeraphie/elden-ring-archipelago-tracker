@@ -37,7 +37,7 @@ export function priorityGroupsOf(fact: LocationFacts, bossDrops: ReadonlySet<str
     flags.has("seedtree") && "Seedtree",
     flags.has("basin") && "Basin",
     (flags.has("fragment") || flags.has("enemyfragment")) && "Fragment",
-    flags.has("revered") && "Revered",
+    (flags.has("revered") || flags.has("enemyrevered")) && "Revered",
     flags.has("spiritspring_stone") && "Spiritspring Stones",
     flags.has("horn") && "Horns",
     flags.has("forgereward") && "Forge Reward",
