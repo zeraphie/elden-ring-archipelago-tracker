@@ -52,7 +52,7 @@ here first, then search the source, then write.
 - `possibleKeySpots()`: Every location a host can make a key check: in a priority group, and not missable, in the apworld's order.
 - `unnamedSpots()`: The spots with no full name yet, by the region each is listed under, in the order given.
 - `possibleKeySpotsModule()`: The source of tests/fixtures/possible-key-spots.ts for these spots.
-- `POSSIBLE_KEY_SPOTS`: Every location a host can make a key check, by Archipelago name: those in the 21 priority groups, missable spots left out.
+- `POSSIBLE_KEY_SPOTS`: Every location a host can make a key check, by Archipelago name: those in the 25 priority groups, missable spots left out.
 
 **tools/place-names-report.ts**
 - `PlaceUse`: A place key the apworld uses, how many location names use it, and the region it's listed under.

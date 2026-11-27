@@ -64,6 +64,20 @@ describe("priorityGroupsOf", () => {
     ).toEqual([]);
   });
 
+  test("a finger ruin's horn is in Horns, and a forge's reward in Forge Reward", () => {
+    expect(priorityGroupsOf(fact("FRD: Item - x", ["horn"]), NO_BOSSES)).toEqual(["Horns"]);
+    expect(priorityGroupsOf(fact("GP/A: Item - x", ["forgereward"]), NO_BOSSES)).toEqual([
+      "Forge Reward",
+    ]);
+  });
+
+  test("a painting is a Painting, the DLC's a DLC Painting", () => {
+    expect(priorityGroupsOf(fact("LG/A: Item - x", ["painting"]), NO_BOSSES)).toEqual(["Painting"]);
+    expect(
+      priorityGroupsOf(fact("GP/A: Item - x", ["painting"], { isDlc: true }), NO_BOSSES)
+    ).toEqual(["DLC Painting"]);
+  });
+
   test("a shop that isn't a progression shop is in no group", () => {
     expect(priorityGroupsOf(fact("LG/(WR): Item - Sellen Shop", ["shop"]), NO_BOSSES)).toEqual([]);
   });

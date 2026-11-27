@@ -2,7 +2,7 @@
  * ─ Key spots report ─
  *
  * Every location a host can make a key check, read from the Elden Ring
- * apworld's locations.py and bosses.py: those in the 21 groups its
+ * apworld's locations.py and bosses.py: those in the 25 groups its
  * priority_location_groups option documents, missable spots left out. It
  * writes them to tests/fixtures/possible-key-spots.ts, then lists those with
  * no full name yet in src/data/names/key-spots.ts, by region. Run it as
@@ -39,6 +39,9 @@ export function priorityGroupsOf(fact: LocationFacts, bossDrops: ReadonlySet<str
     (flags.has("fragment") || flags.has("enemyfragment")) && "Fragment",
     flags.has("revered") && "Revered",
     flags.has("spiritspring_stone") && "Spiritspring Stones",
+    flags.has("horn") && "Horns",
+    flags.has("forgereward") && "Forge Reward",
+    flags.has("painting") && split("Painting"),
   ].filter((group): group is string => group !== false);
 }
 
@@ -74,7 +77,7 @@ export function possibleKeySpotsModule(spots: readonly string[]): string {
 
 // Written by tools/key-spots-report.ts from the apworld's locations.py and bosses.py: run \`bun run key-spots\` again rather than editing it.
 
-/** Every location a host can make a key check, by Archipelago name: those in the 21 priority groups, missable spots left out. */
+/** Every location a host can make a key check, by Archipelago name: those in the 25 priority groups, missable spots left out. */
 export const POSSIBLE_KEY_SPOTS: readonly string[] = [
 ${spots.map((spot) => `  ${JSON.stringify(spot)},`).join("\n")}
 ];
