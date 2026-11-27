@@ -22,8 +22,11 @@ export interface RegionSource {
 }
 
 const OUTPUT = "src/data/rules/regions/region-connections.ts";
-const BASE_BLOCK = "if self.base_enabled:";
-const DLC_BLOCK = "if self.options.enable_dlc:";
+// The blocks of create_regions that hold each half's connections. Two of the base game's,
+// Limgrave to Deeproot Depths and to Volcano Manor, stand only with the entrance rules
+// the apworld's set_rules puts on them, so the rules have to carry those as well.
+const BASE_BLOCK = "if self.base_enabled or self.options.add_base_items:";
+const DLC_BLOCK = "if self.dlc_enabled or self.options.add_dlc_items and self.options.enable_dlc:";
 // The connections under other conditions, which region-graph.ts ports by hand.
 const BY_HAND = new Set([
   "Gravesite Plain > Roundtable Hold DLC Only",
