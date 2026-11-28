@@ -52,9 +52,9 @@ describe("worldRules", () => {
   });
 
   test("a region with one rule keeps it as it is", () => {
-    expect(rulesOf(IZZY).entrances.get("Stormveil Castle")).toEqual({
+    expect(rulesOf(IZZY).entrances.get("Raya Lucaria Academy")).toEqual({
       kind: "item",
-      item: "Rusty Key",
+      item: "Academy Glintstone Key",
     });
   });
 

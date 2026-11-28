@@ -1,4 +1,4 @@
-/*! The region graph follows the Elden Ring apworld 0.1.4's create_regions, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! The region graph follows the Elden Ring apworld 0.2.0's create_regions, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 /**
  * ─ Region graph ─
@@ -21,9 +21,14 @@ import {
 export interface RegionGraphOptions {
   /** 0 for region lock. */
   readonly world_logic: number;
+  /** On whenever add_dlc_items is too, as the apworld turns it on before slot_data is written. */
   readonly enable_dlc: number | boolean;
-  /** 0 for the base game first, 1 for the DLC alone, 2 for both from the DLC. */
+  /** A toggle: on to start in the DLC. */
   readonly dlc_start: number;
+  /** On to keep the base game's regions and items on a DLC start. */
+  readonly add_base_items: number | boolean;
+  /** On to put the DLC's items in without a DLC start, its regions there but its locations excluded. */
+  readonly add_dlc_items: number | boolean;
   /** When Mohgwyn Palace opens: 0 from the start, 1 from Altus, 2 from the Snowfield. */
   readonly dlc_timing: number;
   /** 3 or more leaves missable spots unrandomized. */
@@ -49,28 +54,32 @@ const UNRANDOMIZED = 3;
 
 /** The region graph create_regions builds for these options. */
 export function regionGraph(options: RegionGraphOptions): RegionGraph {
-  const isDlcOn = Boolean(options.enable_dlc);
-  const startsInDlc = isDlcOn && options.dlc_start !== 0;
+  const isBase = isBaseOn(options);
+  // The base game's regions, and the DLC's, are made and joined under these two conditions.
+  const hasBaseRegions = isBase || Boolean(options.add_base_items);
+  const hasDlcRegions = isDlcOn(options) || Boolean(options.add_dlc_items);
   const regions = new Set<string>([
-    ...(isBaseOn(options) ? BASE_REGIONS : [DLC_ONLY_ROUNDTABLE]),
-    ...(isDlcOn ? DLC_REGIONS : []),
+    ...(hasBaseRegions ? BASE_REGIONS : [DLC_ONLY_ROUNDTABLE]),
+    ...(hasDlcRegions ? DLC_REGIONS : []),
   ]);
   const connections: (readonly [string, string])[] = [];
-  if (startsInDlc) {
+  if (isBase) {
+    connections.push(["Limgrave", "Roundtable Hold"]);
+  } else {
     connections.push([
       "Gravesite Plain",
-      options.dlc_start === 1 ? DLC_ONLY_ROUNDTABLE : "Roundtable Hold",
+      options.add_base_items ? "Roundtable Hold" : DLC_ONLY_ROUNDTABLE,
     ]);
-  } else {
-    connections.push(["Limgrave", "Roundtable Hold"]);
   }
-  if (isBaseOn(options)) {
-    connections.push(...BASE_CONNECTIONS, [mohgwynFrom(options), "Mohgwyn Palace"]);
+  if (hasBaseRegions) {
+    // With the base game off, its regions kept for its items, Mohgwyn opens from the Snowfield.
+    const mohgwyn = isBase ? mohgwynFrom(options) : "Consecrated Snowfield";
+    connections.push(...BASE_CONNECTIONS, [mohgwyn, "Mohgwyn Palace"]);
   }
-  if (isDlcOn) {
-    if (options.dlc_start === 0) {
+  if (hasDlcRegions) {
+    if (isBase) {
       connections.push(["Mohgwyn Palace", "Gravesite Plain"]);
-    } else if (options.dlc_start === 2) {
+    } else if (options.add_base_items) {
       connections.push(["Gravesite Plain", "Limgrave"]);
     }
     connections.push(...DLC_CONNECTIONS);
@@ -79,7 +88,7 @@ export function regionGraph(options: RegionGraphOptions): RegionGraph {
   for (const [from, to] of connections) {
     exits.set(from, [...(exits.get(from) ?? []), to]);
   }
-  return { start: startsInDlc ? "Gravesite Plain" : "Limgrave", regions, exits };
+  return { start: isBase ? "Limgrave" : "Gravesite Plain", regions, exits };
 }
 
 // Where Mohgwyn Palace is entered from: the Snowfield once the DLC's timing
@@ -92,9 +101,21 @@ function mohgwynFrom(options: RegionGraphOptions): string {
   return options.dlc_timing === 1 ? "Altus Plateau" : "Limgrave";
 }
 
-/** Whether a room has the base game: all but a run of the DLC alone, as the apworld's base_enabled says. */
+/** Whether a room's DLC is on, as the apworld's dlc_enabled says: its items added without a DLC start leave it off. */
+export function isDlcOn(
+  options: Pick<RegionGraphOptions, "enable_dlc" | "dlc_start" | "add_dlc_items">
+): boolean {
+  const isEnabled = Boolean(options.enable_dlc) || Boolean(options.add_dlc_items);
+  return isEnabled && !(!options.dlc_start && Boolean(options.add_dlc_items));
+}
+
+/**
+ * Whether a room has the base game, as the apworld's base_enabled says: all
+ * but a DLC start with the DLC on. On a DLC start the DLC is on whenever
+ * enable_dlc is, as slot_data's enable_dlc already counts add_dlc_items.
+ */
 export function isBaseOn(options: Pick<RegionGraphOptions, "enable_dlc" | "dlc_start">): boolean {
-  return !(options.dlc_start === 1 && Boolean(options.enable_dlc));
+  return !(Boolean(options.dlc_start) && Boolean(options.enable_dlc));
 }
 
 /**
@@ -112,10 +133,12 @@ export function isPurebloodMedalRandomized(options: RegionGraphOptions): boolean
   );
 }
 
-// The apworld's is_important for the medal: it opens Mohgwyn on the way to the DLC.
+// The apworld's is_important for the medal: a progression item, unless a DLC
+// start with the base game's items makes every base game item filler.
 function isPurebloodMedalImportant(options: RegionGraphOptions): boolean {
-  return (
+  return !(
     Boolean(options.enable_dlc) &&
-    (options.world_logic === 0 || (options.dlc_timing !== 2 && options.dlc_start !== 1))
+    Boolean(options.dlc_start) &&
+    Boolean(options.add_base_items)
   );
 }

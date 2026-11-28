@@ -1,4 +1,4 @@
-/*! Key spots' names are built on the Elden Ring apworld 0.1.4's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Key spots' names are built on the Elden Ring apworld 0.2.0's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 import type { KeySpot } from "../../key-spots.js";
 import { placeName } from "../../place-names.js";
@@ -17,7 +17,7 @@ export const LIURNIA_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     },
   ],
   [
-    "LL/RVV: Golden Seed - seedtree to SW ",
+    "LL/RVV: Golden Seed - seedtree to SW",
     { place: "South west of Ravine-Veiled Village", encounter: "Golden Seed tree" },
   ],
   ["LL/(CIr): Sacred Tear - at statue", { place: "Church of Irith", encounter: "Sacred Tear" }],
@@ -290,6 +290,10 @@ export const LIURNIA_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "LL/(HLT): Glintstone Craftsman's Cookbook [3] - in chest second floor",
     { place: `${placeName("LL/(HLT)")}, second floor`, encounter: "Chest" },
+  ],
+  [
+    'LL/(AS): "Resurrection" Painting - painting',
+    { place: "Liurnia Artist's Shack", encounter: "Resurrection Painting" },
   ],
   [
     "LL/GLD: Somber Smithing Stone [3] - scarab to NW",

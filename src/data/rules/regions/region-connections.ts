@@ -1,4 +1,4 @@
-/*! Regions and connections from the Elden Ring apworld 0.1.4's create_regions and region orders, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Regions and connections from the Elden Ring apworld 0.2.0's create_regions and region orders, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 // Written by tools/write-region-graph.ts from the apworld's __init__.py and region_names.py: run `bun run region-graph` again rather than editing it.
 
@@ -173,6 +173,8 @@ export const DLC_REGIONS: readonly string[] = [
 
 /** The base game's connections that hold whenever it's on, as [from, to]. */
 export const BASE_CONNECTIONS: readonly (readonly [string, string])[] = [
+  ["Limgrave", "Deeproot Depths"],
+  ["Limgrave", "Volcano Manor"],
   ["Limgrave", "Fringefolk Hero's Grave"],
   ["Limgrave", "Stormhill"],
   ["Limgrave", "Coastal Cave"],
@@ -234,7 +236,6 @@ export const BASE_CONNECTIONS: readonly (readonly [string, string])[] = [
   ["Wailing Dunes", "War-Dead Catacombs"],
   ["Limgrave", "Nokron, Eternal City Start"],
   ["Nokron, Eternal City Start", "Nokron, Eternal City"],
-  ["Nokron, Eternal City", "Deeproot Depths"],
   ["Deeproot Depths", "Deeproot Depths Boss"],
   ["Deeproot Depths", "Ainsel River Main"],
   ["Ainsel River Main", "Lake of Rot"],
@@ -253,9 +254,8 @@ export const BASE_CONNECTIONS: readonly (readonly [string, string])[] = [
   ["Mt. Gelmir", "Volcano Cave"],
   ["Mt. Gelmir", "Volcano Manor Entrance"],
   ["Volcano Manor Entrance", "Volcano Manor Drawing Room"],
-  ["Volcano Manor Drawing Room", "Volcano Manor"],
   ["Volcano Manor", "Volcano Manor Upper"],
-  ["Raya Lucaria Academy Main", "Volcano Manor Dungeon"],
+  ["Volcano Manor", "Volcano Manor Dungeon"],
   ["Altus Plateau", "Capital Outskirts"],
   ["Capital Outskirts", "Auriza Hero's Grave"],
   ["Capital Outskirts", "Auriza Side Tomb"],

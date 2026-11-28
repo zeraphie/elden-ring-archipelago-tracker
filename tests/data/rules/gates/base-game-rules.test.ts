@@ -14,6 +14,8 @@ import {
 } from "../../../fixtures/rooms.js";
 
 const IZZY: Options = PRESETS["Early legacy dungeons"];
+// Izzy's preset has the DLC's items without the DLC; these tests want the DLC itself on, after the base game.
+const IZZY_WITH_DLC: Options = { ...IZZY, add_dlc_items: 0 };
 const DEFAULT: Options = PRESETS.Default;
 // Izzy's way to Altus: region lock, with early legacy dungeons on.
 const TO_ALTUS = [
@@ -91,7 +93,8 @@ describe("the base game's rules, on Izzy's preset", () => {
   });
 
   test("the Erdtree takes no great runes", () => {
-    expect(rulesOf(IZZY).entrances.has("Erdtree")).toBe(false);
+    // Without enemy rando, whose boss gate the Erdtree has too.
+    expect(rulesOf({ ...IZZY, enemy_rando: 0 }).entrances.has("Erdtree")).toBe(false);
   });
 
   test("Altus's imp statues take 25 keys and Caelid's 28, each counting those before it", () => {
@@ -142,12 +145,13 @@ describe("the base game's rules, on other presets and options", () => {
     );
   });
 
-  test("[Long]'s Mountaintops take four great runes in place of the medallion, and its Erdtree seven", () => {
-    const long: Options = PRESETS["[Long]"];
-    expect(needsFor("Mountaintops of the Giants", long, "Rold Medallion")).toEqual(
+  test("[Medium]'s Mountaintops take four great runes in place of the medallion, and its Erdtree seven", () => {
+    // Without enemy rando, whose boss gate the Erdtree has too.
+    const medium: Options = { ...PRESETS["[Medium]"], enemy_rando: 0 };
+    expect(needsFor("Mountaintops of the Giants", medium, "Rold Medallion")).toEqual(
       count("Great Runes", 0, 4)
     );
-    expect(needsFor("Erdtree", long)).toEqual(count("Great Runes", 0, 7));
+    expect(needsFor("Erdtree", medium)).toEqual(count("Great Runes", 0, 7));
   });
 
   test("Default's side dungeons take their region's master key, not Stonesword Keys", () => {
@@ -207,7 +211,8 @@ describe("the option rules", () => {
     expect(
       needsFor(
         "Leyndell, Ashen Capital",
-        { ...DEFAULT, smithing_bell_bearing_option: 2 },
+        // Without enemy rando, whose boss gate the Ashen Capital has too.
+        { ...DEFAULT, smithing_bell_bearing_option: 2, enemy_rando: 0 },
         "Ashen Lock"
       )
     ).toBeUndefined();
@@ -222,8 +227,10 @@ describe("the option rules", () => {
   });
 
   test("with Mohgwyn open from the Snowfield, the DLC also takes the Rold Medallion", () => {
-    expect(needsFor("Mohgwyn Palace", IZZY, "Mohgwyn Lock")).toEqual(area("Consecrated Snowfield"));
-    expect(needsFor("Gravesite Plain", IZZY, "Gravesite Lock")).toEqual(
+    expect(needsFor("Mohgwyn Palace", IZZY_WITH_DLC, "Mohgwyn Lock")).toEqual(
+      area("Consecrated Snowfield")
+    );
+    expect(needsFor("Gravesite Plain", IZZY_WITH_DLC, "Gravesite Lock")).toEqual(
       all(item("Rold Medallion"), area("Wailing Dunes"))
     );
   });
@@ -259,10 +266,75 @@ describe("the option rules", () => {
   });
 
   test("when the medal stays where it is, Mohgwyn takes the Snowfield, and the DLC Wailing Dunes", () => {
-    const fixed: Options = { ...IZZY, missable_location_behavior: 3 };
+    const fixed: Options = { ...IZZY_WITH_DLC, missable_location_behavior: 3 };
     expect(needsFor("Mohgwyn Palace", fixed, "Mohgwyn Lock")).toEqual(
       area("Consecrated Snowfield")
     );
     expect(needsFor("Gravesite Plain", fixed, "Gravesite Lock")).toEqual(area("Wailing Dunes"));
+  });
+
+  test("without the DLC, and with the medal where it is, Mohgwyn takes the Snowfield", () => {
+    const fixed: Options = { ...PRESETS["[Medium]"], missable_location_behavior: 3 };
+    expect(needsFor("Mohgwyn Palace", fixed, "Mohgwyn Lock")).toEqual(
+      area("Consecrated Snowfield")
+    );
+  });
+
+  test("with the DLC's items alone, as in Izzy's preset, Mohgwyn takes the medal or the Snowfield and the DLC asks for nothing", () => {
+    expect(needsFor("Mohgwyn Palace", IZZY, "Mohgwyn Lock")).toEqual(
+      any(item("Pureblood Knight's Medal"), area("Consecrated Snowfield"))
+    );
+    expect(rulesOf(IZZY).entrances.has("Gravesite Plain")).toBe(false);
+  });
+});
+
+describe("the base game's ways in that apworld 0.2.0 changed", () => {
+  // Without early legacy dungeons, Altus doesn't need Raya Lucaria's key.
+  const later: Options = { ...IZZY, early_legacy_dungeons: 0 };
+  const toManor = ["Liurnia Lock", "Dectus Medallion (Left)", "Dectus Medallion (Right)"];
+  toManor.push("Mt. Gelmir Lock", "Volcano Lock");
+
+  test("Volcano Manor takes the Drawing-Room Key from Mt. Gelmir, or Raya Lucaria's side", () => {
+    expect(needsFor("Volcano Manor", later, ...toManor)).toEqual(
+      any(item("Drawing-Room Key"), area("Raya Lucaria Academy Main"))
+    );
+  });
+
+  test("with deathless on, Volcano Manor takes the Drawing-Room Key alone, as Raya's way in takes a death", () => {
+    const deathless: Options = { ...later, deathless: 1 };
+    expect(opens("Volcano Manor", deathless, ...toManor, "Academy Glintstone Key")).toBe(false);
+    expect(opens("Volcano Manor", deathless, ...toManor, "Drawing-Room Key")).toBe(true);
+    expect(needsFor("Volcano Manor", deathless, ...toManor)).toEqual(item("Drawing-Room Key"));
+  });
+
+  test("the manor's dungeon opens from the manor, with nothing of its own beyond its lock", () => {
+    expect(needsFor("Volcano Manor Dungeon", later, ...toManor)).toBeUndefined();
+  });
+
+  test("Deeproot Depths takes Nokron or the Shunning-Grounds", () => {
+    // Without enemy rando, whose boss gate Deeproot has too.
+    expect(needsFor("Deeproot Depths", { ...IZZY, enemy_rando: 0 }, "Deeproot Lock")).toEqual(
+      any(area("Nokron, Eternal City"), area("Subterranean Shunning-Grounds"))
+    );
+  });
+
+  test("under soft logic, Dragonbarrow waits for the capital", () => {
+    expect(needsFor("Dragonbarrow", IZZY)).toEqual(area("Leyndell, Royal Capital"));
+    expect(rulesOf({ ...IZZY, soft_logic: 0 }).entrances.has("Dragonbarrow")).toBe(false);
+  });
+
+  test("the Great-Jar takes twelve Stonesword Keys, or Siofra's master key, and Siofra River", () => {
+    expect(needsFor("Great-Jar", IZZY, "Siofra Lock")).toEqual(
+      count("Stonesword Keys in logic", 0, 12)
+    );
+    expect(needsFor("Great-Jar", { ...IZZY, use_master_key: 1 })).toEqual(
+      all(item("Siofra Master Key"), area("Siofra River"))
+    );
+  });
+
+  test("with the base game off, its rules hold nowhere, though a DLC start keeps its regions for its items", () => {
+    const fromDlc: Options = { ...IZZY_WITH_DLC, dlc_start: 1, add_base_items: 1 };
+    expect(rulesOf(fromDlc).entrances.has("Stormveil Castle")).toBe(false);
+    expect(rulesOf(fromDlc).entrances.has("Fringefolk Hero's Grave")).toBe(false);
   });
 });

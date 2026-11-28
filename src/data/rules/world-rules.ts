@@ -17,7 +17,7 @@ import {
 import { dlcEntrances, type DlcRuleOptions } from "./gates/dlc-rules.js";
 import { regionOf } from "./regions/location-region.js";
 import type { WorldRules } from "./reachability.js";
-import { REGION_LOCK_ENTRANCES, REGION_LOCK_LOCATIONS } from "./gates/region-locks.js";
+import { regionLockEntrances, regionLockLocations } from "./gates/region-locks.js";
 import type { Rule } from "./rules.js";
 
 /** The options a room's rules read, with the apworld's names. */
@@ -30,12 +30,12 @@ export type WorldRuleOptions = BaseGameRuleOptions & DlcRuleOptions & BossGateOp
 export function worldRules(options: WorldRuleOptions, forced: ForcedBosses = {}): WorldRules {
   return {
     entrances: joined([
-      ...REGION_LOCK_ENTRANCES,
+      ...regionLockEntrances(options),
       ...baseGameEntrances(options),
       ...dlcEntrances(options),
       ...bossGateEntrances(options),
     ]),
-    locations: joined([...REGION_LOCK_LOCATIONS, ...bossGateLocations(options, forced)]),
+    locations: joined([...regionLockLocations(options), ...bossGateLocations(options, forced)]),
     regionOf,
   };
 }

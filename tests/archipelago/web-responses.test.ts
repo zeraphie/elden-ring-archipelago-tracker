@@ -48,7 +48,7 @@ describe("readRoomStatus", () => {
 describe("readStaticTracker", () => {
   test("reads each game's checksum, and each slot's game and location count", () => {
     const tracker = readStaticTracker(fixture.static_tracker);
-    expect(tracker.checksums.get("EldenRing")).toBe("aa7fdd7568d86f91512f039e1b5e2a7228a61f7a");
+    expect(tracker.checksums.get("EldenRing")).toBe("9436636d90b7160542603fa065d3068ad97b8edc");
     expect(tracker.games).toEqual([{ team: 0, player: 1, game: "EldenRing" }]);
     expect(tracker.totals).toEqual([{ team: 0, player: 1, total: 3765 }]);
     expect(tracker.groups).toEqual([]);
@@ -72,7 +72,7 @@ describe("readSlotData", () => {
     const [slot] = readSlotData(fixture.slot_data_tracker);
     expect(slot?.player).toBe(1);
     expect(slot?.slotData.slot).toBe("Tarnished");
-    expect(slot?.slotData.versions).toBe(">=0.1 <0.2");
+    expect(slot?.slotData.versions).toBe(">=0.1.4 <0.3");
   });
 });
 
@@ -81,7 +81,7 @@ describe("readTracker", () => {
 
   test("names an item's fields, a starting item coming from location -1 and the server", () => {
     expect(tracker.itemsReceived[0]?.items[0]).toEqual({
-      item: 72080,
+      item: 72081,
       location: -1,
       player: 0,
       flags: 0,

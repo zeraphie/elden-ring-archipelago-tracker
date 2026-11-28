@@ -68,7 +68,7 @@ export function demoRoomFrom(multidata: unknown, locations: readonly string[]): 
 
 /** The source of src/demo/room-data.ts for this room. */
 export function demoRoomModule({ options, locations, goal, checks }: DemoRoom): string {
-  return `/*! A test seed's options and checks, generated on the Elden Ring apworld 0.1.4 and never played. Its location names are the apworld's, ${APWORLD_LICENCE} */
+  return `/*! A test seed's options and checks, generated on the Elden Ring apworld 0.2.0 and never played. Its location names are the apworld's, ${APWORLD_LICENCE} */
 
 // Written by tools/write-demo-room.ts from the seed's multidata: run \`bun run demo-room\` again rather than editing it.
 

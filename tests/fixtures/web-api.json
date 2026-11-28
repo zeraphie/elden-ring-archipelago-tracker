@@ -1,5 +1,5 @@
 {
-  "about": "The live room's web API answers, from Archipelago 0.6.8 on archipelago.gg, with its tracker id, slot name and seed replaced and long lists cut short.",
+  "about": "The live room's web API answers, from Archipelago 0.6.8 on archipelago.gg, with its tracker id, slot name and seed replaced, its Elden Ring ids, checksum and versions moved to the apworld 0.2.0's, and long lists cut short.",
   "room_status": {
     "downloads": [],
     "last_activity": "Thu, 22 Oct 2026 20:39:03 GMT",
@@ -15,7 +15,7 @@
         "version": 0
       },
       "EldenRing": {
-        "checksum": "aa7fdd7568d86f91512f039e1b5e2a7228a61f7a",
+        "checksum": "9436636d90b7160542603fa065d3068ad97b8edc",
         "version": 0
       }
     },
@@ -36,7 +36,7 @@
     ]
   },
   "datapackage": {
-    "checksum": "aa7fdd7568d86f91512f039e1b5e2a7228a61f7a",
+    "checksum": "9436636d90b7160542603fa065d3068ad97b8edc",
     "item_name_groups": {
       "Great Runes": [
         "Godrick's Great Rune",
@@ -50,13 +50,13 @@
     },
     "item_name_to_id": {
       "\"Champion's Song\" Painting": 70691,
-      "\"Domain of Dragons\" Painting": 71844,
+      "\"Domain of Dragons\" Painting": 71848,
       "\"Flightless Bird\" Painting": 70694
     },
     "location_name_to_id": {
-      "(VM)/RLA: Smoldering Butterfly x5 - to E after warp": 7002571,
-      "(VM)/SIC: Inquisitor's Girandole - boss drop, from RLA warp": 7002570,
-      "(VM)/SIC: Inquisitor's Girandole - boss drop, from RLA warp, extra item 1": 8007590
+      "(VM)/RLA: Smoldering Butterfly x5 - to E after warp": 7002569,
+      "(VM)/SIC: Inquisitor's Girandole - boss drop, from RLA warp": 7002568,
+      "(VM)/SIC: Inquisitor's Girandole - boss drop, from RLA warp, extra item 1": 8007587
     },
     "location_name_groups": {}
   },
@@ -65,7 +65,7 @@
       "player": 1,
       "slot_data": {
         "goal": [11000850, 11000800],
-        "versions": ">=0.1 <0.2",
+        "versions": ">=0.1.4 <0.3",
         "slot": "Tarnished",
         "seed": "00000000000000000000",
         "options": {
@@ -96,8 +96,8 @@
         "team": 0,
         "player": 1,
         "items": [
-          [72080, -1, 0, 0],
-          [71400, -1, 0, 0],
+          [72081, -1, 0, 0],
+          [71401, -1, 0, 0],
           [69042, -1, 0, 0]
         ]
       }

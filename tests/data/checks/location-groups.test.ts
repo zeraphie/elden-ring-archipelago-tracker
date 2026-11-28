@@ -1,16 +1,24 @@
 import { describe, expect, test } from "bun:test";
 import { LOCATION_GROUPS } from "../../../src/data/checks/location-groups.js";
 
-// The group sizes the apworld 0.1.4's own location_groups() and the loops after its tables give.
+// The group sizes the apworld 0.2.0's own location_groups() and the loops after its tables give.
 const SIZES = {
-  DLC: 1287,
+  DLC: 1286,
   Hidden: 29,
+  Rise: 14,
   Blizzard: 29,
   Scarab: 95,
   "Furnace Golem": 16,
-  "Out of the Way": 44,
-  Drop: 7,
-  Dungeon: 642,
+  "Out of the Way": 40,
+  Drop: 384,
+  "Final Boss": 3,
+  Dungeon: 635,
+  Cave: 210,
+  Tunnel: 84,
+  Grave: 67,
+  Catacombs: 176,
+  Gaol: 66,
+  Forge: 32,
   "Post Leyndell": 867,
 };
 

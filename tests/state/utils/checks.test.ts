@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as data from "../../../src/data/elden-ring.js";
 import { regionChecksOf, searchChecks } from "../../../src/state/utils/checks.js";
-import { firstCoded, inputs, received } from "../../fixtures/slots.js";
+import { LOCATION_NAMES } from "../../fixtures/seeds.js";
+import { firstCoded, inputs, PACKAGES, received, SLOT_DATA } from "../../fixtures/slots.js";
 
 // The first Limgrave and Liurnia checks the slot_data lists.
 const LIMGRAVE = firstCoded("LG");
@@ -47,7 +48,27 @@ describe("regionChecksOf", () => {
   });
 
   test("a spot's copies come straight after it, numbered in their order", () => {
-    const { key, other } = regionChecksOf(data, inputs(), "CL");
+    // None of the 0.2.0 seeds has the generator's copies, so the room gets two of its first Caelid spot.
+    const spot = LOCATION_NAMES.get(firstCoded("CL")) ?? "";
+    const copies = new Map([
+      [9_000_001, `${spot}, extra item 1`],
+      [9_000_002, `${spot}, extra item 2`],
+    ]);
+    const [elden] = [...PACKAGES.values()];
+    const packages = new Map(
+      elden === undefined
+        ? []
+        : [["EldenRing", { ...elden, locationNames: new Map([...LOCATION_NAMES, ...copies]) }]]
+    );
+    const keys = (SLOT_DATA.locationIdsToKeys ?? {}) as Readonly<Record<string, string>>;
+    const slotData = {
+      ...SLOT_DATA,
+      locationIdsToKeys: {
+        ...keys,
+        ...Object.fromEntries([...copies.keys()].map((id) => [id, ""])),
+      },
+    };
+    const { key, other } = regionChecksOf(data, inputs({ slotData, packages }), "CL");
     for (const rows of [key, other]) {
       rows.forEach((row, i) => {
         if (row.copy !== undefined && row.copy.nth > 1) {

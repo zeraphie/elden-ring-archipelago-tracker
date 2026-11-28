@@ -7,7 +7,8 @@
  * keeps the priority spots that are in the room, can't be missed and aren't on
  * the exclude list, adds the spots generation tops up and duplicates, and adds
  * the vanilla spots an option pins a key item to.
- * Exact for a solo room; a multiworld's random trim isn't recorded anywhere.
+ * Exact for a solo room and a multiworld alike: the apworld no longer trims a
+ * multiworld's set at random.
  */
 
 import { isBaseOn } from "../rules/regions/region-graph.js";
@@ -66,12 +67,15 @@ export function prioritySpots(
     )
   );
   if (options.world_logic === 0) {
+    // The region a run starts in gets a spot when it has none: Limgrave with the
+    // base game on, Gravesite Plain with it off.
     const hasSpotIn = (region: string): boolean =>
       [...spots].some((name) => groups.get(name)?.region === region);
-    if (isBaseOn(options) && options.dlc_start === 0 && !hasSpotIn("Limgrave")) {
-      spots.add(LIMGRAVE_TOP_UP);
-    }
-    if (Boolean(options.enable_dlc) && !hasSpotIn("Gravesite Plain")) {
+    if (isBaseOn(options)) {
+      if (!hasSpotIn("Limgrave")) {
+        spots.add(LIMGRAVE_TOP_UP);
+      }
+    } else if (!hasSpotIn("Gravesite Plain")) {
       spots.add(GRAVESITE_TOP_UP);
     }
   }

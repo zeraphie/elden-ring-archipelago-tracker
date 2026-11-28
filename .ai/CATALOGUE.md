@@ -71,15 +71,16 @@ here first, then search the source, then write.
 
 **tools/write-bosses.ts**
 - `GoalBoss`: A boss a goal can name, read from bosses.py.
-- `BossArenas`: Every boss's arena from bosses.py, and the ids Rykard and the serpent have before enemy rando moves them.
+- `BossArenas`: Every boss's arena from bosses.py, and the ids Rykard, the serpent and the Invisible Assassin have before enemy rando moves them.
 - `goalBossesFrom()`: The bosses a goal can name from bosses.py's ERBossInfo calls: those with a defeat flag that can't be missed, names spelled as the game spells them.
-- `bossArenasFrom()`: Every boss's arena from bosses.py's ERBossInfo calls, and the ids Rykard and the serpent start with.
+- `bossArenasFrom()`: Every boss's arena from bosses.py's ERBossInfo calls, and the ids Rykard, the serpent and the Invisible Assassin start with.
 - `bossesModule()`: The source of src/data/bosses/bosses.ts for these bosses and arenas.
 - `Boss`: A boss a goal can name: its name, the area code its apworld name carries in brackets, and the locations its defeat drops.
 - `BOSSES`: Every boss a goal can name, by the flag the game sets when it's defeated.
 - `ARENA_DROPS`: What each boss's defeat drops, by the game's id for the boss, as slot_data's forceBosses names them: the drops a boss moved into its arena guards.
 - `RYKARD_ID`: The game's id for Rykard, Lord of Blasphemy, before enemy rando moves him.
 - `SERPENT_ID`: The game's id for the God-Devouring Serpent, before enemy rando moves it.
+- `ASSASSIN_ID`: The game's id for the Invisible Assassin, the Black Knife Assassin of Sage's Cave, before enemy rando moves it.
 
 **tools/write-demo-room.ts**
 - `CheckRun`: A run of checks: the first id, how many ids follow on from it, and their tile, or "" off the map.

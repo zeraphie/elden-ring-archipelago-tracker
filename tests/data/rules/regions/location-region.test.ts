@@ -7,6 +7,8 @@ const BOTH = {
   world_logic: 0,
   enable_dlc: 1,
   dlc_start: 0,
+  add_base_items: 0,
+  add_dlc_items: 0,
   dlc_timing: 0,
   missable_location_behavior: 2,
   excluded_location_behavior: 2,

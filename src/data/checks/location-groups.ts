@@ -1,10 +1,10 @@
-/*! Location groups from the Elden Ring apworld 0.1.4's locations.py, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Location groups from the Elden Ring apworld 0.2.0's locations.py, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 // Written by tools/write-location-groups.ts from the apworld's locations.py: run `bun run location-groups` again rather than editing it.
 
 /** What a room's key checks and rules need to know of a location. */
 export interface LocationGroups {
-  /** The groups a host can exclude it by. */
+  /** The groups a host can exclude it by, and DLC. */
   readonly groups: readonly string[];
   /** Whether the apworld counts it missable, which keeps it out of the priority set. */
   readonly isMissable?: true;
@@ -115,18 +115,18 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SV/SeC: Raw Meat Dumpling - enemy drop to SW in dead-end",
-      { groups: [], region: "Stormveil Castle" },
+      { groups: ["Drop"], region: "Stormveil Castle" },
     ],
     [
       "SV/SeC: Living Jar Shard - enemy drop to SW in dead-end",
-      { groups: [], region: "Stormveil Castle" },
+      { groups: ["Drop"], region: "Stormveil Castle" },
     ],
     [
       "SV/LTB: Somber Smithing Stone [1] - enemy drop to SW",
-      { groups: [], region: "Stormveil Castle" },
+      { groups: ["Drop"], region: "Stormveil Castle" },
     ],
-    ["SV/LTB: Beast Blood - enemy drop to SW", { groups: [], region: "Stormveil Castle" }],
-    ["SV/LTB: Old Fang x2 - enemy drop to SW", { groups: [], region: "Stormveil Castle" }],
+    ["SV/LTB: Beast Blood - enemy drop to SW", { groups: ["Drop"], region: "Stormveil Castle" }],
+    ["SV/LTB: Old Fang x2 - enemy drop to SW", { groups: ["Drop"], region: "Stormveil Castle" }],
     [
       "SV/SeC: Manor Towershield - to SW above, under stairs in interior",
       { groups: [], region: "Stormveil Castle" },
@@ -137,7 +137,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SV/LC: Golden Seed - shortcut door to W, enemy drop after one way at bottom",
-      { groups: [], region: "Stormveil Castle" },
+      { groups: ["Drop"], region: "Stormveil Castle" },
     ],
     [
       "SV/StC: Fire Grease - on top rafters of big long room",
@@ -169,7 +169,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SV/RT: Aspects of the Crucible: Horns - jump off raise part of outer wall to NW, enemy drop after breakable platform to SE",
-      { groups: ["Out of the Way"], region: "Stormveil Castle" },
+      { groups: ["Out of the Way", "Drop"], region: "Stormveil Castle" },
     ],
     [
       "SV/RT: Somber Smithing Stone [2] - jump off raise part of outer wall to NW, after breakable platform to SE",
@@ -531,7 +531,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["LG/LC: Scaled Greaves - invade Istvan SE of colo", { groups: [], region: "Stormhill" }],
     [
       "LG/LC: Hammer Talisman - invader drop",
-      { groups: [], isMissable: true, region: "Stormhill" },
+      { groups: ["Drop"], isMissable: true, region: "Stormhill" },
     ],
     [
       "LG/WS: Beast Crest Heater Shield - chest within enemy camp NE of WS",
@@ -637,10 +637,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "SV/StC: Smoldering Butterfly x3 - tight corridor middle of big long room",
       { groups: [], region: "Stormveil Start" },
     ],
-    [
-      "SV/StC: Rusty Key - corpse in dark room",
-      { groups: ["Out of the Way"], region: "Stormveil Start" },
-    ],
+    ["SV/StC: Rusty Key - corpse in dark room", { groups: [], region: "Stormveil Start" }],
     [
       "SV/StC: Curved Sword Talisman - in chest in dark room",
       { groups: ["Out of the Way"], region: "Stormveil Start" },
@@ -798,7 +795,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["LG/SR: Slumbering Egg - to E on ruin", { groups: [], region: "Limgrave" }],
     [
       "LG/SR: Ash of War: Gravitas - enemy drop lower beach to NW",
-      { groups: [], region: "Limgrave" },
+      { groups: ["Drop"], region: "Limgrave" },
     ],
     ["LG/DBR: Dragon Heart - boss drop N of DBR", { groups: [], region: "Limgrave" }],
     [
@@ -817,7 +814,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "LG/ALN: Ash of War: Determination - scarab to SE",
       { groups: ["Scarab"], region: "Limgrave" },
     ],
-    ["LG/MCV: Reduvia - invader drop E of MCV", { groups: [], region: "Limgrave" }],
+    ["LG/MCV: Reduvia - invader drop E of MCV", { groups: ["Drop"], region: "Limgrave" }],
     ["LG/ALN: Smithing Stone [1] - bridge to SE", { groups: [], region: "Limgrave" }],
     ["LG/ALN: Fire Grease - under bridge to SE", { groups: [], region: "Limgrave" }],
     ["LG/ALN: Arteria Leaf - to SE", { groups: [], region: "Limgrave" }],
@@ -832,7 +829,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["LG/SB: Smithing Stone [1] x2 - on bridge to E", { groups: [], region: "Limgrave" }],
     ["LG/HC: Turtle Neck Meat - N above HC", { groups: [], region: "Limgrave" }],
     ["LG/DC: Golden Rune [3] - E of DC", { groups: [], region: "Limgrave" }],
-    ["LG/WS: Ash of War: Golden Vow - enemy drop NE of WS", { groups: [], region: "Limgrave" }],
+    [
+      "LG/WS: Ash of War: Golden Vow - enemy drop NE of WS",
+      { groups: ["Drop"], region: "Limgrave" },
+    ],
     [
       "LG/DC: Soporific Grease x3 - above on the pillar of divine bridge N of DC",
       { groups: [], region: "Limgrave" },
@@ -871,7 +871,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["LG/WR: Golden Rune [2] - graveyard S of WR", { groups: [], region: "Limgrave" }],
     ["LG/WR: Golden Rune [1] 3 - graveyard S of WR", { groups: [], region: "Limgrave" }],
     ["LG/WR: Golden Rune [3] - graveyard S of WR", { groups: [], region: "Limgrave" }],
-    ["LG/WR: Glintstone Staff - enemy drop S of WR under ruin", { groups: [], region: "Limgrave" }],
+    [
+      "LG/WR: Glintstone Staff - enemy drop S of WR under ruin",
+      { groups: ["Drop"], region: "Limgrave" },
+    ],
     ["LG/MR: Golden Rune [1] - N of MR", { groups: [], region: "Limgrave" }],
     ["LG/MR: Sacrificial Twig - W of MR", { groups: [], region: "Limgrave" }],
     ["LG/WR: Gold-Pickled Fowl Foot - NW of WR", { groups: [], region: "Limgrave" }],
@@ -981,7 +984,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["LG/(FH): Dectus Medallion (Left) - tower chest", { groups: [], region: "Limgrave" }],
     [
       "LG/(FH): Ash of War: Bloody Slash - enemy drop upper area",
-      { groups: [], region: "Limgrave" },
+      { groups: ["Drop"], region: "Limgrave" },
     ],
     ["LG/SRW: Strip of White Flesh x3 - NE of SRW", { groups: [], region: "Limgrave" }],
     [
@@ -1500,7 +1503,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "RH: Rellana's Greaves - Enia shop, defeat CE/CLC mainboss",
       { groups: ["DLC"], isMissable: true, region: "Roundtable Hold" },
     ],
-    ["RH: Taunter's Tongue - invader drop", { groups: [], region: "Roundtable Hold" }],
+    ["RH: Taunter's Tongue - invader drop", { groups: ["Drop"], region: "Roundtable Hold" }],
     [
       "RH: Talisman Pouch - talk to Enia at 2 great runes or Twin Maiden after farum boss",
       { groups: [], isMissable: true, region: "Roundtable Hold" },
@@ -1881,7 +1884,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RH/DLC: Taunter's Tongue - invader drop",
-      { groups: ["DLC", "Post Leyndell"], region: "Roundtable Hold DLC Only" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Roundtable Hold DLC Only" },
     ],
     [
       "RH/DLC: Talisman Pouch - talk to Enia",
@@ -1957,7 +1960,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/FFB: Golden Rune [6] - enemy drop to S middle of rocks",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     ["LL/FFB: Strip of White Flesh - to E", { groups: [], region: "Liurnia of The Lakes" }],
     [
@@ -2099,7 +2102,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/VA: Haligtree Secret Medallion (Right) - given by Albus",
-      { groups: ["Out of the Way"], region: "Liurnia of The Lakes" },
+      { groups: [], region: "Liurnia of The Lakes" },
     ],
     ["LL/(VA): Crucible Knot Talisman - boss drop", { groups: [], region: "Liurnia of The Lakes" }],
     [
@@ -2121,7 +2124,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/FRL: Larval Tear - enemy drop to S, NW of gazebo",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(RC): Bloody Finger - talk to Varré after invading Magnus in AP and returning the bloodsoaked Lord of Blood's Favor",
@@ -2197,11 +2200,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/(AGT): Fire Blossom x3 - enemy drop upper AGT, NW of fountain",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(AGT): Smoldering Butterfly x5 - enemy drop upper AGT, NW of fountain",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     ["LL/SRLG: Meeting Place Map - to N", { groups: [], region: "Liurnia of The Lakes" }],
     [
@@ -2243,7 +2246,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/RM: Somber Smithing Stone [2] - enemy drop to NE below by a basin, follow cliff side",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Cracked Pot - down left path before boss arena, first area to S",
@@ -2377,91 +2380,91 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/(CM): Raw Meat Dumpling - enemy drop down left path before boss arena, first area",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Living Jar Shard - enemy drop down left path before boss arena, first area",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Raw Meat Dumpling - enemy drop down left path before boss arena, second area enemy 2",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Living Jar Shard - enemy drop down left path before boss arena, second area enemy 2",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Raw Meat Dumpling - enemy drop down left path before boss arena, second area enemy 1",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Living Jar Shard - enemy drop down left path before boss arena, second area enemy 1",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop N of fountain",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop left from entrance behind tower",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop SE from fountain",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop left pillar from entrance",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop right pillar from entrance",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop NW of fountain, 4/4",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop left from entrance up rock face",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop by lower church stairs",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop E of fountain behind tower",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop E of first small arch",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop NW of fountain, 2/4",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop left from entrance",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop right from entrance by wall pillar",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop NW of fountain, 3/4",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop SE of lower church stairs",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Somber Smithing Stone [2] - enemy drop NW of fountain, 1/4",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(CM): Sword of Night and Flame - in chest, drop down from upper walkway onto building, down ladder",
@@ -2469,7 +2472,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/(CM): Troll Knight's Sword - enemy drop middle of grand stairs",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/(SWS): Latenna the Albinauric - talk to Latenna after talking to Albus",
@@ -2596,7 +2599,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/(LR): Ghost Glovewort [2] - enemy drop near waygate",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/AGT: Golden Rune [3] - to SE on broken bridge",
@@ -2706,7 +2709,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "LL/CIn: Golden Rune [3] 4 - graveyard S of CIn",
       { groups: [], region: "Liurnia of The Lakes" },
     ],
-    ["LL/RVV: Golden Seed - seedtree to SW ", { groups: [], region: "Liurnia of The Lakes" }],
+    ["LL/RVV: Golden Seed - seedtree to SW", { groups: [], region: "Liurnia of The Lakes" }],
     [
       "LL/RVV: Ash of War: Barbaric Roar - scarab to N",
       { groups: ["Scarab"], region: "Liurnia of The Lakes" },
@@ -2808,7 +2811,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/AS: Dragon Cult Prayerbook - enemy drop S of AS",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     ['LL/(AS): "Resurrection" Painting - painting', { groups: [], region: "Liurnia of The Lakes" }],
     [
@@ -2825,16 +2828,19 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/ET: Briars of Sin - enemy drop to SW past camp",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/ET: Immunizing White Cured Meat - to NW by cart",
       { groups: [], region: "Liurnia of The Lakes" },
     ],
-    ["LL/ET: Fire Blossom x3 - enemy drop to W", { groups: [], region: "Liurnia of The Lakes" }],
+    [
+      "LL/ET: Fire Blossom x3 - enemy drop to W",
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
+    ],
     [
       "LL/ET: Smoldering Butterfly x5 - enemy drop to W",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/RL: Frenzyflame Stone - to SE behind statue on cliff",
@@ -2990,19 +2996,19 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["LL/JB: Living Jar Shard - to N in shack", { groups: [], region: "Liurnia of The Lakes" }],
     [
       "LL/JB: Raw Meat Dumpling - enemy drop to N, close",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/JB: Living Jar Shard - enemy drop to N, close",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/JB: Raw Meat Dumpling - enemy drop to N, far",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/JB: Living Jar Shard - enemy drop to N, far",
-      { groups: [], region: "Liurnia of The Lakes" },
+      { groups: ["Drop"], region: "Liurnia of The Lakes" },
     ],
     [
       "LL/SHE: Somber Smithing Stone [3] - scarab NW of SHE",
@@ -3100,15 +3106,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "LL/BC: Great Mace - in chest NE of BC in right camp after choke point",
       { groups: [], region: "Bellum Highway" },
     ],
-    ["LL/CIn: Vyke's War Spear - invader drop", { groups: [], region: "Bellum Highway" }],
-    ["LL/CIn: Fingerprint Grape - invader drop", { groups: [], region: "Bellum Highway" }],
+    ["LL/CIn: Vyke's War Spear - invader drop", { groups: ["Drop"], region: "Bellum Highway" }],
+    ["LL/CIn: Fingerprint Grape - invader drop", { groups: ["Drop"], region: "Bellum Highway" }],
     [
       "LL/BC: Fire Blossom x3 - enemy drop NE of BC, on square tile in choke point",
-      { groups: [], region: "Bellum Highway" },
+      { groups: ["Drop"], region: "Bellum Highway" },
     ],
     [
       "LL/BC: Smoldering Butterfly x5 - enemy drop NE of BC, on square tile in choke point",
-      { groups: [], region: "Bellum Highway" },
+      { groups: ["Drop"], region: "Bellum Highway" },
     ],
     [
       "LL/MEE: Magic-Shrouding Cracked Tear - boss drop, Minor Erdtree E",
@@ -3173,7 +3179,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], isMissable: true, region: "Altus Plateau" },
     ],
     [
-      "TSC/CI: Dancer's Castanets - given by Patches just outside boss arena",
+      "TSC/SCIG: Dancer's Castanets - given by Patches just outside boss arena",
       { groups: [], isMissable: true, region: "Altus Plateau" },
     ],
     [
@@ -3190,15 +3196,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "AP/PR: Omenkiller Robe - enemy drop middle of ruins",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "AP/PR: Omenkiller Long Gloves - enemy drop middle of ruins",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "AP/PR: Omenkiller Boots - enemy drop middle of ruins",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "AP/PR: Perfume Bottle - on a ledge upper part of ruins",
@@ -3287,9 +3293,18 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], region: "Altus Plateau" },
     ],
     ["AP/SH: Smithing Stone [5] - W of SH", { groups: [], region: "Altus Plateau" }],
-    ["AP/SH: Antspur Rapier - hostile npc drop W of SH", { groups: [], region: "Altus Plateau" }],
-    ["AP/SH: Marais Mask - hostile npc drop W of SH", { groups: [], region: "Altus Plateau" }],
-    ["AP/SH: Marais Robe - hostile npc drop W of SH", { groups: [], region: "Altus Plateau" }],
+    [
+      "AP/SH: Antspur Rapier - hostile npc drop W of SH",
+      { groups: ["Drop"], region: "Altus Plateau" },
+    ],
+    [
+      "AP/SH: Marais Mask - hostile npc drop W of SH",
+      { groups: ["Drop"], region: "Altus Plateau" },
+    ],
+    [
+      "AP/SH: Marais Robe - hostile npc drop W of SH",
+      { groups: ["Drop"], region: "Altus Plateau" },
+    ],
     ["AP/GLE: Hefty Beast Bone x2 - to N in cave", { groups: [], region: "Altus Plateau" }],
     ["AP/AP: Stonesword Key - to E in camp", { groups: [], region: "Altus Plateau" }],
     ["AP/AHJ: Golden Rune [4] - to S on hill E of a camp", { groups: [], region: "Altus Plateau" }],
@@ -3314,11 +3329,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["AP/AHJ: Golden Seed - seedtree to N", { groups: [], region: "Altus Plateau" }],
     [
       "AP/(SCM): Purifying Crystal Tear - invader drop, requires Yura death",
-      { groups: [], isMissable: true, region: "Altus Plateau" },
+      { groups: ["Drop"], isMissable: true, region: "Altus Plateau" },
     ],
     [
       "AP/(SCM): Eleonora's Poleblade - invader drop, requires Yura death",
-      { groups: [], isMissable: true, region: "Altus Plateau" },
+      { groups: ["Drop"], isMissable: true, region: "Altus Plateau" },
     ],
     [
       "AP/(SCM): Nagakiba - on Yura after RLA invasion",
@@ -3330,7 +3345,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     ["AP/(SCM): Human Bone Shard x6 - by graves", { groups: [], region: "Altus Plateau" }],
     ["AP/SCM: Magic Grease - N of SCM by lower graves", { groups: [], region: "Altus Plateau" }],
-    ["AP/(SCM): Sacred Tear - by statue", { groups: ["Out of the Way"], region: "Altus Plateau" }],
+    ["AP/(SCM): Sacred Tear - by statue", { groups: [], region: "Altus Plateau" }],
     [
       "AP/WbR: Golden Rune [4] - W of WbR on top of hill by group of enemies",
       { groups: [], region: "Altus Plateau" },
@@ -3363,7 +3378,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["AP/OAT: Crepus's Vial - invade Rileigh", { groups: [], region: "Altus Plateau" }],
     [
       "AP/WbR: Golden Rune [10] - enemy drop SW of WbR, by the top of a spritsping",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "TSC/SCIG: Perfume Bottle - top of lower shortcut ladder on ledge to W",
@@ -3464,11 +3479,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["AP/TSC: Starlight Shards - N behind TSC by statue", { groups: [], region: "Altus Plateau" }],
     [
       "TSC/SCIG: Ghost Glovewort [4] - enemy drop to E middle courtyard",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "TSC/SCR: Ghost Glovewort [4] - enemy drop SW inner swamp, N end behind tree",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     ["TSC/SCIG: Rot Grease x3 - to E middle courtyard", { groups: [], region: "Altus Plateau" }],
     [
@@ -3483,7 +3498,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["AP/(ScC): Dragonbolt Blessing - in chest", { groups: [], region: "Altus Plateau" }],
     ["AP/AHJ: Beast Blood - to SE by tent", { groups: [], region: "Altus Plateau" }],
     ["AP/(ScC): Lightning Greatbolt x10 - on corpse", { groups: [], region: "Altus Plateau" }],
-    ["AP/(ScC): Sacred Tear - by statue", { groups: ["Out of the Way"], region: "Altus Plateau" }],
+    ["AP/(ScC): Sacred Tear - by statue", { groups: [], region: "Altus Plateau" }],
     ["AP/FSG: Scorpion Kite Shield - Nomadic Merchant", { groups: [], region: "Altus Plateau" }],
     ["AP/FSG: Red Crest Heater Shield - Nomadic Merchant", { groups: [], region: "Altus Plateau" }],
     [
@@ -3562,24 +3577,24 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "AP/RISP: Golden Rune [10] - enemy drop to W under grave steps",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     ["AP/WWP: Giant Rat Ashes - in stable", { groups: [], region: "Altus Plateau" }],
     [
       "AP/FSG: Haima Glintstone Crown - FSG waygate, enemy drop to NW on hill tip",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "AP/FSG: Battlemage Robe - FSG waygate, enemy drop to NW on hill tip",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "AP/FSG: Battlemage Manchettes - FSG waygate, enemy drop to NW on hill tip",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "AP/FSG: Battlemage Legwraps - FSG waygate, enemy drop to NW on hill tip",
-      { groups: [], region: "Altus Plateau" },
+      { groups: ["Drop"], region: "Altus Plateau" },
     ],
     [
       "AP/AHJ: Gravity Stone Fan x10 - boss drop S of great stairs in meteor crater",
@@ -3672,10 +3687,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "AP/WV: Poison Grease - to W on left lower windmill stairs",
       { groups: [], region: "Altus Plateau" },
     ],
-    [
-      "AP/ME: Golden Seed - seedtree N of ME",
-      { groups: ["Out of the Way"], region: "Altus Plateau" },
-    ],
+    ["AP/ME: Golden Seed - seedtree N of ME", { groups: [], region: "Altus Plateau" }],
     ["AP/EWP: Twinned Knight Swords - corpse", { groups: [], region: "Altus Plateau" }],
     ["AP/VWP: Raw Meat Dumpling x10 - in stable", { groups: [], region: "Altus Plateau" }],
     ["AP/EWP: Noble's Traveling Garb - cloaked corpse", { groups: [], region: "Altus Plateau" }],
@@ -3690,7 +3702,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "AP/RP: Somber Smithing Stone [5] - to N in lower ruin chair",
       { groups: [], region: "Altus Plateau" },
     ],
-    ["AP/RP: Larval Tear - enemy drop to N in upper ruin", { groups: [], region: "Altus Plateau" }],
+    [
+      "AP/RP: Larval Tear - enemy drop to N in upper ruin",
+      { groups: ["Drop"], region: "Altus Plateau" },
+    ],
     [
       'AP/(DWV): Fire\'s Deadly Sin - "Flightless Bird" Painting reward S from boss',
       { groups: [], region: "Altus Plateau" },
@@ -3917,15 +3932,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LRC/AB: Somber Smithing Stone [6] - enemy drop up stairs, to right, up left stairs, behind fountain to right",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/AB: Beast Blood - enemy drop up stairs, to right, up left stairs, behind fountain to right",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/AB: Old Fang x2 - enemy drop up stairs, to right, up left stairs, behind fountain to right",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/AB: Smithing Stone [4] - up stairs, halfway up left stairs, to left in gazebo",
@@ -4177,7 +4192,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LRC/LCC: Somber Smithing Stone [4] - enemy drop down left sewer, in SE long dead-end",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/FMFF: Raging Wolf Helm - invade Vargram",
@@ -4197,11 +4212,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LRC/WCR: Gargoyle's Halberd - enemy drop to SE by seedtree",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/FMFF: Gravel Stone Seal - enemy drop outside to NW",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/QB: Blessing of the Erdtree - on bed",
@@ -4209,15 +4224,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LRC/LCC: Omensmirk Mask - enemy drop outside to right",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/LCC: Golden Seed - enemy drop down right sewer, to NE past upper room, middle of area",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/AB: Lord's Rune - enemy drop to SE up stairs",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital" },
     ],
     [
       "LRC/WCR: Talisman Pouch - mainboss drop",
@@ -4365,23 +4380,23 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LRC/ES: Golden Order Flail - to W down elevator, invader drop after using Law of Regression at statue",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital Throne" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital Throne" },
     ],
     [
       "LRC/ES: Broken Gold Mask - to W down elevator, invader drop after using Law of Regression at statue",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital Throne" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital Throne" },
     ],
     [
       "LRC/ES: Gold Tattoo (Chest) - to W down elevator, invader drop after using Law of Regression at statue",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital Throne" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital Throne" },
     ],
     [
       "LRC/ES: Gold Tattoo (Arm) - to W down elevator, invader drop after using Law of Regression at statue",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital Throne" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital Throne" },
     ],
     [
       "LRC/ES: Gold Tattoo (Leg) - to W down elevator, invader drop after using Law of Regression at statue",
-      { groups: [], isMissable: true, region: "Leyndell, Royal Capital Throne" },
+      { groups: ["Drop"], isMissable: true, region: "Leyndell, Royal Capital Throne" },
     ],
     [
       "LRC|LAC/(DB): Blessed Dew Talisman - in chest",
@@ -4516,11 +4531,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "AR/ARWD: Rune Arc - enemy drop S of corpse and coffin room",
-      { groups: [], region: "Ainsel River" },
+      { groups: ["Drop"], region: "Ainsel River" },
     ],
     [
       "AR/ARWD: Golden Rune [10] - enemy drop S of corpse and coffin room",
-      { groups: [], region: "Ainsel River" },
+      { groups: ["Drop"], region: "Ainsel River" },
     ],
     [
       "AR/ARWD: Smithing Stone [3] - corpse and coffin room, by S exit",
@@ -4694,16 +4709,19 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["LR/GC: Scorpion's Stinger - in chest within W temple", { groups: [], region: "Lake of Rot" }],
     [
       "LR/LRS: Immunizing Horn Charm +1 - enemy drop way to SE, W of broken beam",
-      { groups: [], region: "Lake of Rot" },
+      { groups: ["Drop"], region: "Lake of Rot" },
     ],
-    ["LR/GC: Golden Seed - enemy drop by rot waterfall", { groups: [], region: "Lake of Rot" }],
+    [
+      "LR/GC: Golden Seed - enemy drop by rot waterfall",
+      { groups: ["Drop"], region: "Lake of Rot" },
+    ],
     [
       "LR/LRS: Alabaster Lord's Sword - enemy drop on top of the raised structure",
-      { groups: [], region: "Lake of Rot" },
+      { groups: ["Drop"], region: "Lake of Rot" },
     ],
     [
       "NS/NWB: Discarded Palace Key - invader drop to SE, need Miniature Ranni",
-      { groups: [], isMissable: true, region: "Ainsel River Main" },
+      { groups: ["Drop"], isMissable: true, region: "Ainsel River Main" },
     ],
     [
       "ARM/ARM: Miniature Ranni - to N after giving Ranni Fingerslayer Blade",
@@ -4853,7 +4871,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "NS/NEC: Larval Tear - enemy drop to W up stairs, after bridge top of stairs",
-      { groups: [], region: "Ainsel River Main" },
+      { groups: ["Drop"], region: "Ainsel River Main" },
     ],
     [
       "NS/NEC: Ant's Skull Plate - in chest up stairs to W in first interior room",
@@ -4861,7 +4879,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "NS/NEC: Larval Tear - enemy drop to W up stairs, after bridge to right in interior",
-      { groups: [], region: "Ainsel River Main" },
+      { groups: ["Drop"], region: "Ainsel River Main" },
     ],
     [
       "NS/NEC: Ghost-Glovewort Picker's Bell Bearing [2] - in chest up stairs to W in second interior room",
@@ -4869,7 +4887,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "NS/NEC: Larval Tear - enemy drop to W up stairs, after bridge up stairs in interior, spawns/falls when chest is opened",
-      { groups: [], region: "Ainsel River Main" },
+      { groups: ["Drop"], region: "Ainsel River Main" },
     ],
     [
       "NS/NEC: Nightmaiden & Swordstress Puppets - in chest behind imp statue to W up stairs, left before bridge",
@@ -4877,7 +4895,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "ARM/(UPR): Somber Smithing Stone [7] - enemy drop by 2 statues",
-      { groups: [], region: "Ainsel River Main" },
+      { groups: ["Drop"], region: "Ainsel River Main" },
     ],
     [
       "SR/WW: Shotel - Abandoned Merchant to W in upper interior area",
@@ -5172,11 +5190,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "NR/AFC: Crucible Hornshield - enemy drop jump down to SE, on bridge",
-      { groups: [], region: "Nokron, Eternal City" },
+      { groups: ["Drop"], region: "Nokron, Eternal City" },
     ],
     [
       "NR/(SA): Somber Smithing Stone [6] - enemy drop by the stream end",
-      { groups: [], region: "Nokron, Eternal City" },
+      { groups: ["Drop"], region: "Nokron, Eternal City" },
     ],
     [
       "NR/AW: Clarifying Horn Charm +1 - down path to upper siofra in room with bunch of pillars, middle",
@@ -5323,11 +5341,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "NR/(NSG): Larval Tear - enemy drop lower interior",
-      { groups: [], region: "Nokron, Eternal City" },
+      { groups: ["Drop"], region: "Nokron, Eternal City" },
     ],
     [
       "NR/AW: Shining Horned Headband - enemy drop to NE in small ruin",
-      { groups: [], region: "Nokron, Eternal City" },
+      { groups: ["Drop"], region: "Nokron, Eternal City" },
     ],
     [
       "DD/AR: Inseparable Sword - kill D Twin at NEC if you killed D, or at end of Fia's quest",
@@ -5519,7 +5537,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], region: "Deeproot Depths" },
     ],
     [
-      "DD/TNEC: Somber Smithing Stone [7] - to NE, in NE structure",
+      "DD/TNEC: Somber Smithing Stone [7] - to NW, in NE structure",
       { groups: [], region: "Deeproot Depths" },
     ],
     [
@@ -5628,39 +5646,57 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "DD/GWC: Somber Smithing Stone [6] - to W in lower ant cave",
       { groups: [], region: "Deeproot Depths" },
     ],
-    ["DD/GWC: Rune Arc - enemy drop 1 to W in ant cave", { groups: [], region: "Deeproot Depths" }],
+    [
+      "DD/GWC: Rune Arc - enemy drop 1 to W in ant cave",
+      { groups: ["Drop"], region: "Deeproot Depths" },
+    ],
     [
       "DD/GWC: Numen's Rune - enemy drop 1 to W in ant cave",
-      { groups: [], region: "Deeproot Depths" },
+      { groups: ["Drop"], region: "Deeproot Depths" },
     ],
-    ["DD/GWC: Rune Arc - enemy drop 2 to W in ant cave", { groups: [], region: "Deeproot Depths" }],
+    [
+      "DD/GWC: Rune Arc - enemy drop 2 to W in ant cave",
+      { groups: ["Drop"], region: "Deeproot Depths" },
+    ],
     [
       "DD/GWC: Numen's Rune - enemy drop 2 to W in ant cave",
-      { groups: [], region: "Deeproot Depths" },
+      { groups: ["Drop"], region: "Deeproot Depths" },
     ],
-    ["DD/GWC: Rune Arc - enemy drop 3 to W in ant cave", { groups: [], region: "Deeproot Depths" }],
+    [
+      "DD/GWC: Rune Arc - enemy drop 3 to W in ant cave",
+      { groups: ["Drop"], region: "Deeproot Depths" },
+    ],
     [
       "DD/GWC: Numen's Rune - enemy drop 3 to W in ant cave",
-      { groups: [], region: "Deeproot Depths" },
+      { groups: ["Drop"], region: "Deeproot Depths" },
     ],
-    ["DD/GWC: Rune Arc - enemy drop 4 to W in ant cave", { groups: [], region: "Deeproot Depths" }],
+    [
+      "DD/GWC: Rune Arc - enemy drop 4 to W in ant cave",
+      { groups: ["Drop"], region: "Deeproot Depths" },
+    ],
     [
       "DD/GWC: Numen's Rune - enemy drop 4 to W in ant cave",
-      { groups: [], region: "Deeproot Depths" },
+      { groups: ["Drop"], region: "Deeproot Depths" },
     ],
-    ["DD/GWC: Rune Arc - enemy drop 5 to W in ant cave", { groups: [], region: "Deeproot Depths" }],
+    [
+      "DD/GWC: Rune Arc - enemy drop 5 to W in ant cave",
+      { groups: ["Drop"], region: "Deeproot Depths" },
+    ],
     [
       "DD/GWC: Numen's Rune - enemy drop 5 to W in ant cave",
-      { groups: [], region: "Deeproot Depths" },
+      { groups: ["Drop"], region: "Deeproot Depths" },
     ],
     [
       "DD/TNEC: Siluria's Tree - boss drop way to W by tree stump",
       { groups: [], region: "Deeproot Depths" },
     ],
-    ["DD/GWC: Staff of the Avatar - enemy drop to S", { groups: [], region: "Deeproot Depths" }],
+    [
+      "DD/GWC: Staff of the Avatar - enemy drop to S",
+      { groups: ["Drop"], region: "Deeproot Depths" },
+    ],
     [
       "DD/DD: Prince of Death's Cyst - enemy drop path to NE, E of gazebo behind waterfall",
-      { groups: [], region: "Deeproot Depths" },
+      { groups: ["Drop"], region: "Deeproot Depths" },
     ],
     ["DD/RFC: Formic Rock - on far SE ledge", { groups: [], region: "Deeproot Depths Upper" }],
     [
@@ -5683,8 +5719,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "DD/RFC: Golden Rune [8] - below platform after crossing big SE root",
       { groups: [], region: "Deeproot Depths Upper" },
     ],
-    ["DD/RFC: Rune Arc - enemy drop to S", { groups: [], region: "Deeproot Depths Upper" }],
-    ["DD/RFC: Numen's Rune - enemy drop to S", { groups: [], region: "Deeproot Depths Upper" }],
+    ["DD/RFC: Rune Arc - enemy drop to S", { groups: ["Drop"], region: "Deeproot Depths Upper" }],
+    [
+      "DD/RFC: Numen's Rune - enemy drop to S",
+      { groups: ["Drop"], region: "Deeproot Depths Upper" },
+    ],
     [
       "MP/(MDM): Festering Bloody Finger x10 - Imprisoned Merchant down first left in cave",
       { groups: ["Post Leyndell"], region: "Mohgwyn Palace" },
@@ -5735,7 +5774,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "MP/PALR|(MDM): Golden Seed - seedtree in S blood swamp AND SE of boss elevator behind statue down below on rocks, getting one and reloading area deletes the other",
-      { groups: ["Out of the Way", "Post Leyndell"], isMissable: true, region: "Mohgwyn Palace" },
+      { groups: ["Post Leyndell"], isMissable: true, region: "Mohgwyn Palace" },
     ],
     ["MP/PALR: Golden Rune [11] - to NE", { groups: ["Post Leyndell"], region: "Mohgwyn Palace" }],
     [
@@ -6116,23 +6155,23 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FA/DTR: Ancient Dragon Smithing Stone - enemy drop to SE middle of courtyard",
-      { groups: ["Post Leyndell"], region: "Farum Azula Main" },
+      { groups: ["Drop", "Post Leyndell"], region: "Farum Azula Main" },
     ],
     [
       "FA/BGB: Malformed Dragon Helm - enemy drop to SE",
-      { groups: ["Post Leyndell"], region: "Farum Azula Main" },
+      { groups: ["Drop", "Post Leyndell"], region: "Farum Azula Main" },
     ],
     [
       "FA/BGB: Malformed Dragon Armor - enemy drop to SE",
-      { groups: ["Post Leyndell"], region: "Farum Azula Main" },
+      { groups: ["Drop", "Post Leyndell"], region: "Farum Azula Main" },
     ],
     [
       "FA/BGB: Malformed Dragon Gauntlets - enemy drop to SE",
-      { groups: ["Post Leyndell"], region: "Farum Azula Main" },
+      { groups: ["Drop", "Post Leyndell"], region: "Farum Azula Main" },
     ],
     [
       "FA/BGB: Malformed Dragon Greaves - enemy drop to SE",
-      { groups: ["Post Leyndell"], region: "Farum Azula Main" },
+      { groups: ["Drop", "Post Leyndell"], region: "Farum Azula Main" },
     ],
     [
       "MtG/FL: Jar - talk to Alexander S of FL",
@@ -6174,12 +6213,18 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "MtG/FL: Golden Rune [5] - on a rock middle of magma lake S of FL",
       { groups: [], region: "Mt. Gelmir" },
     ],
-    ["MtG/FL: Fire Blossom x3 - enemy drop SE of FL", { groups: [], region: "Mt. Gelmir" }],
-    ["MtG/FL: Smoldering Butterfly x5 - enemy drop SE of FL", { groups: [], region: "Mt. Gelmir" }],
-    ["MtG/FL: Fire Blossom x3 - enemy drop by S side of FL", { groups: [], region: "Mt. Gelmir" }],
+    ["MtG/FL: Fire Blossom x3 - enemy drop SE of FL", { groups: ["Drop"], region: "Mt. Gelmir" }],
+    [
+      "MtG/FL: Smoldering Butterfly x5 - enemy drop SE of FL",
+      { groups: ["Drop"], region: "Mt. Gelmir" },
+    ],
+    [
+      "MtG/FL: Fire Blossom x3 - enemy drop by S side of FL",
+      { groups: ["Drop"], region: "Mt. Gelmir" },
+    ],
     [
       "MtG/FL: Smoldering Butterfly x5 - enemy drop by S side of FL",
-      { groups: [], region: "Mt. Gelmir" },
+      { groups: ["Drop"], region: "Mt. Gelmir" },
     ],
     ["MtG/(FL): Armorer's Cookbook [7] - inside lower room", { groups: [], region: "Mt. Gelmir" }],
     [
@@ -6199,23 +6244,23 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["MtG/(FL): Slumbering Egg x3 - on corpse up top", { groups: [], region: "Mt. Gelmir" }],
     [
       "MtG/(FL): Prelate's Inferno Crozier - enemy drop middle of courtyard",
-      { groups: [], region: "Mt. Gelmir" },
+      { groups: ["Drop"], region: "Mt. Gelmir" },
     ],
     [
       "MtG/VM: Somber Smithing Stone [4] - enemy drop NW of VM, SW of seedtree",
-      { groups: [], region: "Mt. Gelmir" },
+      { groups: ["Drop"], region: "Mt. Gelmir" },
     ],
     [
       "MtG/ST: Fire Blossom x3 - enemy drop to NW, before graveyard",
-      { groups: [], region: "Mt. Gelmir" },
+      { groups: ["Drop"], region: "Mt. Gelmir" },
     ],
     [
       "MtG/ST: Smoldering Butterfly x5 - enemy drop to NW, before graveyard",
-      { groups: [], region: "Mt. Gelmir" },
+      { groups: ["Drop"], region: "Mt. Gelmir" },
     ],
     [
       "MtG/RI: Somber Smithing Stone [4] - enemy drop to W by map pillar",
-      { groups: [], region: "Mt. Gelmir" },
+      { groups: ["Drop"], region: "Mt. Gelmir" },
     ],
     ["MtG/ST: Golden Rune [6] - to NW", { groups: [], region: "Mt. Gelmir" }],
     ["MtG/RI: Map: Mt. Gelmir - map pillar to W", { groups: [], region: "Mt. Gelmir" }],
@@ -6246,7 +6291,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["MtG/ST: Fireproof Dried Liver x3 - to E down river", { groups: [], region: "Mt. Gelmir" }],
     [
       "MtG/RI: Larval Tear - enemy drop to E between wood walls",
-      { groups: [], region: "Mt. Gelmir" },
+      { groups: ["Drop"], region: "Mt. Gelmir" },
     ],
     ["MtG/VM: Golden Seed - seedtree NW of VM", { groups: [], region: "Mt. Gelmir" }],
     [
@@ -6374,7 +6419,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     ["MtG/VC: Poison Grease x2 - SE of VC", { groups: [], region: "Mt. Gelmir" }],
     ["MtG/(CSS): Golden Vow - in shack", { groups: [], region: "Mt. Gelmir" }],
-    ["MtG/(CSS): Sacred Butchering Knife - invader drop", { groups: [], region: "Mt. Gelmir" }],
+    [
+      "MtG/(CSS): Sacred Butchering Knife - invader drop",
+      { groups: ["Drop"], region: "Mt. Gelmir" },
+    ],
     [
       "VM/VM: Gelmir's Fury - Bernahl reward",
       { groups: [], isMissable: true, region: "Volcano Manor Drawing Room" },
@@ -6469,7 +6517,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "VM/VM: Bloodhound Claws - enemy drop behind the illusory wall in the right room, down the stairs",
-      { groups: [], region: "Volcano Manor Drawing Room" },
+      { groups: ["Drop"], region: "Volcano Manor Drawing Room" },
     ],
     [
       "FA/DTT: Smithing-Stone Miner's Bell Bearing [4] - boss drop",
@@ -6639,7 +6687,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FA/CBG: Ancient Dragon Smithing Stone - enemy drop to W on slated graves",
-      { groups: ["Post Leyndell"], region: "Farum Azula" },
+      { groups: ["Drop", "Post Leyndell"], region: "Farum Azula" },
     ],
     [
       "LL/(TFB/FA): Pearldrake Talisman - N side at the bottom",
@@ -6679,11 +6727,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RLA/DB: Twinsage Glintstone Crown - enemy drop outside upper church in rooftop section",
-      { groups: [], region: "Raya Lucaria Academy Main" },
+      { groups: ["Drop"], region: "Raya Lucaria Academy Main" },
     ],
     [
       "RLA/DB: Karolos Glintstone Crown - enemy drop outside to NW, SW of seedtree",
-      { groups: [], region: "Raya Lucaria Academy Main" },
+      { groups: ["Drop"], region: "Raya Lucaria Academy Main" },
     ],
     [
       "RLA/DB: Living Jar Shard x3 - outside, to left up S stairs item 1",
@@ -6803,7 +6851,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RLA/DB: Carian Knight's Shield - hostile npc drop after curved stairs",
-      { groups: [], region: "Raya Lucaria Academy Main" },
+      { groups: ["Drop"], region: "Raya Lucaria Academy Main" },
     ],
     [
       "RLA/DB: Golden Seed - seedtree outside to NW",
@@ -6864,7 +6912,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RLA/DB: Lazuli Glintstone Crown - enemy drop after making the insane long jump to upper W roofs, on wood platforms within the NE tower in rooftop section",
-      { groups: [], region: "Raya Lucaria Academy" },
+      { groups: ["Drop"], region: "Raya Lucaria Academy" },
     ],
     [
       "RLA/CC: Golden Rune [2] - lower church SW corner",
@@ -6985,15 +7033,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RLA/CC: Gravity Well - enemy drop by massive gravestone S before cog elevator",
-      { groups: [], region: "Raya Lucaria Academy" },
+      { groups: ["Drop"], region: "Raya Lucaria Academy" },
     ],
     [
       "RLA/SC: Raw Meat Dumpling - enemy drop to S, follow corridor, E in 4-way",
-      { groups: [], region: "Raya Lucaria Academy" },
+      { groups: ["Drop"], region: "Raya Lucaria Academy" },
     ],
     [
       "RLA/SC: Living Jar Shard - enemy drop to S, follow corridor, E in 4-way",
-      { groups: [], region: "Raya Lucaria Academy" },
+      { groups: ["Drop"], region: "Raya Lucaria Academy" },
     ],
     [
       "RLA/MAG: Smithing Stone [5] - talk to Yura after beating invasion at RLA to NE",
@@ -7078,27 +7126,27 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["RLA/MAG: Golden Seed - seedtree to NE", { groups: [], region: "Raya Lucaria Academy" }],
     [
       "LL/(ACC): Terra Magica - in chest atop tower after boss",
-      { groups: ["Dungeon"], region: "Academy Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Academy Crystal Cave" },
     ],
     [
       "LL/(ACC): Crystal Release - boss drop",
-      { groups: ["Dungeon"], region: "Academy Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Academy Crystal Cave" },
     ],
     [
       "LL/(ACC): Cuckoo Glintstone x5 - head SE from start of first room",
-      { groups: ["Dungeon"], region: "Academy Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Academy Crystal Cave" },
     ],
     [
       "LL/(ACC): Stonesword Key - in cage NW from first room",
-      { groups: ["Dungeon"], region: "Academy Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Academy Crystal Cave" },
     ],
     [
       "LL/(ACC): Crystal Staff - in chest behind illusory wall, left of storage room",
-      { groups: ["Dungeon"], region: "Academy Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Academy Crystal Cave" },
     ],
     [
       "LL/(ACC): Rune Arc - in chest in storage room",
-      { groups: ["Dungeon"], region: "Academy Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Academy Crystal Cave" },
     ],
     [
       "EBH/HR: Malenia's Great Rune - mainboss drop",
@@ -7375,7 +7423,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CL/CHS: Golden Rune [2] - graveyard to S", { groups: [], region: "Caelid" }],
     ["CL/CWR: Poisonbloom x4 - S of CWR", { groups: [], region: "Caelid" }],
     ["CL/CHS: Starlight Shards - to W", { groups: [], region: "Caelid" }],
-    ["CL/CHS: Larval Tear - enemy drop in graveyard to S", { groups: [], region: "Caelid" }],
+    ["CL/CHS: Larval Tear - enemy drop in graveyard to S", { groups: ["Drop"], region: "Caelid" }],
     [
       "CL/SW: Somber Smithing Stone [4] - chair half way down cliff to SW",
       { groups: [], region: "Caelid" },
@@ -7396,7 +7444,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CL/FGN: Explosive Greatbolt x5 - to S in camp", { groups: [], region: "Caelid" }],
     [
       "CL/(FG): Ash of War: Lion's Claw - enemy drop in courtyard",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       "CL/(FG): Starscourge Heirloom - chest upper platform",
@@ -7404,10 +7452,16 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     ["CL/(CWR): Meteoric Ore Blade - chest underground", { groups: [], region: "Caelid" }],
     ["CL/(FG): Katar - chest in lower room", { groups: [], region: "Caelid" }],
-    ["CL/(FG): Fire Blossom x3 - enemy drop 1", { groups: [], region: "Caelid" }],
-    ["CL/(FG): Smoldering Butterfly x5 - enemy drop 1 outback", { groups: [], region: "Caelid" }],
-    ["CL/(FG): Fire Blossom x3 - enemy drop 2 outback", { groups: [], region: "Caelid" }],
-    ["CL/(FG): Smoldering Butterfly x5 - enemy drop 2 outback", { groups: [], region: "Caelid" }],
+    ["CL/(FG): Fire Blossom x3 - enemy drop 1", { groups: ["Drop"], region: "Caelid" }],
+    [
+      "CL/(FG): Smoldering Butterfly x5 - enemy drop 1 outback",
+      { groups: ["Drop"], region: "Caelid" },
+    ],
+    ["CL/(FG): Fire Blossom x3 - enemy drop 2 outback", { groups: ["Drop"], region: "Caelid" }],
+    [
+      "CL/(FG): Smoldering Butterfly x5 - enemy drop 2 outback",
+      { groups: ["Drop"], region: "Caelid" },
+    ],
     [
       "CL/FGN: Ash of War: Flame of the Redmanes - scarab to NE",
       { groups: ["Scarab"], region: "Caelid" },
@@ -7419,11 +7473,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CL/FR: Smithing Stone [5] - on mass SE of FR", { groups: [], region: "Caelid" }],
     ["CL/SW: Golden Rune [9] - to NW", { groups: [], region: "Caelid" }],
     ["CL/SW: Slumbering Egg x2 - in chest within camp to SW", { groups: [], region: "Caelid" }],
-    ["CL/FGN: Fire Blossom x3 - enemy drop to E", { groups: [], region: "Caelid" }],
-    ["CL/FGN: Smoldering Butterfly x5 - enemy drop to E", { groups: [], region: "Caelid" }],
+    ["CL/FGN: Fire Blossom x3 - enemy drop to E", { groups: ["Drop"], region: "Caelid" }],
+    ["CL/FGN: Smoldering Butterfly x5 - enemy drop to E", { groups: ["Drop"], region: "Caelid" }],
     ["CL/MEW: Greenburst Crystal Tear - boss drop", { groups: [], region: "Caelid" }],
     ["CL/MEW: Flame-Shrouding Cracked Tear - boss drop", { groups: [], region: "Caelid" }],
-    ["CL/MEW: Cracked Pot - N of NEW on root", { groups: [], region: "Caelid" }],
+    ["CL/MEW: Cracked Pot - N of MEW on root", { groups: [], region: "Caelid" }],
     ["CL/CR: Whirl, O Flame! - scarab to NW", { groups: ["Scarab"], region: "Caelid" }],
     ["CL/(FR): Golden Rune [5] - in NE ruin", { groups: [], region: "Caelid" }],
     ["CL/(FR): Smithing Stone [4] - middle of ruins", { groups: [], region: "Caelid" }],
@@ -7440,8 +7494,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], region: "Caelid" },
     ],
     ["CL/CR: Greatsword - in caravan chest to NW", { groups: [], region: "Caelid" }],
-    ["CL/(CR): Fire Blossom x3 - enemy drop 2 SW side", { groups: [], region: "Caelid" }],
-    ["CL/(CR): Smoldering Butterfly x5 - enemy drop 2 SW side", { groups: [], region: "Caelid" }],
+    ["CL/(CR): Fire Blossom x3 - enemy drop 2 SW side", { groups: ["Drop"], region: "Caelid" }],
+    [
+      "CL/(CR): Smoldering Butterfly x5 - enemy drop 2 SW side",
+      { groups: ["Drop"], region: "Caelid" },
+    ],
     [
       "CL/(CDC): Smarag's Glintstone Breath - Dragon Communion, kill boss in LL, SW of ACC",
       { groups: [], region: "Caelid" },
@@ -7514,24 +7571,25 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], region: "Caelid" },
     ],
     ["CL/(CR): Great Dragonfly Head x3 - in SE ruin", { groups: [], region: "Caelid" }],
-    ["CL/DSW: Stonesword Key - to S", { groups: [], region: "Caelid" }],
     ["CL/(SSR): Rock Sling - in chest underground", { groups: [], region: "Caelid" }],
-    ["CL/(CR): Fire Blossom x3 - enemy drop 3 E side", { groups: [], region: "Caelid" }],
-    ["CL/(CR): Smoldering Butterfly x5 - enemy drop 3 E side", { groups: [], region: "Caelid" }],
+    ["CL/(CR): Fire Blossom x3 - enemy drop 3 E side", { groups: ["Drop"], region: "Caelid" }],
+    [
+      "CL/(CR): Smoldering Butterfly x5 - enemy drop 3 E side",
+      { groups: ["Drop"], region: "Caelid" },
+    ],
     ["CL/DW: Golden Rune [1] - graveyard to S", { groups: [], region: "Caelid" }],
     ["CL/DW: Golden Rune [6] - graveyard to S", { groups: [], region: "Caelid" }],
     ["CL/DW: Golden Rune [2] - graveyard to S", { groups: [], region: "Caelid" }],
     ["CL/CR: Sacramental Bud - on giant skull SE of CR", { groups: [], region: "Caelid" }],
     ["CL/CR: Hefty Beast Bone x3 - E of CR", { groups: [], region: "Caelid" }],
-    ["CL/DSW: Spiked Palisade Shield - to W follow ravine", { groups: [], region: "Caelid" }],
     ["CL/(CR): Visage Shield - in chest after boss", { groups: [], region: "Caelid" }],
     [
       "CL/(CR): Fire Blossom x3 - enemy drop 1 near underground entrance",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       "CL/(CR): Smoldering Butterfly x5 - enemy drop 1 near underground entrance",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     ["CL/IG: Ash of War: Cragblade - scarab to W", { groups: ["Scarab"], region: "Caelid" }],
     [
@@ -7566,9 +7624,12 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], region: "Caelid" },
     ],
     ["CL/SASB: Death's Poker - night boss drop to SE", { groups: [], region: "Caelid" }],
-    ["CL/SASB: Somber Smithing Stone [4] - enemy drop to SE", { groups: [], region: "Caelid" }],
-    ["CL/SASB: Beast Blood - enemy drop to SE", { groups: [], region: "Caelid" }],
-    ["CL/SASB: Old Fang x2 - enemy drop to SE", { groups: [], region: "Caelid" }],
+    [
+      "CL/SASB: Somber Smithing Stone [4] - enemy drop to SE",
+      { groups: ["Drop"], region: "Caelid" },
+    ],
+    ["CL/SASB: Beast Blood - enemy drop to SE", { groups: ["Drop"], region: "Caelid" }],
+    ["CL/SASB: Old Fang x2 - enemy drop to SE", { groups: ["Drop"], region: "Caelid" }],
     ["CL/IA: Commander's Standard - boss drop to SE", { groups: [], region: "Caelid" }],
     ["CL/IA: Unalloyed Gold Needle (Broken) - boss drop to SE", { groups: [], region: "Caelid" }],
     [
@@ -7643,23 +7704,23 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CL/(CP): Sacred Tear - by statue", { groups: [], region: "Caelid" }],
     [
       "CL/CP: Golden Rune [9] - enemy drop SW of CP, near broken pillars 1",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       "CL/CP: Golden Rune [9] - enemy drop SW of CP, near broken pillars 2",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       "CL/CP: Golden Rune [9] - enemy drop SW of CP, near broken pillars 3",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       "CL/CP: Golden Rune [9] - enemy drop SW of CP, near branch 1",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       "CL/CP: Golden Rune [9] - enemy drop SW of CP, near branch 2",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       'CL/(STS): "Redmane" Painting - upstairs from SUS grace to right',
@@ -7695,7 +7756,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CL/(RC): Golden Rune [9] - enemy drop, graveyard by back entrance",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
     [
       "CL/(RC): Red-Hot Whetblade - upper front courtyard in NW room",
@@ -7743,16 +7804,16 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CL/(RC): Somber Smithing Stone [4] - enemy drop 1 front courtyard",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
-    ["CL/(RC): Beast Blood - enemy drop 1 front courtyard", { groups: [], region: "Caelid" }],
-    ["CL/(RC): Old Fang x2 - enemy drop 1 front courtyard", { groups: [], region: "Caelid" }],
+    ["CL/(RC): Beast Blood - enemy drop 1 front courtyard", { groups: ["Drop"], region: "Caelid" }],
+    ["CL/(RC): Old Fang x2 - enemy drop 1 front courtyard", { groups: ["Drop"], region: "Caelid" }],
     [
       "CL/(RC): Somber Smithing Stone [4] - enemy drop 2 front courtyard",
-      { groups: [], region: "Caelid" },
+      { groups: ["Drop"], region: "Caelid" },
     ],
-    ["CL/(RC): Beast Blood - enemy drop 2 front courtyard", { groups: [], region: "Caelid" }],
-    ["CL/(RC): Old Fang x2 - enemy drop 2 front courtyard", { groups: [], region: "Caelid" }],
+    ["CL/(RC): Beast Blood - enemy drop 2 front courtyard", { groups: ["Drop"], region: "Caelid" }],
+    ["CL/(RC): Old Fang x2 - enemy drop 2 front courtyard", { groups: ["Drop"], region: "Caelid" }],
     [
       "CL/(RC): Smithing Stone [6] - upper front courtyard NW room, follow upper path till chest",
       { groups: [], region: "Caelid" },
@@ -7766,7 +7827,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CL/RB: Golden Rune [3] - in stable to N", { groups: [], region: "Caelid" }],
     ["CL/RB: Preserving Boluses x5 - in shack to SW", { groups: [], region: "Caelid" }],
     ["CL/RB: Drawstring Lightning Grease x2 - to W", { groups: [], region: "Caelid" }],
-    ["CL/(SC): Sacred Scorpion Charm - invader drop", { groups: [], region: "Caelid" }],
+    ["CL/(SC): Sacred Scorpion Charm - invader drop", { groups: ["Drop"], region: "Caelid" }],
     [
       "MH/HTP: Loretta's War Sickle - boss drop",
       { groups: ["Post Leyndell"], region: "Miquella's Haligtree" },
@@ -7949,70 +8010,91 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "VM/VM: Ghiza's Wheel - invader drop up the main stairs",
-      { groups: [], region: "Volcano Manor Entrance" },
+      { groups: ["Drop"], region: "Volcano Manor Entrance" },
     ],
-    ["LG/(MCV): Parrying Dagger - Patches shop", { groups: ["Dungeon"], region: "Murkwater Cave" }],
+    [
+      "LG/(MCV): Parrying Dagger - Patches shop",
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
+    ],
     [
       "LG/(MCV): Horse Crest Wooden Shield - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
-    ["LG/(MCV): Great Arrow x10 - Patches shop", { groups: ["Dungeon"], region: "Murkwater Cave" }],
+    [
+      "LG/(MCV): Great Arrow x10 - Patches shop",
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
+    ],
     [
       "LG/(MCV): Ballista Bolt x5 - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Sacrificial Twig - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Festering Bloody Finger x5 - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Furlcalling Finger Remedy x3 - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Gold-Pickled Fowl Foot x3 - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
-    ["LG/(MCV): Grace Mimic x15 - Patches shop", { groups: ["Dungeon"], region: "Murkwater Cave" }],
+    [
+      "LG/(MCV): Grace Mimic x15 - Patches shop",
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
+    ],
     [
       "LG/(MCV): Margit's Shackle - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
-    ["LG/(MCV): Stonesword Key - Patches shop", { groups: ["Dungeon"], region: "Murkwater Cave" }],
+    [
+      "LG/(MCV): Stonesword Key - Patches shop",
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
+    ],
     [
       "LG/(MCV): Missionary's Cookbook [2] - Patches shop",
-      { groups: ["Dungeon"], region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Spear - kill Patches",
-      { groups: ["Dungeon"], isMissable: true, region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], isMissable: true, region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Leather Armor - kill Patches",
-      { groups: ["Dungeon"], isMissable: true, region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], isMissable: true, region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Leather Gloves - kill Patches",
-      { groups: ["Dungeon"], isMissable: true, region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], isMissable: true, region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Leather Boots - kill Patches",
-      { groups: ["Dungeon"], isMissable: true, region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], isMissable: true, region: "Murkwater Cave" },
     ],
     [
       "LG/(MCV): Golden Rune [1] x2 - spare or kill Patches",
-      { groups: ["Dungeon"], isMissable: true, region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], isMissable: true, region: "Murkwater Cave" },
     ],
-    ["LG/(MCV): Mushroom x5 - chest at back", { groups: ["Dungeon"], region: "Murkwater Cave" }],
-    ["LG/(MCV): Cloth Garb - Patches chest", { groups: ["Dungeon"], region: "Murkwater Cave" }],
-    ["LG/(MCV): Cloth Trousers - Patches chest", { groups: ["Dungeon"], region: "Murkwater Cave" }],
+    [
+      "LG/(MCV): Mushroom x5 - chest at back",
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
+    ],
+    [
+      "LG/(MCV): Cloth Garb - Patches chest",
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
+    ],
+    [
+      "LG/(MCV): Cloth Trousers - Patches chest",
+      { groups: ["Dungeon", "Cave"], region: "Murkwater Cave" },
+    ],
     [
       "LG/(MCV): Glass Shard x3 - Patches chest, after you've given the Dancer's Castanets to Tanith",
-      { groups: ["Dungeon"], isMissable: true, region: "Murkwater Cave" },
+      { groups: ["Dungeon", "Cave"], isMissable: true, region: "Murkwater Cave" },
     ],
     [
       "VM/AP: Serpent-Hunter - statue in mainboss arena",
@@ -8102,7 +8184,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["VM/AP: Eye Surcoat - in mainboss arena", { groups: [], region: "Volcano Manor Upper" }],
     [
       "VM/RLB: Aspects of the Crucible: Breath - enemy drop, spawns after Tanith's death",
-      { groups: [], isMissable: true, region: "Volcano Manor Upper" },
+      { groups: ["Drop"], isMissable: true, region: "Volcano Manor Upper" },
     ],
     [
       "VM/TE: Somber Smithing Stone [7] - NW of shortcut elevator, after imp statue, lower part of big cage room outside to SW",
@@ -8234,76 +8316,79 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["VM/TE: Serpent's Amnion - on the altar", { groups: [], region: "Volcano Manor" }],
     [
       "VM/PTC: Raw Meat Dumpling - enemy drop NE side of lower graveyard",
-      { groups: [], region: "Volcano Manor" },
+      { groups: ["Drop"], region: "Volcano Manor" },
     ],
     [
       "VM/PTC: Living Jar Shard - enemy drop NE side of lower graveyard",
-      { groups: [], region: "Volcano Manor" },
+      { groups: ["Drop"], region: "Volcano Manor" },
     ],
     [
       "VM/GH: Great Omenkiller Cleaver - enemy drop, fall from GH roof to SW, in torture room",
-      { groups: [], region: "Volcano Manor" },
+      { groups: ["Drop"], region: "Volcano Manor" },
     ],
     [
       "VM/PTC: Great Omenkiller Cleaver - enemy drop by corpse fire middle of town",
-      { groups: [], region: "Volcano Manor" },
+      { groups: ["Drop"], region: "Volcano Manor" },
     ],
     [
       "VM/GH: Dragon Heart - enemy drop outside to E, ride elevator down, in cave",
-      { groups: [], region: "Volcano Manor" },
+      { groups: ["Drop"], region: "Volcano Manor" },
     ],
     [
       "LG/(FHG): Golden Seed - boss drop",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Banished Knight Oleg - boss drop",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Poisonbone Dart x5 - top of first ramp",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Stonesword Key - drop into second ramp pit, past fire spitter, drop to bottom of big room",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Golden Rune [5] - middle of second ramp pit",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Dragonwound Grease - top of third ramp",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Lightning Grease x2 - drop into second ramp pit, left of fire spitter",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Erdtree's Favor - altar by miniboss duo",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Grave Glovewort [1] - middle of lower third ramp",
-      { groups: ["Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Dragon Communion Seal - enemy drop top of third ramp",
-      { groups: ["Drop", "Dungeon"], region: "Fringefolk Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Erdtree Greatbow - kill chariot",
-      { groups: ["Dungeon"], isMissable: true, region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], isMissable: true, region: "Fringefolk Hero's Grave" },
     ],
     [
       "LG/(FHG): Great Arrow x10 - kill chariot",
-      { groups: ["Dungeon"], isMissable: true, region: "Fringefolk Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], isMissable: true, region: "Fringefolk Hero's Grave" },
     ],
-    ["ET: Elden Remembrance - mainboss drop", { groups: ["Post Leyndell"], region: "Erdtree" }],
+    [
+      "ET: Elden Remembrance - mainboss drop",
+      { groups: ["Final Boss", "Post Leyndell"], region: "Erdtree" },
+    ],
     [
       "BTS/SPA: Crusade Insignia - invader drop in NE courtyard",
-      { groups: ["DLC"], isMissable: true, region: "Belurat" },
+      { groups: ["DLC", "Drop"], isMissable: true, region: "Belurat" },
     ],
     [
       "BTS/SPA: Scorpion Stew - given by Hornsent Grandam while wearing the Divine Beast Head a second time after reloading",
@@ -8377,10 +8462,6 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     ["BTS/BTS: Messmerfire Grease - to SE, down ladder", { groups: ["DLC"], region: "Belurat" }],
     [
-      "BTS/SPA: Rada Fruit - to NE, S section of invader courtyard",
-      { groups: ["DLC"], region: "Belurat" },
-    ],
-    [
       "BTS/SPA: Black Pyrefly x3 - to NE, N section of invader courtyard",
       { groups: ["DLC"], region: "Belurat" },
     ],
@@ -8446,11 +8527,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["BTS/BTS: Divine Beast Head - boss drop", { groups: ["DLC"], region: "Belurat" }],
     [
       "BTS/BTS: Golden Horn Tender - enemy drop NE of shortcut elevator",
-      { groups: ["DLC"], region: "Belurat" },
+      { groups: ["DLC", "Drop"], region: "Belurat" },
     ],
     [
       "BTS/BTS: Revered Spirit Ash - enemy drop NE of shortcut elevator",
-      { groups: ["DLC"], region: "Belurat" },
+      { groups: ["DLC", "Drop"], region: "Belurat" },
     ],
     [
       "Cross: Message from Leda - by any cross after SK mainboss",
@@ -8638,11 +8719,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SK/DCE: Winged Serpent Helm - enemy drop downstairs outside",
-      { groups: ["DLC"], region: "Shadow Keep Storehouse" },
+      { groups: ["DLC", "Drop"], region: "Shadow Keep Storehouse" },
     ],
     [
       "SK/DCE: Ash of War: Flame Spear - enemy drop downstairs outside",
-      { groups: ["DLC"], region: "Shadow Keep Storehouse" },
+      { groups: ["DLC", "Drop"], region: "Shadow Keep Storehouse" },
     ],
     [
       "BTS/BTS: Smithing Stone [6] x4 - by SW wall on building",
@@ -8682,11 +8763,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "BTS/BTS: Immunizing Horn Charm +2 - enemy drop in SE swamp area",
-      { groups: ["DLC"], region: "Belurat Swamp" },
+      { groups: ["DLC", "Drop"], region: "Belurat Swamp" },
     ],
     [
       "BTS/BTS: Horned Warrior's Sword - enemy drop in NW swamp area",
-      { groups: ["DLC"], region: "Belurat Swamp" },
+      { groups: ["DLC", "Drop"], region: "Belurat Swamp" },
     ],
     [
       "EI/CCA: Leda's Armor - on Leda's body after npc boss",
@@ -8787,7 +8868,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["EI/CCA: Leda's Sword - npc boss drop", { groups: ["DLC"], region: "Enir-Ilim" }],
     [
       "EI/DGFS: Remembrance of a God and a Lord - mainboss drop",
-      { groups: ["DLC"], region: "Enir-Ilim" },
+      { groups: ["DLC", "Final Boss"], region: "Enir-Ilim" },
     ],
     ["EI/OW: Somber Smithing Stone [9] - by grace", { groups: ["DLC"], region: "Enir-Ilim" }],
     ["EI/FR: Messmerfire Grease - to SE on stairs", { groups: ["DLC"], region: "Enir-Ilim" }],
@@ -8933,15 +9014,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "EI/FR: Revered Spirit Ash - enemy drop outside to SW, across broken bridge, by left fountain",
-      { groups: ["DLC"], region: "Enir-Ilim" },
+      { groups: ["DLC", "Drop"], region: "Enir-Ilim" },
     ],
     [
       "EI/GD: Circlet of Light - interact with memory after mainboss",
-      { groups: ["DLC"], region: "Enir-Ilim" },
+      { groups: ["DLC", "Final Boss"], region: "Enir-Ilim" },
     ],
     [
       "EI/CCA: Horned Warrior's Greatsword - enemy drop to N",
-      { groups: ["DLC"], region: "Enir-Ilim" },
+      { groups: ["DLC", "Drop"], region: "Enir-Ilim" },
     ],
     [
       "SK/SC: Battlefield Priest's Cookbook [1] - in right wing of church above on balcony",
@@ -9009,15 +9090,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SK/SC: Mantle of Thorns - enemy drop by big tree front of church",
-      { groups: ["DLC"], region: "Shadow Keep, Church District Lower" },
+      { groups: ["DLC", "Drop"], region: "Shadow Keep, Church District Lower" },
     ],
     [
       "SK/SC: Iris of Occultation - enemy drop in upper N courtyard",
-      { groups: ["DLC"], region: "Shadow Keep, Church District Lower" },
+      { groups: ["DLC", "Drop"], region: "Shadow Keep, Church District Lower" },
     ],
     [
       "SK/SC: Death Mask Helm - enemy drop in front of statue in church",
-      { groups: ["DLC"], region: "Shadow Keep, Church District Lower" },
+      { groups: ["DLC", "Drop"], region: "Shadow Keep, Church District Lower" },
     ],
     [
       "SK/MGP: Leda's Rune - on Leda's body after invading her alongside Hornsent",
@@ -9190,11 +9271,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "GP/PT: Silver Horn Tender - enemy drop W of PT, near graves",
-      { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
       "GP/PT: Scadutree Fragment - enemy drop W of PT, near graves",
-      { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
       "GP/PT: Forager Brood Cookbook [2] - given by friendly Kindred of Rot E of PT",
@@ -9253,7 +9334,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
-      "GP/CRT: Revered Spirit Ash - to SE, overlooking WNM",
+      "GP/CT: Revered Spirit Ash - to SE, overlooking WNM",
       { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
@@ -9270,7 +9351,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "GP/(PT): Bloodfiend's Arm - enemy drop upper level",
-      { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
       "GP/PPC: Deadly Poison Perfume Bottle - Thiollier / Moore Shop",
@@ -9566,7 +9647,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "GP/GP: Beast Claw - hostile npc drop to SE",
-      { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
       "GP/SR: Map: Gravesite Plain - map pillar S of SR",
@@ -9614,11 +9695,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "GP/SR: Silver Horn Tender - enemy drop NE of SR, near graves",
-      { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
       "GP/SR: Scadutree Fragment - enemy drop NE of SR, near graves",
-      { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
       'GP/SR: "The Sacred Tower" Painting - painting to NE in cave',
@@ -9698,7 +9779,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "GP/(CC): Black Steel Greathammer - enemy drop",
-      { groups: ["DLC", "Post Leyndell"], region: "Gravesite Plain" },
+      { groups: ["DLC", "Drop", "Post Leyndell"], region: "Gravesite Plain" },
     ],
     [
       "GP/CF: Festive Grease - to E in lower swamp area, upper S swamp in far S corner",
@@ -9798,27 +9879,27 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: ["DLC", "Out of the Way"], region: "Shadow Keep Storehouse Back" },
     ],
     [
-      "SK/SFF: Hefty Cracked Pot - to NW down elevator, on bed",
+      "SK/SFiF: Hefty Cracked Pot - to NW down elevator, on bed",
       { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
     ],
     [
-      "SK/SFF: Battlefield Priest's Cookbook [4] - to NW down elevator, behind illusory wall next to stairs",
+      "SK/SFiF: Battlefield Priest's Cookbook [4] - to NW down elevator, behind illusory wall next to stairs",
       { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
     ],
     [
-      "SK/SFF: Gold-Pickled Fowl Foot - to NW down elevator, to W in dead-end",
+      "SK/SFiF: Gold-Pickled Fowl Foot - to NW down elevator, to W in dead-end",
       { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
     ],
     [
-      "SK/SFF: Ash of War: Wall of Sparks - to NW down elevator, on balcony",
+      "SK/SFiF: Ash of War: Wall of Sparks - to NW down elevator, on balcony",
       { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
     ],
     [
-      "SK/SFF: Iris of Grace - to NW down elevator, by altar",
+      "SK/SFiF: Iris of Grace - to NW down elevator, by altar",
       { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
     ],
     [
-      "SK/SFF: Innard Meat - to NW down elevator, down stairs on right",
+      "SK/SFiF: Innard Meat - to NW down elevator, down stairs on right",
       { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
     ],
     [
@@ -9854,20 +9935,20 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
     ],
     [
-      "SK/SFF: Raw Meat Dumpling - enemy drop to NW down elevator, to W in dead-end",
-      { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
+      "SK/SFiF: Raw Meat Dumpling - enemy drop to NW down elevator, to W in dead-end",
+      { groups: ["DLC", "Drop"], region: "Shadow Keep, West Rampart" },
     ],
     [
-      "SK/SFF: Living Jar Shard - enemy drop to NW down elevator, to W in dead-end",
-      { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
+      "SK/SFiF: Living Jar Shard - enemy drop to NW down elevator, to W in dead-end",
+      { groups: ["DLC", "Drop"], region: "Shadow Keep, West Rampart" },
     ],
     [
       "SK/WR: Salza's Hood - enemy drop to W end of bridge",
-      { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
+      { groups: ["DLC", "Drop"], region: "Shadow Keep, West Rampart" },
     ],
     [
       "SK/WR: Rain of Fire - enemy drop to W end of bridge",
-      { groups: ["DLC"], region: "Shadow Keep, West Rampart" },
+      { groups: ["DLC", "Drop"], region: "Shadow Keep, West Rampart" },
     ],
     [
       "SCF/GDP: St. Trina Disciple's Cookbook [3] - right of St. Trina",
@@ -9875,7 +9956,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SCF/GDP: St. Trina's Smile - Thiollier invader drop, after you die to St. Trina four times and tell him your findings",
-      { groups: ["DLC"], isMissable: true, region: "Stone Coffin Fissure" },
+      { groups: ["DLC", "Drop"], isMissable: true, region: "Stone Coffin Fissure" },
     ],
     [
       "SCF/GDP: St. Trina's Blossom - on St. Trina's body after EI mainboss",
@@ -9938,15 +10019,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SCF/FW: Multilayered Ring of Light - enemy drop to NE up through cave out to SE",
-      { groups: ["DLC"], region: "Stone Coffin Fissure" },
+      { groups: ["DLC", "Drop"], region: "Stone Coffin Fissure" },
     ],
     [
       "SCF/FW: Smithing Stone [8] x7 - enemy drop to NE up in cave",
-      { groups: ["DLC"], region: "Stone Coffin Fissure" },
+      { groups: ["DLC", "Drop"], region: "Stone Coffin Fissure" },
     ],
     [
       "SCF/FW: Congealed Putrescence x5 - enemy drop to NE up in cave",
-      { groups: ["DLC"], region: "Stone Coffin Fissure" },
+      { groups: ["DLC", "Drop"], region: "Stone Coffin Fissure" },
     ],
     [
       "FRM: Remembrance of the Mother of Fingers - mainboss drop",
@@ -10023,1549 +10104,1717 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "MM/SFC: Revered Spirit Ash - enemy drop to W, in library by S wall",
-      { groups: ["DLC"], region: "Midra's Manse" },
+      { groups: ["DLC", "Drop"], region: "Midra's Manse" },
     ],
     [
       "WP/(TCC): Nomadic Warrior's Cookbook [9] - behind imp statue",
-      { groups: ["Dungeon"], region: "Tombsward Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Tombsward Catacombs" },
     ],
     [
       "WP/(TCC): Lhutel the Headless - boss drop",
-      { groups: ["Dungeon"], region: "Tombsward Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Tombsward Catacombs" },
     ],
     [
       "WP/(TCC): Human Bone Shard x5 - in path of fire spitter",
-      { groups: ["Dungeon"], region: "Tombsward Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Tombsward Catacombs" },
     ],
     [
       "WP/(TCC): Golden Rune [2] -  above fire spitter",
-      { groups: ["Dungeon"], region: "Tombsward Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Tombsward Catacombs" },
     ],
     [
       'WP/(TCC): Prattling Pate "Thank you" - room past fire spitter',
-      { groups: ["Dungeon"], region: "Tombsward Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Tombsward Catacombs" },
     ],
     [
       "WP/(IC): Demi-Human Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Impaler's Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Impaler's Catacombs" },
     ],
     [
       "WP/(IC): Root Resin x3 - back SW of sewer area",
-      { groups: ["Dungeon"], region: "Impaler's Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Impaler's Catacombs" },
     ],
     [
       'WP/(IC): Prattling Pate "Please help" - start of sewer area',
-      { groups: ["Dungeon"], region: "Impaler's Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Impaler's Catacombs" },
     ],
     [
       "LG/(SC): Noble Sorcerer Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Stormfoot Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Stormfoot Catacombs" },
     ],
-    ["LG/(SC): Root Resin x2 - first room", { groups: ["Dungeon"], region: "Stormfoot Catacombs" }],
+    [
+      "LG/(SC): Root Resin x2 - first room",
+      { groups: ["Dungeon", "Catacombs"], region: "Stormfoot Catacombs" },
+    ],
     [
       "LG/(SC): Smoldering Butterfly x3 - behind second fire spitter",
-      { groups: ["Dungeon"], region: "Stormfoot Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Stormfoot Catacombs" },
     ],
     [
       "LG/(SC): Wandering Noble Ashes - room at end of hall after latter",
-      { groups: ["Dungeon"], region: "Stormfoot Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Stormfoot Catacombs" },
     ],
     [
       'LG/(SC): Prattling Pate "Hello" - behind first fire spitter',
-      { groups: ["Dungeon"], region: "Stormfoot Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Stormfoot Catacombs" },
     ],
     [
       "LL/(REC): Glintstone Sorcerer Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Road's End Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Road's End Catacombs" },
     ],
     [
       "LL/(REC): Root Resin x3 - on path towards boss room",
-      { groups: ["Dungeon"], region: "Road's End Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Road's End Catacombs" },
     ],
     [
       "LL/(REC): Raya Lucaria Soldier Ashes - in chest in hidden dead-end room",
-      { groups: ["Dungeon"], region: "Road's End Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Road's End Catacombs" },
     ],
     [
       "LL/(REC): Human Bone Shard x5 - under second platform",
-      { groups: ["Dungeon"], region: "Road's End Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Road's End Catacombs" },
     ],
     [
       "LL/(REC): Rune Arc - in illusory room under lever",
-      { groups: ["Dungeon"], region: "Road's End Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Road's End Catacombs" },
     ],
     [
       "LL/(REC): Watchdog's Staff - under second platform",
-      { groups: ["Dungeon"], region: "Road's End Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Road's End Catacombs" },
     ],
     [
       "LG/(MCC): Banished Knight Engvall - boss drop",
-      { groups: ["Dungeon"], region: "Murkwater Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Murkwater Catacombs" },
     ],
-    ["LG/(MCC): Root Resin x5 - by lever", { groups: ["Dungeon"], region: "Murkwater Catacombs" }],
+    [
+      "LG/(MCC): Root Resin x5 - by lever",
+      { groups: ["Dungeon", "Catacombs"], region: "Murkwater Catacombs" },
+    ],
     [
       "LL/(BKC): Twinsage Sorcerer Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Black Knife Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Black Knife Catacombs" },
     ],
     [
       "LL/(BKC): Assassin's Cerulean Dagger - alt boss drop",
-      { groups: ["Dungeon"], region: "Black Knife Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Black Knife Catacombs" },
     ],
     [
       "LL/(BKC): Black Knifeprint - alt boss drop",
-      { groups: ["Dungeon"], region: "Black Knife Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Black Knife Catacombs" },
     ],
     [
       "LL/(BKC): Rosus' Axe - behind imp statue near boss door",
-      { groups: ["Dungeon"], region: "Black Knife Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Black Knife Catacombs" },
     ],
     [
       "LL/(BKC): Rune Arc - W side of water area",
-      { groups: ["Dungeon"], region: "Black Knife Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Black Knife Catacombs" },
     ],
     [
       "LL/(BKC): Deathroot - in chest after boss",
-      { groups: ["Dungeon"], region: "Black Knife Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Black Knife Catacombs" },
     ],
     [
       "LL/(BKC): Spellproof Dried Liver - in middle of cleaver room",
-      { groups: ["Dungeon"], region: "Black Knife Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Black Knife Catacombs" },
     ],
     [
       "LL/(CC): Kaiden Sellsword Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Root Resin x5 - W from first elevator",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Nox Mirrorhelm - behind imp statue, in SW corner",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Golden Rune [3] - dead-end at top of main room",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Page Ashes - on alter S of lever",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Rune Arc - understairs next to imp statue, in SW corner",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Old Fang x3 - next to lever",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Hefty Beast Bone x3 - bottom of main room, S side",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "LL/(CC): Scythe - dead-end room at top of main room",
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       'LL/(CC): Prattling Pate "Wonderful" - bottom of main room, N side',
-      { groups: ["Dungeon"], region: "Cliffbottom Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Cliffbottom Catacombs" },
     ],
     [
       "AP/(WC): Ancient Dragon Apostle's Cookbook [1] - path under huge crusher",
-      { groups: ["Dungeon"], region: "Wyndham Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Wyndham Catacombs" },
     ],
     [
       "AP/(WC): Glovewort Picker's Bell Bearing [1] - boss drop",
-      { groups: ["Dungeon"], region: "Wyndham Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Wyndham Catacombs" },
     ],
     [
       "AP/(WC): Golden Rune [5] - path under huge crusher",
-      { groups: ["Dungeon"], region: "Wyndham Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Wyndham Catacombs" },
     ],
     [
       "AP/(WC): Magic Grease x2 - path under huge crusher",
-      { groups: ["Dungeon"], region: "Wyndham Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Wyndham Catacombs" },
     ],
     [
       "AP/(WC): Lightning Scorpion Charm - behind imp statue",
-      { groups: ["Dungeon"], region: "Wyndham Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Wyndham Catacombs" },
     ],
     [
       "AP/(SHG): Ancient Dragon Knight Kristoff - boss drop",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "AP/(SHG): Crimson Seed Talisman - behind imp statue",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "AP/(SHG): Leyndell Soldier Ashes - behind breakable floor",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "AP/(SHG): Dragoncrest Shield Talisman +1 - ride up first cleaver, behind imp statue",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "AP/(SHG): Root Resin x3 - after ladder drop down on bridge",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       'AP/(SHG): Prattling Pate "Let\'s get to it" - big dead-end room after bridge',
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "AP/(SHG): Human Bone Shard x5 - after ladder drop down",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
-    ],
-    [
-      "AP/(SHG): Ghost Glovewort [4] - enemy drop after ladder drop down, only after boss door is open",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "AP/(SHG): Ghost Glovewort [4] - enemy drop left path under stairs",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Sainted Hero's Grave" },
+    ],
+    [
+      "AP/(SHG): Ghost Glovewort [4] - enemy drop after ladder drop down, only after boss door is open",
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "AP/(SHG): Ghost Glovewort [4] - enemy drop after ladder drop down",
-      { groups: ["Dungeon"], region: "Sainted Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Sainted Hero's Grave" },
     ],
     [
       "MtG/(GHG): Bloodhound Knight Floh - boss drop",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Deathroot - chest after boss",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Ringed Finger - chest bottom of first chariot ramp",
-      { groups: ["Out of the Way", "Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Out of the Way", "Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Golden Rune [6] - dead-end S of fire spitter",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Smoldering Butterfly x6 - drop down to ledge second chariot ramp",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Stonesword Key - top of second chariot ramp",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Gelmir Knight Helm - after drop down second chariot ramp by coffin",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Gelmir Knight Armor - after drop down second chariot ramp by coffin",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Gelmir Knight Gauntlets - after drop down second chariot ramp by coffin",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Gelmir Knight Greaves - after drop down second chariot ramp by coffin",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Root Resin x5 - after drop down second chariot ramp, behind some pots of ladder",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Beast Blood x3 - by ladder after chariot ride",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Mantis Blade - enemy drop before lava section of second chariot ramp",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Bloodhound Knight Helm - enemy drop after drop down second chariot ramp",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Bloodhound Knight Armor - enemy drop after drop down second chariot ramp",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Bloodhound Knight Gauntlets - enemy drop after drop down second chariot ramp",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "MtG/(GHG): Bloodhound Knight Greaves - enemy drop after drop down second chariot ramp",
-      { groups: ["Dungeon"], region: "Gelmir Hero's Grave" },
+      { groups: ["Drop", "Dungeon", "Grave"], region: "Gelmir Hero's Grave" },
     ],
     [
       "CO/(AHG): Ordovis's Greatsword - boss drop",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Crucible Axe Helm - boss drop",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Crucible Axe Armor - boss drop",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Crucible Gauntlets - boss drop",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Crucible Greaves - boss drop",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Holy Grease x2 - on beams bottom of big ramp",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Fan Daggers x5 - by small bridge first ramp",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Golden Rune [7] - bottom of big ramp",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Crucible Feather Talisman - bottom of ramp after beam parkour, E dead-end",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Golden Epitaph - behind imp statue",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Great Dragonfly Head x3 - after you raise the light to destroy the chariots",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Stonesword Key - middle of big ramp",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Vulgar Militia Ashes - down dead-end N end of beams bottom of big ramp",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Tree Sentinel Helm - destroy chariots",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Tree Sentinel Armor - destroy chariots",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Tree Sentinel Gauntlets - destroy chariots",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Tree Sentinel Greaves - destroy chariots",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "CO/(AHG): Ash of War: Holy Ground - destroy chariots",
-      { groups: ["Dungeon"], region: "Auriza Hero's Grave" },
+      { groups: ["Dungeon", "Grave"], region: "Auriza Hero's Grave" },
     ],
     [
       "LG/(DC): Assassin's Crimson Dagger - boss drop",
-      { groups: ["Dungeon"], region: "Deathtouched Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Deathtouched Catacombs" },
     ],
-    ["LG/(DC): Deathroot - boss chest", { groups: ["Dungeon"], region: "Deathtouched Catacombs" }],
-    ["LG/(DC): Bloodrose x3 - by lever", { groups: ["Dungeon"], region: "Deathtouched Catacombs" }],
+    [
+      "LG/(DC): Deathroot - boss chest",
+      { groups: ["Dungeon", "Catacombs"], region: "Deathtouched Catacombs" },
+    ],
+    [
+      "LG/(DC): Bloodrose x3 - by lever",
+      { groups: ["Dungeon", "Catacombs"], region: "Deathtouched Catacombs" },
+    ],
     [
       "LG/(DC): Uchigatana - down small tunnel on ledge",
-      { groups: ["Dungeon"], region: "Deathtouched Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Deathtouched Catacombs" },
     ],
     [
       "AP/(UC): Perfumer Tricia - boss drop",
-      { groups: ["Dungeon"], region: "Unsightly Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Unsightly Catacombs" },
     ],
     [
       "AP/(UC): Winged Misbegotten Ashes - main path, in corner staircase pit",
-      { groups: ["Dungeon"], region: "Unsightly Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Unsightly Catacombs" },
     ],
     [
       "AP/(UC): Rune Arc - left of the lever",
-      { groups: ["Dungeon"], region: "Unsightly Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Unsightly Catacombs" },
     ],
     [
       'AP/(UC): Prattling Pate "Apologies" - across from the lever',
-      { groups: ["Dungeon"], region: "Unsightly Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Unsightly Catacombs" },
     ],
     [
       "CO/(AST): Cracked Pot - illusory wall chest, normal chest, in sewer area, left item",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Cracked Pot - illusory wall chest, normal chest, in sewer area, right item",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Cracked Pot - sewer room after second trap chest, left item",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Cracked Pot - sewer room after second trap chest, right item",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Ritual Pot - illusory wall chest x2 then up ladder, follow to dead-end",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       'CO/(AST): Ritual Pot - after illusory wall chest, head N from place lever "would" be',
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Perfumer's Cookbook [3] - sewer room after second trap chest",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Soldjars of Fortune Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Golden Rune [7] - after illusory wall chest",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Smithing Stone [5] - illusory wall chest x2 then up ladder, follow to dead-end",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       'CO/(AST): Root Resin x2 - after illusory wall chest, head N from place lever "would" be',
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Raw Meat Dumpling - enemy drop 1 sewer room after second trap chest",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Living Jar Shard - enemy drop 1 sewer room after second trap chest",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Raw Meat Dumpling - enemy drop 2 sewer room after second trap chest",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Living Jar Shard - enemy drop 2 sewer room after second trap chest",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       'CO/(AST): Raw Meat Dumpling - enemy drop after illusory wall chest, head N from place lever "would" be',
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       'CO/(AST): Living Jar Shard - enemy drop after illusory wall chest, head N from place lever "would" be',
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Raw Meat Dumpling - enemy drop illusory wall chest x2 then up ladder, follow to dead-end",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CO/(AST): Living Jar Shard - enemy drop illusory wall chest x2 then up ladder, follow to dead-end",
-      { groups: ["Dungeon"], region: "Auriza Side Tomb" },
+      { groups: ["Drop", "Dungeon", "Catacombs"], region: "Auriza Side Tomb" },
     ],
     [
       "CL/(MEC): Mad Pumpkin Head Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Minor Erdtree Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Minor Erdtree Catacombs" },
     ],
     [
       "CL/(MEC): Imp Head (Wolf) - under elevator, right exit from rot room, up ladder, at end",
-      { groups: ["Dungeon"], region: "Minor Erdtree Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Minor Erdtree Catacombs" },
     ],
     [
       "CL/(MEC): Grave Violet x3 - under elevator, in rot room",
-      { groups: ["Dungeon"], region: "Minor Erdtree Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Minor Erdtree Catacombs" },
     ],
     [
       "CL/(MEC): Sacramental Bud x2 - upper rot room behind elevator, take long way",
-      { groups: ["Dungeon"], region: "Minor Erdtree Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Minor Erdtree Catacombs" },
     ],
     [
       "CL/(MEC): Aeonian Butterfly - rot room behind elevator",
-      { groups: ["Dungeon"], region: "Minor Erdtree Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Minor Erdtree Catacombs" },
     ],
     [
       "CL/(MEC): Golden Rune [4] - under elevator, right exit from rot room, at end",
-      { groups: ["Dungeon"], region: "Minor Erdtree Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Minor Erdtree Catacombs" },
     ],
     [
       "CL/(CCC): Kindred of Rot Ashes - boss drop",
-      { groups: ["Dungeon"], region: "Caelid Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Caelid Catacombs" },
     ],
     [
       "CL/(CCC): Miranda Sprout Ashes - illusory wall under stairs",
-      { groups: ["Dungeon"], region: "Caelid Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Caelid Catacombs" },
     ],
-    ["CL/(WDC): Golden Seed - boss drop", { groups: ["Dungeon"], region: "War-Dead Catacombs" }],
+    [
+      "CL/(WDC): Golden Seed - boss drop",
+      { groups: ["Dungeon", "Catacombs"], region: "War-Dead Catacombs" },
+    ],
     [
       "CL/(WDC): Redmane Knight Ogha - boss drop",
-      { groups: ["Dungeon"], region: "War-Dead Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "War-Dead Catacombs" },
     ],
     [
       "CL/(WDC): Golden Rune [6] - lower fight room NE from middle",
-      { groups: ["Dungeon"], region: "War-Dead Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "War-Dead Catacombs" },
     ],
     [
       "CL/(WDC): Magic Grease x3 - middle of fight room",
-      { groups: ["Dungeon"], region: "War-Dead Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "War-Dead Catacombs" },
     ],
     [
       "CL/(WDC): Radahn Soldier Ashes - small rot room near lever",
-      { groups: ["Dungeon"], region: "War-Dead Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "War-Dead Catacombs" },
     ],
     [
       "CL/(WDC): Silver-Pickled Fowl Foot - lower fight room SE side",
-      { groups: ["Dungeon"], region: "War-Dead Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "War-Dead Catacombs" },
     ],
     [
       "CL/(WDC): Collapsing Stars - lower fight room W side",
-      { groups: ["Dungeon"], region: "War-Dead Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "War-Dead Catacombs" },
     ],
     [
       "FP/(GCHG): Zamor Curved Sword - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Zamor Mask - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Zamor Armor - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Zamor Bracelets - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Zamor Legwraps - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Cranial Vessel Candlestand - upper room after fire spitter, behind imp statue",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Flame, Protect Me - behind imp statue",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Giant's Seal - below the bridge to the boss door",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Freezing Grease - upper room after fire spitter, next to imp statue",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "FP/(GCHG): Golden Rune [11] - first illusory wall to right at start, in window",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
+      { groups: ["Dungeon", "Grave", "Post Leyndell"], region: "Giant-Conquering Hero's Grave" },
     ],
     [
       "MotG/(GMC): Ritual Pot - down chain elevator, follow path to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Glovewort Picker's Bell Bearing [2] - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Golden Seed - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Golden Rune [10] - next to lever",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Stimulating Boluses - down chain elevator, next to drop down near dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Nascent Butterfly - down chain elevator, go down drop down near dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Root Resin x5 - down chain elevator, go down drop down near dead-end, up second chain elevator",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Fire Monk Ashes - in chest down main elevator x2, follow path to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Deathroot - in chest after boss",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Raw Meat Dumpling - enemy drop, down chain elevator, go down drop down near dead-end, halfway along path in dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Living Jar Shard - enemy drop, down chain elevator, go down drop down near dead-end, halfway along path in dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Raw Meat Dumpling - enemy drop, down chain elevator, go down drop down near dead-end, follow path to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Living Jar Shard - enemy drop, down chain elevator, go down drop down near dead-end, follow path to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Raw Meat Dumpling - enemy drop down chain elevator, follow path to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Living Jar Shard - enemy drop down chain elevator, follow path to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Raw Meat Dumpling - enemy drop, down chain elevator, go down drop down near dead-end, under second chain elevator",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Living Jar Shard - enemy drop, down chain elevator, go down drop down near dead-end, under second chain elevator",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Raw Meat Dumpling - enemy drop sewer room after chain elevator",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "MotG/(GMC): Living Jar Shard - enemy drop sewer room after chain elevator",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Giants' Mountaintop Catacombs" },
+      {
+        groups: ["Drop", "Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Giants' Mountaintop Catacombs",
+      },
     ],
     [
       "CS/(CSC): Rotten Gravekeeper Cloak - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Consecrated Snowfield Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Consecrated Snowfield Catacombs",
+      },
     ],
     [
       "CS/(CSC): Great Grave Glovewort x2 - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Consecrated Snowfield Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Consecrated Snowfield Catacombs",
+      },
     ],
     [
       "CS/(CSC): Golden Rune [12] - next to lever",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Consecrated Snowfield Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Consecrated Snowfield Catacombs",
+      },
     ],
     [
       "CS/(CSC): Rejuvenating Boluses - ride up the first frost spitter",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Consecrated Snowfield Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Consecrated Snowfield Catacombs",
+      },
     ],
     [
       "CS/(CSC): Root Resin x4 - bottom of the big room",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Consecrated Snowfield Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Consecrated Snowfield Catacombs",
+      },
     ],
     [
       "CS/(CSC): Human Bone Shard x8 - W from big room, up to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Consecrated Snowfield Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Consecrated Snowfield Catacombs",
+      },
     ],
     [
       "CS/(CSC): Imp Head (Elder) - W from big room, up to dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Consecrated Snowfield Catacombs" },
+      {
+        groups: ["Dungeon", "Catacombs", "Post Leyndell"],
+        region: "Consecrated Snowfield Catacombs",
+      },
     ],
     [
       "CS/(HPH): Blackflame Monk Amon - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Warming Stone x2 - N from wood door",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Sacramental Bud x3 - N from drop off",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Hero's Rune [1] - drop off of invisable walkway to platform",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Old Fang x6 - next to lever",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Root Resin x4 - under lever",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Freezing Grease x5 - on stairs heading towards CS",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Spelldrake Talisman +2 - W from boss door up elevator",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Silver Scarab - in chest S from drop off behind illusory wall",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
     [
       "CS/(HPH): Deathroot - in chest after boss",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
+      { groups: ["Dungeon", "Catacombs", "Post Leyndell"], region: "Hidden Path to the Haligtree" },
     ],
-    ["WP/(EC): Spelldrake Talisman - boss drop", { groups: ["Dungeon"], region: "Earthbore Cave" }],
+    [
+      "WP/(EC): Spelldrake Talisman - boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Earthbore Cave" },
+    ],
     [
       "WP/(EC): Golden Rune [1] - right path from entrance chest",
-      { groups: ["Dungeon"], region: "Earthbore Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Earthbore Cave" },
     ],
-    ["WP/(EC): Glowstone x5 - past skylight", { groups: ["Dungeon"], region: "Earthbore Cave" }],
-    ["WP/(EC): Kukri x8 - past skylight", { groups: ["Dungeon"], region: "Earthbore Cave" }],
+    [
+      "WP/(EC): Glowstone x5 - past skylight",
+      { groups: ["Dungeon", "Cave"], region: "Earthbore Cave" },
+    ],
+    [
+      "WP/(EC): Kukri x8 - past skylight",
+      { groups: ["Dungeon", "Cave"], region: "Earthbore Cave" },
+    ],
     [
       "WP/(EC): Smoldering Butterfly x5 - in boss room",
-      { groups: ["Dungeon"], region: "Earthbore Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Earthbore Cave" },
     ],
-    ["WP/(EC): Trina's Lily - in boss room", { groups: ["Dungeon"], region: "Earthbore Cave" }],
+    [
+      "WP/(EC): Trina's Lily - in boss room",
+      { groups: ["Dungeon", "Cave"], region: "Earthbore Cave" },
+    ],
     [
       "WP/(EC): Pickled Turtle Neck x3 - entrance chest",
-      { groups: ["Dungeon"], region: "Earthbore Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Earthbore Cave" },
     ],
     [
       "WP/(TCV): Nomadic Warrior's Cookbook [8] - item 2 right of big room",
-      { groups: ["Dungeon"], region: "Tombsward Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Tombsward Cave" },
     ],
     [
       "WP/(TCV): Viridian Amber Medallion - boss drop",
-      { groups: ["Dungeon"], region: "Tombsward Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Tombsward Cave" },
     ],
     [
       "WP/(TCV): Golden Rune [2] - before big room",
-      { groups: ["Dungeon"], region: "Tombsward Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Tombsward Cave" },
     ],
     [
       "WP/(TCV): Furlcalling Finger Remedy - big room",
-      { groups: ["Dungeon"], region: "Tombsward Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Tombsward Cave" },
     ],
     [
       "WP/(TCV): Poisonbone Dart x6 - room after big room",
-      { groups: ["Dungeon"], region: "Tombsward Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Tombsward Cave" },
     ],
     [
       "WP/(TCV): Arteria Leaf - right of big room",
-      { groups: ["Dungeon"], region: "Tombsward Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Tombsward Cave" },
     ],
     [
       "WP/(TCV): Immunizing White Cured Meat - item 1 right of big room",
-      { groups: ["Dungeon"], region: "Tombsward Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Tombsward Cave" },
     ],
-    ["LG/(GC): Cracked Pot - first room", { groups: ["Dungeon"], region: "Groveside Cave" }],
-    ["LG/(GC): Flamedrake Talisman - boss drop", { groups: ["Dungeon"], region: "Groveside Cave" }],
-    ["LG/(GC): Golden Rune [1] - first room", { groups: ["Dungeon"], region: "Groveside Cave" }],
-    ["LG/(GC): Glowstone x3 - first room", { groups: ["Dungeon"], region: "Groveside Cave" }],
+    [
+      "LG/(GC): Cracked Pot - first room",
+      { groups: ["Dungeon", "Cave"], region: "Groveside Cave" },
+    ],
+    [
+      "LG/(GC): Flamedrake Talisman - boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Groveside Cave" },
+    ],
+    [
+      "LG/(GC): Golden Rune [1] - first room",
+      { groups: ["Dungeon", "Cave"], region: "Groveside Cave" },
+    ],
+    [
+      "LG/(GC): Glowstone x3 - first room",
+      { groups: ["Dungeon", "Cave"], region: "Groveside Cave" },
+    ],
     [
       "LL/(SC): Winged Sword Insignia - boss drop",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Golden Rune [3] - near entrance",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Golden Rune [4] - in middle of first room poison",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Serpent Arrow x15 - first room middle dead-end exit, middle item",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Golden Rune [5] - first room middle dead-end exit, right item",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Glowstone x5 - upper part near first room second exit",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Poison Grease x2 - near boss room",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Sage Hood - first room middle dead-end exit, left item",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Sage Robe - first room middle dead-end exit, left item",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Sage Trousers - first room middle dead-end exit, left item",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(SC): Golden Rune [6] - first room middle dead-end exit, NE enemy drop",
-      { groups: ["Dungeon"], region: "Stillwater Cave" },
+      { groups: ["Drop", "Dungeon", "Cave"], region: "Stillwater Cave" },
     ],
     [
       "LL/(LCC): Cerulean Amber Medallion - boss drop",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Hefty Beast Bone x3 - upper W side of first room",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Throwing Dagger x5 - room after dropdown path",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Golden Rune [5] - after room after dropdown path",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Soft Cotton x2 - ledge near bottom of pit",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Smithing Stone [4] - bottom of pit",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Smithing Stone [2] - bottom of pit",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Lump of Flesh - bottom of pit",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Arteria Leaf - in chest beside grace",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "LL/(LCC): Spear Talisman - in chest W path from first room",
-      { groups: ["Dungeon"], region: "Lakeside Crystal Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Lakeside Crystal Cave" },
     ],
     [
       "MtG/(SC): Kindred of Rot's Exultation - boss drop",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Poison Grease x3 - to NE in first big cave",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Lump of Flesh x4 - first big cave, up left path in dead-end",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Preserving Boluses - first big cave, right path, on left in alcove",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Mushroom Head - poison waterfall, follow left path to dead-end",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Mushroom Body - poison waterfall, follow left path to dead-end",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Mushroom Arms - poison waterfall, follow left path to dead-end",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Mushroom Legs - poison waterfall, follow left path to dead-end",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Poisonbone Dart x10 - halfway down hole on corpse",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Golden Rune [6] - bottom of hole to W",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Golden Rune [7] - poison waterfall, left path, on cliff",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
     [
       "MtG/(SC): Immunizing Cured Meat - poison waterfall, follow left path to dead-end",
-      { groups: ["Dungeon"], region: "Seethewater Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Seethewater Cave" },
     ],
-    ["MtG/(VC): Jar Cannon - boss drop", { groups: ["Dungeon"], region: "Volcano Cave" }],
+    ["MtG/(VC): Jar Cannon - boss drop", { groups: ["Dungeon", "Cave"], region: "Volcano Cave" }],
     [
       "MtG/(VC): Golden Rune [6] - right path of 3 way",
-      { groups: ["Dungeon"], region: "Volcano Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Volcano Cave" },
     ],
     [
       "MtG/(VC): Sliver of Meat x6 - right path of 3 way, drop to ledge, in dead-end",
-      { groups: ["Dungeon"], region: "Volcano Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Volcano Cave" },
     ],
     [
       "MtG/(VC): Arteria Leaf x3 - right path of 3 way, drop to ledge, in dead-end",
-      { groups: ["Dungeon"], region: "Volcano Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Volcano Cave" },
     ],
     [
       "MtG/(VC): Lump of Flesh x5 - SW of boss door",
-      { groups: ["Dungeon"], region: "Volcano Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Volcano Cave" },
     ],
     [
       "MtG/(VC): Coil Shield - right path of 3 way, drop to ledge, in dead-end",
-      { groups: ["Dungeon"], region: "Volcano Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Volcano Cave" },
     ],
     [
       "DB/(DC): Flamedrake Talisman +2 - boss drop",
-      { groups: ["Dungeon"], region: "Dragonbarrow Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Dragonbarrow Cave" },
     ],
-    ["DB/(DC): Warming Stone - first room", { groups: ["Dungeon"], region: "Dragonbarrow Cave" }],
+    [
+      "DB/(DC): Warming Stone - first room",
+      { groups: ["Dungeon", "Cave"], region: "Dragonbarrow Cave" },
+    ],
     [
       "DB/(DC): Golden Rune [12] - first room",
-      { groups: ["Dungeon"], region: "Dragonbarrow Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Dragonbarrow Cave" },
     ],
     [
       "DB/(DC): Bull-Goat's Talisman - second room, before dropdown",
-      { groups: ["Dungeon"], region: "Dragonbarrow Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Dragonbarrow Cave" },
     ],
     [
       "DB/(DC): Golden Rune [8] - bottom of dropdown",
-      { groups: ["Dungeon"], region: "Dragonbarrow Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Dragonbarrow Cave" },
     ],
     [
       "DB/(DC): Beast Blood x3 - bottom of dropdown",
-      { groups: ["Dungeon"], region: "Dragonbarrow Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Dragonbarrow Cave" },
     ],
     [
       "DB/(SH): Stars of Ruin - lower first big room N side, need Sellian Sealbreaker, given by Lusat",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Lusat's Glintstone Crown - side with Sellen, lower first big room N side, where Lusat was",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Lusat's Robe - side with Sellen, lower first big room N side, where Lusat was",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Lusat's Manchettes - side with Sellen, lower first big room N side, where Lusat was",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Old Sorcerer's Legwraps - side with Sellen, lower first big room N side, where Lusat was",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
-    ["DB/(SH): Crystal Torrent - boss drop", { groups: ["Dungeon"], region: "Sellia Hideaway" }],
+    [
+      "DB/(SH): Crystal Torrent - boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
+    ],
     [
       "DB/(SH): Golden Rune [3] - in front of the illusory wall",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Lost Ashes of War - lower first big room",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Golden Rune [5] - lower first big room",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Stimulating Boluses - lower first big room",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Somber Smithing Stone [4] - route from lower first big room back up",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Preserving Boluses x3 - second big room, follow right side",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Crystal Dart x10 - lower second big room",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Golden Rune [5] - first big room, drop to left crystal",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Glowstone x4 - first big room, by camp",
-      { groups: ["Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Crystal Spear - chest second big room, follow right side, behind illusory wall near corpse",
-      { groups: ["Hidden", "Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Hidden", "Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Crystalian Ashes - second big room, right of entrance follow crystal drop down path",
-      { groups: ["Hidden", "Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Hidden", "Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "DB/(SH): Ghost Glovewort [4] - enemy drop lower first big room",
-      { groups: ["Drop", "Dungeon"], region: "Sellia Hideaway" },
+      { groups: ["Drop", "Dungeon", "Cave"], region: "Sellia Hideaway" },
     ],
     [
       "CS/(CF): Golden Order Greatsword - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Golden Rune [7] - next to grace",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Freezing Grease - left path from upper ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Hero's Rune [2] - on ice pillar upper ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Rune Arc - past ice pillar area, in dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Miquella's Lily x3 - under the ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Nascent Butterfly - NE alcove of upper ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Thawfrost Boluses x3 - under the ice sheet, next to hole",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Crystal Dart x8 - under the ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Thawfrost Boluses x2 - under the ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Freezing Grease x6 - under the ice sheet in hole",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Freezing Grease x4 - middle of upper ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Golden Rune [10] - SE side of upper ice sheet",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
     [
       "CS/(CF): Spiritflame Arrow x10 - past ice pillar area, in dead-end",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Cave of the Forlorn" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Cave of the Forlorn" },
     ],
-    ["LG/(CC): Tailoring Tools - boss drop", { groups: ["Dungeon"], region: "Coastal Cave" }],
-    ["LG/(CC): Sewing Needle - boss drop", { groups: ["Dungeon"], region: "Coastal Cave" }],
-    ["LG/(CC): Land Octopus Ovary - before boss", { groups: ["Dungeon"], region: "Coastal Cave" }],
-    ["LG/(CC): Smoldering Butterfly - after boss", { groups: ["Dungeon"], region: "Coastal Cave" }],
-    ["LG/(HC): Blue Dancer Charm - boss drop", { groups: ["Dungeon"], region: "Highroad Cave" }],
+    [
+      "LG/(CC): Tailoring Tools - boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Coastal Cave" },
+    ],
+    ["LG/(CC): Sewing Needle - boss drop", { groups: ["Dungeon", "Cave"], region: "Coastal Cave" }],
+    [
+      "LG/(CC): Land Octopus Ovary - before boss",
+      { groups: ["Dungeon", "Cave"], region: "Coastal Cave" },
+    ],
+    [
+      "LG/(CC): Smoldering Butterfly - after boss",
+      { groups: ["Dungeon", "Cave"], region: "Coastal Cave" },
+    ],
+    [
+      "LG/(HC): Blue Dancer Charm - boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
+    ],
     [
       "LG/(HC): Golden Rune [1] - past second hole",
-      { groups: ["Dungeon"], region: "Highroad Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
     ],
     [
       "LG/(HC): Arteria Leaf x3 - on ledge before water area",
-      { groups: ["Dungeon"], region: "Highroad Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
     ],
     [
       "LG/(HC): Smithing Stone [1] x3 - below water entrance ledge",
-      { groups: ["Dungeon"], region: "Highroad Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
     ],
     [
       "LG/(HC): Smithing Stone [2] - top of small waterfall area",
-      { groups: ["Dungeon"], region: "Highroad Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
     ],
     [
       "LG/(HC): Golden Rune [4] - top of small waterfall area",
-      { groups: ["Dungeon"], region: "Highroad Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
     ],
     [
       "LG/(HC): Fire Grease x2 - below ledge before water area",
-      { groups: ["Dungeon"], region: "Highroad Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
     ],
     [
       "LG/(HC): Furlcalling Finger Remedy - past miniboss on ledge",
-      { groups: ["Dungeon"], region: "Highroad Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
     ],
-    ["LG/(HC): Shamshir - center of water area", { groups: ["Dungeon"], region: "Highroad Cave" }],
+    [
+      "LG/(HC): Shamshir - center of water area",
+      { groups: ["Dungeon", "Cave"], region: "Highroad Cave" },
+    ],
     [
       "AP/(PG): Perfume Bottle - in chest next to root in second room",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Great Omenkiller Cleaver - boss drop",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Living Jar Shard x10 - in chest next to root in second room",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Living Jar Shard x5 - first room in water",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Arteria Leaf x3 - on root in massive chasm",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Golden Rune [5] - next to boss door, left item",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Miranda Powder x6 - next to boss door, far item",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Warming Stone - next to boss door, right item",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
     [
       "AP/(PG): Golden Rune [5] - next to boss door, by door",
-      { groups: ["Dungeon"], region: "Perfumer's Grotto" },
+      { groups: ["Dungeon", "Cave"], region: "Perfumer's Grotto" },
     ],
-    ["AP/(SCV): Concealing Veil - boss drop", { groups: ["Dungeon"], region: "Sage's Cave" }],
-    ["AP/(SCV): Family Heads - hidden boss drop", { groups: ["Dungeon"], region: "Sage's Cave" }],
+    [
+      "AP/(SCV): Concealing Veil - boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
+    ],
+    [
+      "AP/(SCV): Family Heads - hidden boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
+    ],
     [
       "AP/(SCV): Rejuvenating Boluses x5 - in chest next to another chest, right chest",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Lost Ashes of War - in chest next to another chest, left chest",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Candletree Wooden Shield - in chest behind illusory wall near double chests, chest 3",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Silver-Pickled Fowl Foot x5 - in chest behind illusory wall near double chests, chest 1",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Black Hood - in chest behind illusory wall near double chests, chest 2",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Nascent Butterfly - in chest behind illusory wall near double chests, chest 4",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Stonesword Key - in chest behind illusory wall in sand room",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Dragonwound Grease x4 - in chest next to two chests, left chest",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Raptor Talons - in chest next to two chests, right chest",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Golden Great Arrow x10 - in chest next to two chests, single chest",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Raptor's Black Feathers - in chest S of hidden boss door, left chest",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Skeletal Mask - in chest S of hidden boss door, right chest",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Golden Rune [5] - just past chests, middle of water",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
     [
       "AP/(SCV): Golden Rune [5] - just past chests, by wall",
-      { groups: ["Dungeon"], region: "Sage's Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Sage's Cave" },
     ],
-    ["CL/(AC): Gold Scarab - boss drop", { groups: ["Dungeon"], region: "Abandoned Cave" }],
+    ["CL/(AC): Gold Scarab - boss drop", { groups: ["Dungeon", "Cave"], region: "Abandoned Cave" }],
     [
       "CL/(AC): Dragonwound Grease - right of first dead abductor",
-      { groups: ["Dungeon"], region: "Abandoned Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Abandoned Cave" },
     ],
     [
       "CL/(AC): Venomous Fang - on ledge after climbing dead abductors",
-      { groups: ["Dungeon"], region: "Abandoned Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Abandoned Cave" },
     ],
     [
       "CL/(AC): Serpent Bow - in front of dead abductor",
-      { groups: ["Dungeon"], region: "Abandoned Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Abandoned Cave" },
     ],
     [
       "CL/(AC): Fire Grease - in alcove after long dark room",
-      { groups: ["Dungeon"], region: "Abandoned Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Abandoned Cave" },
     ],
-    ["CL/(GC): Putrid Corpse Ashes - boss drop", { groups: ["Dungeon"], region: "Gaol Cave" }],
-    ["CL/(GC): Golden Rune [2] - first room", { groups: ["Dungeon"], region: "Gaol Cave" }],
+    [
+      "CL/(GC): Putrid Corpse Ashes - boss drop",
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
+    ],
+    ["CL/(GC): Golden Rune [2] - first room", { groups: ["Dungeon", "Cave"], region: "Gaol Cave" }],
     [
       "CL/(GC): Golden Rune [2] - cage across from broken floor, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Old Fang x5 - cage beside lever, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Golden Rune [2] - cage next to dropdown, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Golden Rune [4] - cage with 3 items after dropdown, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Stonesword Key - cage with 3 items after dropdown, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Wakizashi - cage with 3 items after dropdown, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Golden Rune [4] - alcove before cage lever room",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Turtle Neck Meat x2 - alcove before cage lever room",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
-    ["CL/(GC): Golden Rune [5] - within lever room", { groups: ["Dungeon"], region: "Gaol Cave" }],
+    [
+      "CL/(GC): Golden Rune [5] - within lever room",
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
+    ],
     [
       "CL/(GC): Rainbow Stone - room before boss drop, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Golden Rune [4] - room before boss drop, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
-    ["CL/(GC): Glowstone x3 - after boss", { groups: ["Dungeon"], region: "Gaol Cave" }],
+    ["CL/(GC): Glowstone x3 - after boss", { groups: ["Dungeon", "Cave"], region: "Gaol Cave" }],
     [
       "CL/(GC): Somber Smithing Stone [5] - chest in lever room",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
     [
       "CL/(GC): Pillory Shield - cage beside lever, after lever",
-      { groups: ["Dungeon"], region: "Gaol Cave" },
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
     ],
-    ["CL/(GC): Regalia of Eochaid - after boss", { groups: ["Dungeon"], region: "Gaol Cave" }],
-    ["CL/(GC): Rune Arc - chest by grace", { groups: ["Dungeon"], region: "Gaol Cave" }],
+    [
+      "CL/(GC): Regalia of Eochaid - after boss",
+      { groups: ["Dungeon", "Cave"], region: "Gaol Cave" },
+    ],
+    ["CL/(GC): Rune Arc - chest by grace", { groups: ["Dungeon", "Cave"], region: "Gaol Cave" }],
     [
       "MotG/(SC): Godskin Swaddling Cloth - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Black Flame Ritual - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): White Reed Armor - middle of big water area, next to tree",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): White Reed Gauntlets - middle of big water area, next to tree",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): White Reed Greaves - middle of big water area, next to tree",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Golden Rune [6] - middle of big water area, in bushes",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Golden Rune [12] - under cliff in pond",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Freezing Grease x2 - under cliff in pond",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Golden Rune [10] - past pond in dead-end on left",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Hero's Rune [1] - past pond in dead-end on left",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Rune Arc - past pond in dead-end on left",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Invigorating White Cured Meat - middle of big water area",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
     [
       "MotG/(SC): Arteria Leaf x5 - past hole in small pond",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Spiritcaller Cave" },
+      { groups: ["Dungeon", "Cave", "Post Leyndell"], region: "Spiritcaller Cave" },
     ],
-    ["WP/(MT): Rusted Anchor - boss drop", { groups: ["Dungeon"], region: "Morne Tunnel" }],
+    [
+      "WP/(MT): Rusted Anchor - boss drop",
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
+    ],
     [
       "WP/(MT): Golden Rune [2] - second room, on wooden platform",
-      { groups: ["Dungeon"], region: "Morne Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
     ],
     [
       "WP/(MT): Golden Rune [4] - third room in hut",
-      { groups: ["Dungeon"], region: "Morne Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
     ],
     [
       "WP/(MT): Large Glintstone Scrap x2 - third room W of hut",
-      { groups: ["Dungeon"], region: "Morne Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
     ],
     [
       "WP/(MT): Stanching Boluses - lower second room under platform",
-      { groups: ["Dungeon"], region: "Morne Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
     ],
     [
       "WP/(MT): Soft Cotton - lower first room to W",
-      { groups: ["Dungeon"], region: "Morne Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
     ],
     [
       "WP/(MT): Arteria Leaf x2 - lower first room",
-      { groups: ["Dungeon"], region: "Morne Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
     ],
-    ["WP/(MT): Exalted Flesh - third room chest", { groups: ["Dungeon"], region: "Morne Tunnel" }],
-    ["LG/(LT): Roar Medallion - boss drop", { groups: ["Dungeon"], region: "Limgrave Tunnels" }],
+    [
+      "WP/(MT): Exalted Flesh - third room chest",
+      { groups: ["Dungeon", "Tunnel"], region: "Morne Tunnel" },
+    ],
+    [
+      "LG/(LT): Roar Medallion - boss drop",
+      { groups: ["Dungeon", "Tunnel"], region: "Limgrave Tunnels" },
+    ],
     [
       "LG/(LT): Smithing Stone [1] - room with rats",
-      { groups: ["Dungeon"], region: "Limgrave Tunnels" },
+      { groups: ["Dungeon", "Tunnel"], region: "Limgrave Tunnels" },
     ],
     [
       "LG/(LT): Golden Rune [4] - off side of entrance elevator",
-      { groups: ["Dungeon"], region: "Limgrave Tunnels" },
+      { groups: ["Dungeon", "Tunnel"], region: "Limgrave Tunnels" },
     ],
     [
       "LG/(LT): Large Glintstone Scrap x5 - room after second elevator",
-      { groups: ["Dungeon"], region: "Limgrave Tunnels" },
+      { groups: ["Dungeon", "Tunnel"], region: "Limgrave Tunnels" },
     ],
     [
       "LG/(LT): Golden Rune [1] - off side of third elevator",
-      { groups: ["Dungeon"], region: "Limgrave Tunnels" },
+      { groups: ["Dungeon", "Tunnel"], region: "Limgrave Tunnels" },
     ],
     [
       "LG/(LT): Glintstone Scrap x3 - off side of second elevator",
-      { groups: ["Dungeon"], region: "Limgrave Tunnels" },
+      { groups: ["Dungeon", "Tunnel"], region: "Limgrave Tunnels" },
     ],
     [
       "LL/(RLCT): Smithing-Stone Miner's Bell Bearing [1] - boss drop",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Somber Smithing Stone [2] - in chest on platform near grace",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Somber Smithing Stone [3] - the parkour item near top",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Golden Rune [3] - room before first elevator, under platforms",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Smithing Stone [3] - room before first elevator, dead-end to S",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Somber Smithing Stone [3] - off side of first elevator, down path then drop down",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Smithing Stone [1] x3 - bottom of shortcut elevator, side room 1",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Shatter Earth - room before last elevator, dead-end to N",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
     [
       "LL/(RLCT): Crystal Knife - bottom of shortcut elevator, in chest side room 2",
-      { groups: ["Dungeon"], region: "Raya Lucaria Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Raya Lucaria Crystal Tunnel" },
     ],
-    ["AP/(OAT): Great Club - boss drop", { groups: ["Dungeon"], region: "Old Altus Tunnel" }],
+    [
+      "AP/(OAT): Great Club - boss drop",
+      { groups: ["Dungeon", "Tunnel"], region: "Old Altus Tunnel" },
+    ],
     [
       "AP/(OAT): Golden Rune [6] - S side of tall mining room",
-      { groups: ["Dungeon"], region: "Old Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Old Altus Tunnel" },
     ],
     [
       "AP/(OAT): Stanching Boluses - beside hut in sand room",
-      { groups: ["Dungeon"], region: "Old Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Old Altus Tunnel" },
     ],
     [
       "AP/(OAT): Somber Smithing Stone [4] - N hut lower mining room",
-      { groups: ["Dungeon"], region: "Old Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Old Altus Tunnel" },
     ],
     [
       "AP/(OAT): Explosive Stone Clump x3 - top of elevator",
-      { groups: ["Dungeon"], region: "Old Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Old Altus Tunnel" },
     ],
     [
       "AP/(OAT): Boltdrake Talisman +1 - hut in sand room",
-      { groups: ["Dungeon"], region: "Old Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Old Altus Tunnel" },
     ],
     [
       "AP/(OAT): Troll's Hammer - S hut lower mining room",
-      { groups: ["Dungeon"], region: "Old Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Old Altus Tunnel" },
     ],
     [
       "AP/(AT): Somberstone Miner's Bell Bearing [2] - boss drop",
-      { groups: ["Dungeon"], region: "Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Altus Tunnel" },
     ],
     [
       "AP/(AT): Crystal Dart x8 - side room 2 from grace",
-      { groups: ["Dungeon"], region: "Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Altus Tunnel" },
     ],
     [
       "AP/(AT): Arteria Leaf x2 - dead-end up wood platform in mining room",
-      { groups: ["Dungeon"], region: "Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Altus Tunnel" },
     ],
     [
       "AP/(AT): Golden Rune [7] - right path from mining room, middle chasm platform",
-      { groups: ["Dungeon"], region: "Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Altus Tunnel" },
     ],
     [
       "AP/(AT): Arsenal Charm +1 - right path from mining room, upper chasm platform",
-      { groups: ["Dungeon"], region: "Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Altus Tunnel" },
     ],
     [
       "AP/(AT): Glintstone Scrap x6 - right path from mining room, lower chasm platform",
-      { groups: ["Dungeon"], region: "Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Altus Tunnel" },
     ],
     [
       "AP/(AT): Rune Arc - in big chest side room 1 from grace",
-      { groups: ["Dungeon"], region: "Altus Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Altus Tunnel" },
     ],
-    ["CL/(GT): Moonveil - boss drop", { groups: ["Dungeon"], region: "Gael Tunnel" }],
-    ["CL/(GT): Dragon Heart - boss drop", { groups: ["Dungeon"], region: "Gael Tunnel" }],
+    ["CL/(GT): Moonveil - boss drop", { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" }],
+    ["CL/(GT): Dragon Heart - boss drop", { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" }],
     [
       "CL/(GT): Somber Smithing Stone [2] - in entrance shaft",
-      { groups: ["Dungeon"], region: "Gael Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" },
     ],
     [
       "CL/(GT): Golden Rune [5] - first wood platform",
-      { groups: ["Dungeon"], region: "Gael Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" },
     ],
     [
       "CL/(GT): Cross-Naginata - dead-end to right from first room",
-      { groups: ["Dungeon"], region: "Gael Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" },
     ],
     [
       "CL/(GT): Gold-Pickled Fowl Foot - under first platform behind boxes",
-      { groups: ["Dungeon"], region: "Gael Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" },
     ],
     [
       "CL/(GT): Large Glintstone Scrap x5 - bottom of ladder",
-      { groups: ["Dungeon"], region: "Gael Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" },
     ],
-    ["CL/(GT): Grace Mimic x5 - bottom of ladder", { groups: ["Dungeon"], region: "Gael Tunnel" }],
+    [
+      "CL/(GT): Grace Mimic x5 - bottom of ladder",
+      { groups: ["Dungeon", "Tunnel"], region: "Gael Tunnel" },
+    ],
     [
       "CL/(SCT): Gravity Stone Chunk x10 - boss drop",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Somberstone Miner's Bell Bearing [1] - boss drop",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Smithing Stone [7] x5 - boss drop",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Somber Smithing Stone [6] - boss drop",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Rot Grease - next to grace",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Golden Rune [5] - in lower left hut",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Glintstone Scrap x6 - on lower left hut",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Rune Arc - above lower left hut on wood walkway",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Cuckoo Glintstone x5 - on beam during one way jump",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Somber Smithing Stone [4] - small room with ladder",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Golden Rune [4] - next to top of kick down ladder",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Dragonwound Grease - middle of room before boss",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Faithful's Canvas Talisman - on wood platform before boss",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Gravity Stone Fan x6 - chest in middle hut",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Gravity Stone Chunk x3 - chest in middle hut",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CL/(SCT): Rock Blaster - chest upper hut",
-      { groups: ["Dungeon"], region: "Sellia Crystal Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sellia Crystal Tunnel" },
     ],
     [
       "CS/(YAT): Meteorite of Astel - boss drop",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "CS/(YAT): Freezing Grease x3 - on frozen elevator",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "CS/(YAT): Golden Rune [10] - corpse on ice jump",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "CS/(YAT): Ancient Dragon Smithing Stone - lower ice jump room N side",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "CS/(YAT): Rune Arc - lower ice jump room E side",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "CS/(YAT): Explosive Stone Clump x6 - after the ice jump room",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "CS/(YAT): Hero's Rune [5] - E from boss door",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "CS/(YAT): Alabaster Lord's Sword - enemy drop lower ice jump room",
-      { groups: ["Dungeon", "Post Leyndell"], region: "Yelough Anix Tunnel" },
+      { groups: ["Drop", "Dungeon", "Tunnel", "Post Leyndell"], region: "Yelough Anix Tunnel" },
     ],
     [
       "SV/LTB: Warming Stone - to E down right side of bridge",
@@ -11611,7 +11860,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "LL/(CSH)N: Carian Glintstone Staff - on altar before second elevator",
       { groups: [], isMissable: true, region: "Carian Study Hall" },
     ],
-    ["LL/(CSH)N: Magic Downpour - hostile npc drop", { groups: [], region: "Carian Study Hall" }],
+    [
+      "LL/(CSH)N: Magic Downpour - hostile npc drop",
+      { groups: ["Drop"], region: "Carian Study Hall" },
+    ],
     [
       "LL/(CSH)I: Mask of Confidence - under first dropdown",
       { groups: [], isMissable: true, region: "Carian Study Hall (Inverted)" },
@@ -11626,91 +11878,91 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "LL/LTB: Godskin Noble Hood - enemy drop to E",
-      { groups: [], region: "Carian Study Hall (Inverted)" },
+      { groups: ["Out of the Way", "Drop"], region: "Carian Study Hall (Inverted)" },
     ],
     [
       "LL/LTB: Godskin Noble Robe - enemy drop to E",
-      { groups: [], region: "Carian Study Hall (Inverted)" },
+      { groups: ["Out of the Way", "Drop"], region: "Carian Study Hall (Inverted)" },
     ],
     [
       "LL/LTB: Godskin Noble Bracelets - enemy drop to E",
-      { groups: [], region: "Carian Study Hall (Inverted)" },
+      { groups: ["Out of the Way", "Drop"], region: "Carian Study Hall (Inverted)" },
     ],
     [
       "LL/LTB: Godskin Noble Trousers - enemy drop to E",
-      { groups: [], region: "Carian Study Hall (Inverted)" },
+      { groups: ["Out of the Way", "Drop"], region: "Carian Study Hall (Inverted)" },
     ],
     [
       "LL/(DV): Stargazer Heirloom - top of tower",
-      { groups: [], region: "Carian Study Hall (Inverted)" },
+      { groups: ["Out of the Way"], region: "Carian Study Hall (Inverted)" },
     ],
     [
       "LL/(DV): Cursemark of Death - top of tower",
-      { groups: [], region: "Carian Study Hall (Inverted)" },
+      { groups: ["Out of the Way"], region: "Carian Study Hall (Inverted)" },
     ],
     [
       "LL/(CSH)I: Lucidity - hostile npc drop",
-      { groups: [], region: "Carian Study Hall (Inverted)" },
+      { groups: ["Drop"], region: "Carian Study Hall (Inverted)" },
     ],
     [
       "CO/(ST): Onyx Lord's Greatsword - boss drop",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Golden Rune [5] - upper wood platform first room",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Golden Rune [5] - middle of illusory walls after elevator",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Gold-Pickled Fowl Foot - on root room after elevator",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Stonesword Key - side path from room after elevator",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Rune Arc - lower room after elevator",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Golden Rune [1] - lower room after elevator",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Furlcalling Finger Remedy x3 - lower room after elevator",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Old Fang x2 - stairs below roots after root climb",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Grace Mimic x5 - below plaform after root climb",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Large Glintstone Scrap x3 - NE corner after root climb",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Smithing Stone [6] x3 - breakable statue lower room after elevator",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Lightning Grease x4 - on side of root hole",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Golden Rune [9] - bottom of root hole",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     [
       "CO/(ST): Smithing-Stone Miner's Bell Bearing [2] - in chest W side of first room",
-      { groups: ["Dungeon"], region: "Sealed Tunnel" },
+      { groups: ["Dungeon", "Tunnel"], region: "Sealed Tunnel" },
     ],
     ["DB/(DT): Godskin Apostle Hood - boss drop", { groups: [], region: "Divine Tower of Caelid" }],
     ["DB/(DT): Godskin Apostle Robe - boss drop", { groups: [], region: "Divine Tower of Caelid" }],
@@ -12017,23 +12269,23 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SSG/UR: Omen Bairn - enemy drop straight past shortcut door, down ladder",
-      { groups: [], region: "Subterranean Shunning-Grounds" },
+      { groups: ["Drop"], region: "Subterranean Shunning-Grounds" },
     ],
     [
       "SSG/UR: Somber Smithing Stone [7] - enemy drop, drop to left, to left top of ladder middle of room",
-      { groups: [], region: "Subterranean Shunning-Grounds" },
+      { groups: ["Drop"], region: "Subterranean Shunning-Grounds" },
     ],
     [
       "SSG/UR: Ghost Glovewort [6] - enemy drop, drop to left through pipe, drop in hole 2, far corner",
-      { groups: [], region: "Subterranean Shunning-Grounds" },
+      { groups: ["Drop"], region: "Subterranean Shunning-Grounds" },
     ],
     [
       "SSG/FD: Raw Meat Dumpling - enemy drop, up elevator in corner",
-      { groups: [], region: "Subterranean Shunning-Grounds" },
+      { groups: ["Drop"], region: "Subterranean Shunning-Grounds" },
     ],
     [
       "SSG/FD: Living Jar Shard - enemy drop, up elevator in corner",
-      { groups: [], region: "Subterranean Shunning-Grounds" },
+      { groups: ["Drop"], region: "Subterranean Shunning-Grounds" },
     ],
     [
       "FFP/CF: Frenzied's Cookbook [2] - to NE, top of third plank",
@@ -12145,10 +12397,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["WP/WR: Golden Rune [5] - W of WR on beach", { groups: [], region: "Weeping Peninsula" }],
     ["WP/(WR): Great Dragonfly Head - within ruins", { groups: [], region: "Weeping Peninsula" }],
     ["WP/(WR): Ambush Shard - underground", { groups: [], region: "Weeping Peninsula" }],
-    [
-      "WP/(FCM): Sacred Tear - by statue",
-      { groups: ["Out of the Way"], region: "Weeping Peninsula" },
-    ],
+    ["WP/(FCM): Sacred Tear - by statue", { groups: [], region: "Weeping Peninsula" }],
     ["WP/ToR: Great Dragonfly Head x3 - NE of ToR", { groups: [], region: "Weeping Peninsula" }],
     ["WP/ToR: Mushroom x4 - E of ToR", { groups: [], region: "Weeping Peninsula" }],
     [
@@ -12244,19 +12493,19 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "WP/(CM): Claymore - chest NW of corpse pile in room",
       { groups: [], region: "Weeping Peninsula" },
     ],
-    ["WP/AV: Yellow Ember - on way to AV, W of AV", { groups: [], region: "Weeping Peninsula" }],
+    ["WP/AV: Yellow Ember - on way to AV, SW of AV", { groups: [], region: "Weeping Peninsula" }],
     ["WP/ME: Sliver of Meat - S of ME", { groups: [], region: "Weeping Peninsula" }],
-    ["WP/ME: Golden Rune [6] - enemy drop S of ME", { groups: [], region: "Weeping Peninsula" }],
+    [
+      "WP/ME: Golden Rune [6] - enemy drop S of ME",
+      { groups: ["Drop"], region: "Weeping Peninsula" },
+    ],
     ["WP/ME: Opaline Bubbletear - boss drop", { groups: [], region: "Weeping Peninsula" }],
     ["WP/ME: Crimsonburst Crystal Tear - boss drop", { groups: [], region: "Weeping Peninsula" }],
     [
       "WP/ME: Lightning Strike - scarab E of ME, drop down gravestones",
       { groups: ["Scarab"], region: "Weeping Peninsula" },
     ],
-    [
-      "WP/AV: Golden Rune [2] - on way to AV, SW of AV",
-      { groups: [], region: "Weeping Peninsula" },
-    ],
+    ["WP/AV: Golden Rune [2] - on way to AV, W of AV", { groups: [], region: "Weeping Peninsula" }],
     ["WP/MT: Golden Rune [2] - N of MT under bridge", { groups: [], region: "Weeping Peninsula" }],
     [
       "WP/DHFR: Faith-knot Crystal Tear - N of DHFR in basin",
@@ -12268,13 +12517,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "WP/(DHFR): Demi-Human Queen's Staff - enemy drop",
-      { groups: [], region: "Weeping Peninsula" },
+      { groups: ["Drop"], region: "Weeping Peninsula" },
     ],
-    ["WP/(DHFR): Crystal Burst - enemy drop", { groups: [], region: "Weeping Peninsula" }],
-    [
-      "WP/(CP): Sacred Tear - in front of statue",
-      { groups: ["Out of the Way"], region: "Weeping Peninsula" },
-    ],
+    ["WP/(DHFR): Crystal Burst - enemy drop", { groups: ["Drop"], region: "Weeping Peninsula" }],
+    ["WP/(CP): Sacred Tear - in front of statue", { groups: [], region: "Weeping Peninsula" }],
     ["WP/CM: Golden Rune [4] -  NE of CM in swamp", { groups: [], region: "Weeping Peninsula" }],
     ["WP/CM: Arteria Leaf - E of CM", { groups: [], region: "Weeping Peninsula" }],
     ["WP/CM: Somber Smithing Stone [2] - E of CM", { groups: [], region: "Weeping Peninsula" }],
@@ -12366,10 +12612,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["WP/CMR: Strip of White Flesh - to N", { groups: [], region: "Weeping Peninsula" }],
     ["WP/CMR: Golden Rune [2] - to N", { groups: [], region: "Weeping Peninsula" }],
     ["WP/(CBC): The Flame of Frenzy - on corpse", { groups: [], region: "Weeping Peninsula" }],
-    [
-      "WP/(CBC): Sacred Tear - by statue",
-      { groups: ["Out of the Way"], region: "Weeping Peninsula" },
-    ],
+    ["WP/(CBC): Sacred Tear - by statue", { groups: [], region: "Weeping Peninsula" }],
     ["WP/CMR: Smithing Stone [2] - to N", { groups: [], region: "Weeping Peninsula" }],
     ["WP/CMR: Morning Star - in caravan chest to N", { groups: [], region: "Weeping Peninsula" }],
     ["WP/(FLT): Hand Ballista - atop tower in chest", { groups: [], region: "Weeping Peninsula" }],
@@ -12400,15 +12643,15 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["WP/FLT: Golden Rune [1] x3 2 - E of FLT", { groups: [], region: "Weeping Peninsula" }],
     [
       "SSG/(LC): Lord of Blood's Exultation - boss drop",
-      { groups: ["Dungeon"], region: "Leyndell Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Leyndell Catacombs" },
     ],
     [
       "SSG/(LC): Crucible Scale Talisman - ride up first loop fire spitter",
-      { groups: ["Dungeon"], region: "Leyndell Catacombs" },
+      { groups: ["Dungeon", "Catacombs"], region: "Leyndell Catacombs" },
     ],
     [
       "SSG/(LC): Haligdrake Talisman +1 - behind 2 illusory walls up elevator before grace",
-      { groups: ["Hidden", "Dungeon"], region: "Leyndell Catacombs" },
+      { groups: ["Hidden", "Dungeon", "Catacombs"], region: "Leyndell Catacombs" },
     ],
     [
       "RSP/RSPO: Magma Wyrm's Scalesword - boss drop",
@@ -12489,641 +12732,644 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RSP/RSP: Golden Rune [6] - enemy drop on SW plaform of triangle roof",
-      { groups: [], region: "Ruin-Strewn Precipice" },
+      { groups: ["Drop"], region: "Ruin-Strewn Precipice" },
     ],
     [
       "RSP/RSP: Golden Rune [6] - enemy drop 1 on platform in camp area",
-      { groups: [], region: "Ruin-Strewn Precipice" },
+      { groups: ["Drop"], region: "Ruin-Strewn Precipice" },
     ],
     [
       "RSP/RSP: Golden Rune [6] - enemy drop 2 on platform in camp area",
-      { groups: [], region: "Ruin-Strewn Precipice" },
+      { groups: ["Drop"], region: "Ruin-Strewn Precipice" },
     ],
     [
       "GP/(FRC): Ancient Dragon Knight's Cookbook [1] - on corpse, room with second fulgurbloom",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Death Knight's Twin Axes - boss drop",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Crimson Amber Medallion +3 - boss drop",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Grave Glovewort [5] - on corpse after grace room",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Knot Resin x3 - second trap room, on top of trap",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Dragonbolt Grease x2 - on corpse in second trap room",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Grave Glovewort [6] - corpse past stairs after elevator",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Glass Shard - triple trap room third alcove",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Broken Rune - first room past triple trap room",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Ghost Glovewort [5] - on corpse in flooded basement, east",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Electrocharge - on corpse in flooded basement, west",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Ghost Glovewort [6] - corpse past sword altar",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Rada Fruit x4 - on corpse under stairs past elevator",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Great Ghost Glovewort - upper area, guarded by Black Knight",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Black Knight Commander Andreas - in coffin past top of trap",
-      { groups: ["DLC", "Out of the Way", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Out of the Way", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Shadow Realm Rune [3] - coffin at end of triple trap room",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Ash of War: Blinkbolt - chest above south block in triple trap room",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "GP/(FRC): Stone-Sheathed Sword - above triple trap room, across traps",
-      { groups: ["DLC", "Dungeon"], region: "Fog Rift Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Fog Rift Catacombs" },
     ],
     [
       "RB/(SRC): Ancient Dragon Knight's Cookbook [2] - drop off bridge past second eyes, in chest",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Death Knight's Longhaft Axe - boss drop",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Cerulean Amber Medallion +3 - boss drop",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Rejuvenating Boluses x3 - left room before Basilisk eyes bridge",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Grave Glovewort [7] - on corpse down stairs past Basilisk eyes",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Redflesh Mushroom x5 - on corpse, long room after Basilisk Eyes",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Ghost Glovewort [7] - third room past eyes, straight from second stairs",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Ghost Glovewort [6] - corpse under first impaling block",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Black Knight Captain Huw - altar past second impaling block",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Ghost Glovewort [9] - platform next to top of second impaling block",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Imp Head (Lion) - platform next to top of second impaling block",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Knight's Lightning Spear - corpse, first room behind second Basilisk eyes",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Yellow Fulgurbloom x6 - arched hallway past second Basilisk eyes",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Grave Glovewort [7] - room past moving Basilisk eyes",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Rejuvenating Boluses x2 - ledge overlooking T-shaped room",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Great Ghost Glovewort - down ladder in T-shaped room",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Ghost Glovewort [8] - coffin in T-shaped room past floating eyes",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Shadow Realm Rune [4] - drop off ledge SE of first impaling block",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RB/(SRC): Broken Rune - SE of ledge overlooking T-shaped room",
-      { groups: ["DLC", "Dungeon"], region: "Scorpion River Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Scorpion River Catacombs" },
     ],
     [
       "RR/(DC): Grave Glovewort [6] - coffin in room after grace",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Grave Glovewort [7] - bottom of ladder in L-shaped room",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Viridian Amber Medallion +3 - jump over balcony, in hidden room",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Ghost Glovewort [7] - room out to the left of elevator",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Thin Beast Bones x4 - bottom of stair in big room past elevator",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Shadow Realm Rune [5] - top of ladder past first broken railing drop",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Death Knight Helm - on corpse down the second broken railing",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Death Knight Armor - on corpse down the second broken railing",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Death Knight Gauntlets - on corpse down the second broken railing",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Death Knight Greaves - on corpse down the second broken railing",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Ghost Glovewort [9] - balcony at end of second broken railing drop",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Ghost Glovewort [8] - in room with large plinth, turn around after drop",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Great Ghost Glovewort - E side of large plinth, NE corner",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Bigmouth Imp Ashes - chest S of large plinth",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     [
       "RR/(DC): Great Ghost Glovewort - dropped by enemy on large plinth",
-      { groups: ["DLC", "Dungeon"], region: "Darklight Catacombs" },
+      { groups: ["DLC", "Dungeon", "Catacombs"], region: "Darklight Catacombs" },
     ],
     ["RR/(DC): Barbed Staff-Spear - boss drop", { groups: ["DLC"], region: "Darklight Catacombs" }],
     [
       "GP/(BG): Hefty Cracked Pot - chest on ledge near bottom of pot drop",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Hefty Cracked Pot - on top of pots in N side of maze",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Hefty Cracked Pot - on top of pots in S side of maze",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Greater Potentate's Cookbook [11] - NW corner of pot maze beside 3 collapsed pots",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Demi-Human Swordsman Yosh - boss drop",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Frozen Maggot x6 - room left of stairs past grace",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Silver Horn Tender - left room after collapsing stairs",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Frozen Maggot x4 - on ledge past first stone bridge",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Broken Rune - jump down broken grate, corpse in second room",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Thawfrost Boluses - on ledge past room with tables",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Shadow Realm Rune [3] - jail cell S before pot drop",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Glass Shard - corpse hanging on pot in first pot drop",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Smithing Stone [6] x3 - corpse N of pot maze exit",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Innard Meat - corpse on top of pot, S side of pot maze",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Greatjar - atop the jar altar",
-      { groups: ["DLC", "Hidden", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Hidden", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Smithing Stone [6] x4 - corpse to the right after pot maze",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Lost Ashes of War - NW from collapsing bridge leading to giant pot",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Raw Meat Dumpling - enemy drop in front of jar altar",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Living Jar Shard - enemy drop in front of jar altar",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Raw Meat Dumpling - enemy drop after pot maze",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Living Jar Shard - enemy drop after pot maze",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Raw Meat Dumpling - enemy drop at bottom of pot drop",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "GP/(BG): Living Jar Shard - enemy drop at bottom of pot drop",
-      { groups: ["DLC", "Dungeon"], region: "Belurat Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Belurat Gaol" },
     ],
     [
       "SA/(BG): Hefty Cracked Pot - NE jail cell after first pot drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
-    ["SA/(BG): Curseblade Meera - boss drop", { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" }],
+    [
+      "SA/(BG): Curseblade Meera - boss drop",
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
+    ],
     [
       "SA/(BG): Bolt x10 - room across from starting ramp",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Stalwart Horn Charm +2 - NE after wooden chute drop, up ladder",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Frozen Maggot x8 - jail cell bottom right of starting ramp",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Broken Rune - corpse at bottom of wooden chute",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Smithing Stone [8] x2 - NE after wooden chute drop, in side cave",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Invigorating Cured Meat - N from blood waterfall in the blood cave",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Broken Rune - W after dropping down wooden chute",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Broken Rune - corpse N of room past blood waterfall",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Lost Ashes of War - corpse on S side of room after blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Shield of Night - ledge overlooking blood river room",
-      { groups: ["DLC", "Hidden", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Hidden", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Innard Meat - east from second blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Raw Meat Dumpling - inside large pot after second blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Helm of Night - corpse after riding pot elevator back up to top",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Armor of Night - corpse after riding pot elevator back up to top",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Gauntlets of Night - corpse after riding pot elevator back up to top",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Greaves of Night - corpse after riding pot elevator back up to top",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Silver Horn Tender - left of stairs after room with many pots",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Raw Meat Dumpling - enemy drop on S side of room past blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Living Jar Shard - enemy drop on S side of room past blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Raw Meat Dumpling - enemy drop on N side of room past blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Living Jar Shard - enemy drop on N side of room past blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Raw Meat Dumpling - enemy drop in middle of room past blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "SA/(BG): Living Jar Shard - enemy drop in middle of room past blood waterfall drop",
-      { groups: ["DLC", "Dungeon"], region: "Bonny Gaol" },
+      { groups: ["DLC", "Drop", "Dungeon", "Gaol"], region: "Bonny Gaol" },
     ],
     [
       "CHG/(LG): Hefty Cracked Pot - top of large corpse pile in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Chilling Perfume Bottle - first room on right after upper gaol locked door",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Call of Tibia - upstairs after collapsing floor, first right then left room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Innard Meat x2 - corpse SE corner of blood cave",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Clarifying Horn Charm +2 - blood cave, NW then N then E from ladder",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Living Jar Shard x6 - corpse in SW corner of corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Gaol Lower Level Key - chest in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Raw Meat Dumpling - drop from enemy guarding chest in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Living Jar Shard - drop from enemy guarding chest in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Raw Meat Dumpling - drop from enemy guarding corpse item in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Living Jar Shard - drop from enemy guarding corpse item in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Raw Meat Dumpling - drop from enemy S of large corpse pile in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Living Jar Shard - drop from enemy S of large corpse pile in corpse room",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Upper)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Upper)" },
     ],
     [
       "CHG/(LG): Shadow Realm Rune [4] - from middle part of the V stairs, illusory wall right of dead-end gate, lower key gate",
-      { groups: ["DLC", "Hidden", "Dungeon"], region: "Lamenter's Gaol (Lower)" },
+      { groups: ["DLC", "Hidden", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Lower)" },
     ],
     [
       "CHG/(LG): Lamenting Visage - from middle part of the V stairs, illusory wall right of dead-end gate, lower key gate",
-      { groups: ["DLC", "Hidden", "Dungeon"], region: "Lamenter's Gaol (Lower)" },
+      { groups: ["DLC", "Hidden", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Lower)" },
     ],
     [
       "CHG/(LG): Lamenter's Mask - boss drop",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Lower)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Lower)" },
     ],
     [
       "CHG/(LG): Gaol Upper Level Key - second room on right from left chamber past locked door",
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Entrance)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Entrance)" },
     ],
     [
       'CHG/(LG): Prattling Pate "Lamentation" - final room down left hall past locked door',
-      { groups: ["DLC", "Dungeon"], region: "Lamenter's Gaol (Entrance)" },
+      { groups: ["DLC", "Dungeon", "Gaol"], region: "Lamenter's Gaol (Entrance)" },
     ],
     [
       "GP/(RFLI): Greater Potentate's Cookbook [13] - N corner of room past second ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Anvil Hammer - forge altar reward",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Ancient Dragon Smithing Stone - forge altar reward",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Smithing Stone [6] x6 - left room after first ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Smithing Stone [5] x4 - right hallway after first ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Smithing Stone [7] x5 - corpse on mantlepiece overlooking room after second ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Smithing Stone [7] x3 - SW ledge overlooking room after second ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Smithscript Dagger - corpse in first room overlooking lava",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Somber Smithing Stone [7] - corpse in S corner of room after second ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Somber Smithing Stone [5] - left of stairs after second ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "GP/(RFLI): Glass Shard - left of opening past third ladder",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge Lava Intake" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge Lava Intake" },
     ],
     [
       "SA/(RFSP): Ancient Meteoric Ore Greatsword - forge altar reward, up second gate",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Ancient Dragon Smithing Stone - forge altar reward, up second gate",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Glass Shard - by lever for second gate",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Somber Smithing Stone [8] - end of long hallway",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Smithing Talisman - up ladder long hallway, left at metal platform",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Somber Smithing Stone [8] - up ladder long hallway, under platform",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Smithscript Spear - across walkway in first room",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Smithscript Cirque - by waterfall after second gate",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Smithing Stone [6] x5 - left in first rookm",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "SA/(RFSP): Smithing Stone [8] x3 - up ladder long hallway, under metal platform below",
-      { groups: ["DLC", "Dungeon"], region: "Ruined Forge of Starfall Past" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Ruined Forge of Starfall Past" },
     ],
     [
       "RB/(TRF): Ancient Dragon Smithing Stone - forge altar reward",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Taylew the Golem Smith - forge altar reward",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Smithscript Axe - after first ladder jump across gap and go left",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Ancient Dragon Smithing Stone - top of lava funnel (inital position), to left by balcony",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Smithscript Shield - top of lava funnel (inital position), to right, straight and up rumble on right",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Somber Smithing Stone [9] - top of lava funnel (inital position), to right, drop down to left, up ladder behind at top",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Somber Smithing Stone [8] - top of lava funnel (inital position), to right, down right stairs",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Shadow Realm Rune [3] - E of grace",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Smithscript Greathammer - after first ladder go down and straight across lava funnel",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Smithing Stone [8] x2 - top of lava funnel (inital position), to left by metal platform",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "RB/(TRF): Smithing Stone [8] x3 - top of lava funnel (inital position), to right, drop down to left",
-      { groups: ["DLC", "Dungeon"], region: "Taylew's Ruined Forge" },
+      { groups: ["DLC", "Dungeon", "Forge"], region: "Taylew's Ruined Forge" },
     ],
     [
       "ER/(RC): Bloodfiend Hexer's Ashes - boss drop",
-      { groups: ["DLC", "Dungeon"], region: "Rivermouth Cave" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Rivermouth Cave" },
     ],
     [
       "ER/(RC): Sliver of Meat x3 - right at intersection",
-      { groups: ["DLC", "Dungeon"], region: "Rivermouth Cave" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Rivermouth Cave" },
     ],
     [
       "ER/(RC): Hefty Beast Bone x2 - room 1",
-      { groups: ["DLC", "Dungeon"], region: "Rivermouth Cave" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Rivermouth Cave" },
     ],
     [
       "ER/(RC): Shadow Realm Rune [1] - on breakable floor",
-      { groups: ["DLC", "Dungeon"], region: "Rivermouth Cave" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Rivermouth Cave" },
     ],
     [
       "ER/(RC): Sanguine Amaryllis x6 - NE corner of blood pool",
-      { groups: ["DLC", "Dungeon"], region: "Rivermouth Cave" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Rivermouth Cave" },
     ],
     [
       "ER/(RC): Sacred Bloody Flesh x3 - on blood pool altar",
-      { groups: ["DLC", "Dungeon"], region: "Rivermouth Cave" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Rivermouth Cave" },
     ],
     [
       "ER/(RC): Sacred Bloody Flesh - after entering blood pool room follow path right",
-      { groups: ["DLC", "Out of the Way", "Dungeon"], region: "Rivermouth Cave" },
+      { groups: ["DLC", "Out of the Way", "Dungeon", "Cave"], region: "Rivermouth Cave" },
     ],
     [
       "GP/(DP): Dragon-Hunter's Great Katana - boss drop",
@@ -13131,31 +13377,31 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "GP/(DP): Smithing Stone [7] x4 - room 1 under drop down",
-      { groups: ["DLC", "Dungeon"], region: "Dragon's Pit" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Dragon's Pit" },
     ],
     [
       "GP/(DP): Shadow Realm Rune [2] - room 2 by brazier",
-      { groups: ["DLC", "Dungeon"], region: "Dragon's Pit" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Dragon's Pit" },
     ],
     [
       "GP/(DP): Knot Resin x4 - room 4 upstairs near stairs",
-      { groups: ["DLC", "Dungeon"], region: "Dragon's Pit" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Dragon's Pit" },
     ],
     [
       "GP/(DP): Smithing Stone [5] x3 - room 4 upstairs by hole",
-      { groups: ["DLC", "Dungeon"], region: "Dragon's Pit" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Dragon's Pit" },
     ],
     [
       "GP/(DP): Smithing Stone [7] x3 - down pit by boss",
-      { groups: ["DLC", "Dungeon"], region: "Dragon's Pit" },
+      { groups: ["DLC", "Dungeon", "Cave"], region: "Dragon's Pit" },
     ],
     [
       "GP/(DP): Dragon Heart - enemy drop room 4 upstairs",
-      { groups: ["DLC", "Dungeon"], region: "Dragon's Pit" },
+      { groups: ["DLC", "Drop", "Dungeon", "Cave"], region: "Dragon's Pit" },
     ],
     [
       "GP/(DP): Ancient Dragon Smithing Stone - enemy drop room 4 upstairs",
-      { groups: ["DLC", "Dungeon"], region: "Dragon's Pit" },
+      { groups: ["DLC", "Drop", "Dungeon", "Cave"], region: "Dragon's Pit" },
     ],
     [
       "MA/(CR): Ranni's Dark Moon - in chest top of rise, just google this puzzle :)",
@@ -13173,8 +13419,8 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "MA/MA: Smithing Stone [7] x3 - to SW in the 3 gazebos, right",
       { groups: [], region: "Moonlight Altar" },
     ],
-    ["MA/MA: Dragon Heart - enemy drop 1 to W", { groups: [], region: "Moonlight Altar" }],
-    ["MA/MA: Dragon Heart - enemy drop 2 to W", { groups: [], region: "Moonlight Altar" }],
+    ["MA/MA: Dragon Heart - enemy drop 1 to W", { groups: ["Drop"], region: "Moonlight Altar" }],
+    ["MA/MA: Dragon Heart - enemy drop 2 to W", { groups: ["Drop"], region: "Moonlight Altar" }],
     ["MA/(RE): Black Knife Tiche - boss drop Evergaol", { groups: [], region: "Moonlight Altar" }],
     ["MA/MA: Gravel Stone x5 - to W under tilted stone", { groups: [], region: "Moonlight Altar" }],
     ["MA/MA: Adula's Moonblade - boss drop to NE", { groups: [], region: "Moonlight Altar" }],
@@ -13186,7 +13432,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "MA/(MR): Somber Smithing Stone [8] - in chest under illusory floor NE side of ruins",
       { groups: [], region: "Moonlight Altar" },
     ],
-    ["MA/MA: Dragon Heart - enemy drop 3 to W", { groups: [], region: "Moonlight Altar" }],
+    ["MA/MA: Dragon Heart - enemy drop 3 to W", { groups: ["Drop"], region: "Moonlight Altar" }],
     ["MA/(LER): Golden Rune [10] - middle of ruins", { groups: [], region: "Moonlight Altar" }],
     [
       "MA/(LER): Glintstone Firefly x5 - W side of ruins",
@@ -13202,11 +13448,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "MA/(LER): Ghost Glovewort [2] - enemy drop middle of ruins",
-      { groups: [], region: "Moonlight Altar" },
+      { groups: ["Drop"], region: "Moonlight Altar" },
     ],
     [
       "MA/(LER): Ghost Glovewort [2] - enemy drop E ruins",
-      { groups: [], region: "Moonlight Altar" },
+      { groups: ["Drop"], region: "Moonlight Altar" },
     ],
     [
       "MA/(CMC): Dark Moon Greatsword - give Ranni Darkmoon Ring under CMC",
@@ -13384,7 +13630,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CO/OWPT: Golden Seed - enemy drop to S middle of camp",
-      { groups: [], region: "Capital Outskirts" },
+      { groups: ["Drop"], region: "Capital Outskirts" },
     ],
     [
       "CO/OWPT: Map: Leyndell, Royal Capital - map pillar",
@@ -13395,7 +13641,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CO/OWPT: Golden Seed 2 - seedtree", { groups: [], region: "Capital Outskirts" }],
     [
       "CO/OWPT: Gargoyle's Great Axe - enemy drop to NE halfway up stairs",
-      { groups: [], region: "Capital Outskirts" },
+      { groups: ["Drop"], region: "Capital Outskirts" },
     ],
     [
       "CO/(MEC): Missionary's Cookbook [4] - by big pot",
@@ -13440,7 +13686,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CO/OWB: Arteria Leaf x3 - to SW on catapult", { groups: [], region: "Capital Outskirts" }],
     [
       "CO/OWB: Golden Rune [9] - enemy drop to SW in middle of cam",
-      { groups: [], region: "Capital Outskirts" },
+      { groups: ["Drop"], region: "Capital Outskirts" },
     ],
     [
       "CO/OWPT: Golden Seed 1 - seedtree to NE top of stairs",
@@ -13452,7 +13698,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CO/OWB: Viridian Amber Medallion +1 - enemy drop to S middle of path to seedtree",
-      { groups: [], region: "Capital Outskirts" },
+      { groups: ["Drop"], region: "Capital Outskirts" },
     ],
     [
       "CO/HMS: Golden Rune [10] - to E on high tip of cliff",
@@ -13483,7 +13729,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CO/OWB: Golden Rune [5] - to SE", { groups: [], region: "Capital Outskirts" }],
     [
       "CO/OWB: Golden Rune [12] - enemy drop to S, follow left cliff around",
-      { groups: [], region: "Capital Outskirts" },
+      { groups: ["Drop"], region: "Capital Outskirts" },
     ],
     ["CO/(HMS): Sentry's Torch - Hermit Merchant", { groups: [], region: "Capital Outskirts" }],
     [
@@ -13545,7 +13791,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], isMissable: true, region: "Capital Outskirts" },
     ],
     [
-      "CO/AHG: Gravity Stone Fan x3 - NE of AHG up on left cliff",
+      "CO/AHG: Gravity Stone Fan x3 - NW of AHG up on left cliff",
       { groups: [], region: "Capital Outskirts" },
     ],
     [
@@ -13559,31 +13805,28 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["CO/ME: Smithing Stone [5] - to SE on rock", { groups: [], region: "Capital Outskirts" }],
     [
       "LG/(CDC): Dragonfire - Dragon Communion",
-      { groups: ["Dungeon"], region: "Church of Dragon Communion" },
+      { groups: [], region: "Church of Dragon Communion" },
     ],
     [
       "LG/(CDC): Dragonclaw - Dragon Communion",
-      { groups: ["Dungeon"], region: "Church of Dragon Communion" },
+      { groups: [], region: "Church of Dragon Communion" },
     ],
     [
       "LG/(CDC): Dragonmaw - Dragon Communion",
-      { groups: ["Dungeon"], region: "Church of Dragon Communion" },
+      { groups: [], region: "Church of Dragon Communion" },
     ],
     [
       "LG/(CDC): Somber Smithing Stone [1] - scarab to S",
-      { groups: ["Scarab", "Dungeon"], region: "Church of Dragon Communion" },
+      { groups: ["Scarab"], region: "Church of Dragon Communion" },
     ],
     [
       "LG/(CDC): Great Dragonfly Head x4 - to W",
-      { groups: ["Dungeon"], region: "Church of Dragon Communion" },
+      { groups: [], region: "Church of Dragon Communion" },
     ],
-    [
-      "LG/(CDC): Smithing Stone [2] - to S",
-      { groups: ["Dungeon"], region: "Church of Dragon Communion" },
-    ],
+    ["LG/(CDC): Smithing Stone [2] - to S", { groups: [], region: "Church of Dragon Communion" }],
     [
       "LG/(CDC): Exalted Flesh - to S up high",
-      { groups: ["Dungeon"], region: "Church of Dragon Communion" },
+      { groups: [], region: "Church of Dragon Communion" },
     ],
     [
       "CS/AD: Golden Rune [1] x6 - to SW, above breakable statue on cliff",
@@ -13634,16 +13877,16 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: ["Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
-      "CS/YAR: Sanguine Noble Hood - invader drop NW of Yar, between big trees",
-      { groups: ["Post Leyndell"], region: "Consecrated Snowfield" },
+      "CS/YAR: Sanguine Noble Hood - invader drop NW of YAR, between big trees",
+      { groups: ["Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
-      "CS/YAR: Sanguine Noble Robe - invader drop NW of Yar, between big trees",
-      { groups: ["Post Leyndell"], region: "Consecrated Snowfield" },
+      "CS/YAR: Sanguine Noble Robe - invader drop NW of YAR, between big trees",
+      { groups: ["Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
-      "CS/YAR: Sanguine Noble Waistcloth - invader drop NW of Yar, between big trees",
-      { groups: ["Post Leyndell"], region: "Consecrated Snowfield" },
+      "CS/YAR: Sanguine Noble Waistcloth - invader drop NW of YAR, between big trees",
+      { groups: ["Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/AD: Golden Rune [7] - to SE on right cliff wall",
@@ -13687,11 +13930,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CS/CS: Rotten Battle Hammer - enemy drop, graveyard to W",
-      { groups: ["Blizzard", "Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Blizzard", "Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/CS: Rotten Duelist Helm - enemy drop, graveyard to W",
-      { groups: ["Blizzard", "Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Blizzard", "Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/ICS: Golden Rune [13] - to SW on right side of big tree",
@@ -13739,7 +13982,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CS/ICS: Somber Ancient Dragon Smithing Stone - invader drop to NW middle of frozen river",
-      { groups: ["Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/(OLT): Rune Arc - SE side of town on balcony",
@@ -13815,27 +14058,27 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CS/(OLT): Ghost Glovewort [9] - enemy drop in evergaol, NW side of town middle of buildings",
-      { groups: ["Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
+      { groups: ["Drop", "Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
     ],
     [
       "CS/(OLT): Ghost Glovewort [9] - enemy drop in evergaol, S side of town by fog wall",
-      { groups: ["Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
+      { groups: ["Drop", "Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
     ],
     [
       "CS/(OLT): Ghost Glovewort [9] - enemy drop in evergaol, up stairs from where the grace would be",
-      { groups: ["Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
+      { groups: ["Drop", "Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
     ],
     [
       "CS/(OLT): Ghost Glovewort [9] - enemy drop in evergaol, under stairs to haligtree seal",
-      { groups: ["Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
+      { groups: ["Drop", "Post Leyndell"], isMissable: true, region: "Consecrated Snowfield" },
     ],
     [
       "CS/OLT: Rotten Greataxe - enemy drop NW of OLT",
-      { groups: ["Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/OLT: Rotten Duelist Greaves - enemy drop NW of OLT",
-      { groups: ["Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/AD: Golden Rune [13] - to E, drop down",
@@ -13863,11 +14106,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CS/CS: Golden Rune [13] - enemy drop to NE, E of big tree",
-      { groups: ["Blizzard", "Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Blizzard", "Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/CS: Golden Rune [13] - enemy drop to NE, NW of big tree",
-      { groups: ["Blizzard", "Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Blizzard", "Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/CS: Somber Smithing Stone [9] - to NE, NW of big tree on fallen tree",
@@ -13887,7 +14130,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CS/CS: Larval Tear - enemy drop to NE, N of big tree",
-      { groups: ["Blizzard", "Post Leyndell"], region: "Consecrated Snowfield" },
+      { groups: ["Blizzard", "Drop", "Post Leyndell"], region: "Consecrated Snowfield" },
     ],
     [
       "CS/CS: Golden Seed - seedtree to NE next to big tree",
@@ -13998,11 +14241,8 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], region: "Great-Jar" },
     ],
     ["CL/CCO: Great-Jar's Arsenal - beat Great-Jar's knights", { groups: [], region: "Great-Jar" }],
-    ["CL/DW: Map: Dragonbarrow - map pillar to E", { groups: [], region: "Great-Jar" }],
-    ["CL/DW: Golden Rune [5] - in lake to E", { groups: [], region: "Great-Jar" }],
-    ["CL/DW: Gravel Stone - in lake to E", { groups: [], region: "Great-Jar" }],
-    ["CL/DW: Sliver of Meat x3 - in lake to E", { groups: [], region: "Great-Jar" }],
-    ["CL/SE: Smithing Stone [5] x3 - breakable statue to N", { groups: [], region: "Great-Jar" }],
+    ["CL/DSW: Spiked Palisade Shield - to W follow ravine", { groups: [], region: "Great-Jar" }],
+    ["CL/DSW: Stonesword Key - to S", { groups: [], region: "Great-Jar" }],
     [
       "FL/FL: Drawstring Fire Grease x2 - to W",
       { groups: ["Post Leyndell"], region: "Forbidden Lands" },
@@ -14091,7 +14331,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["DB/FF: Stonesword Key - on skull SW of FF", { groups: [], region: "Dragonbarrow" }],
     ["DB/FF: Smithing Stone [8] - on skull SW of FF", { groups: [], region: "Dragonbarrow" }],
     ["DB/FF: Reed Great Katana - N of FF on top of mound", { groups: [], region: "Dragonbarrow" }],
-    ["DB/FF: Dragon Heart x5 - enemy drop W of FF", { groups: [], region: "Dragonbarrow" }],
+    ["DB/FF: Dragon Heart x5 - enemy drop W of FF", { groups: ["Drop"], region: "Dragonbarrow" }],
     ["DB/(FF): Golden Rune [12] - on fort rafters", { groups: [], region: "Dragonbarrow" }],
     ["DB/(FF): Neutralizing Boluses x2 - top of fort", { groups: [], region: "Dragonbarrow" }],
     [
@@ -14102,19 +14342,19 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "DB/(FF): Dectus Medallion (Right) - chest top of ladder",
       { groups: [], region: "Dragonbarrow" },
     ],
-    [
-      "DB/(FF): Golden Rune [9] - enemy drop 1 in lower room",
-      { groups: [], region: "Dragonbarrow" },
-    ],
+    ["DB/FF: Golden Rune [9] - enemy drop SE of FF", { groups: ["Drop"], region: "Dragonbarrow" }],
     [
       "DB/(FF): Golden Rune [9] - enemy drop 2 in lower room",
-      { groups: [], region: "Dragonbarrow" },
+      { groups: ["Drop"], region: "Dragonbarrow" },
     ],
     [
       "DB/(FF): Golden Rune [9] - enemy drop 3 in lower room",
-      { groups: [], region: "Dragonbarrow" },
+      { groups: ["Drop"], region: "Dragonbarrow" },
     ],
-    ["DB/FF: Golden Rune [9] - enemy drop SE of FF", { groups: [], region: "Dragonbarrow" }],
+    [
+      "DB/(FF): Golden Rune [9] - enemy drop 1 in lower room",
+      { groups: ["Drop"], region: "Dragonbarrow" },
+    ],
     ["DB/MEE: Opaline Hardtear - boss drop", { groups: [], region: "Dragonbarrow" }],
     ["DB/MEE: Stonebarb Cracked Tear - boss drop", { groups: [], region: "Dragonbarrow" }],
     [
@@ -14199,6 +14439,14 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: [], region: "Dragonbarrow" },
     ],
     ["DB/FG: Starlight Shards - to NE", { groups: [], region: "Dragonbarrow" }],
+    ["DB/DW: Map: Dragonbarrow - map pillar to E", { groups: [], region: "Dragonbarrow" }],
+    ["DB/DW: Golden Rune [5] - in lake to E", { groups: [], region: "Dragonbarrow" }],
+    ["DB/DW: Gravel Stone - in lake to E", { groups: [], region: "Dragonbarrow" }],
+    ["DB/DW: Sliver of Meat x3 - in lake to E", { groups: [], region: "Dragonbarrow" }],
+    [
+      "DB/SE: Smithing Stone [5] x3 - breakable statue to N",
+      { groups: [], region: "Dragonbarrow" },
+    ],
     [
       "MotG/(GLR): Map: Mountaintops of the Giants, West - map pillar NE of GLR",
       { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
@@ -14517,35 +14765,35 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "MotG/SVRO: Helphen's Steeple - enemy drop to W in lower area overlooking CS",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/SVRO: Deathroot - enemy drop to W in lower area overlooking CS",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/(CS): Somber Smithing Stone [7] - enemy drop N of main gate",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/(CS): Beast Blood - enemy drop N of main gate",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/(CS): Old Fang x2 - enemy drop N of main gate",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/(CS): Somber Smithing Stone [7] - enemy drop SE of main gate",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/(CS): Beast Blood - enemy drop SE of main gate",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/(CS): Old Fang x2 - enemy drop SE of main gate",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/GG: Ash of War: Prelate's Charge - scarab E of GG high on thorn",
@@ -14577,7 +14825,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "MotG/(GG): One-Eyed Shield - hostile npc drop highest tower",
-      { groups: ["Post Leyndell"], region: "Mountaintops of the Giants" },
+      { groups: ["Drop", "Post Leyndell"], region: "Mountaintops of the Giants" },
     ],
     [
       "MotG/(GG): Gravel Stone x2 - drop down NE from highest tower, jump back over wall and follow right side",
@@ -14722,23 +14970,23 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CL/(WD): Leontiel's Greatsword - in desert, invader drop N of SR",
-      { groups: [], region: "Wailing Dunes" },
+      { groups: ["Drop"], region: "Wailing Dunes" },
     ],
     [
       "CL/(WD): Leontiel's Hat - in desert, invader drop N of SR",
-      { groups: [], region: "Wailing Dunes" },
+      { groups: ["Drop"], region: "Wailing Dunes" },
     ],
     [
       "CL/(WD): Leontiel's Armor - in desert, invader drop N of SR",
-      { groups: [], region: "Wailing Dunes" },
+      { groups: ["Drop"], region: "Wailing Dunes" },
     ],
     [
       "CL/(WD): Leontiel's Leather Gloves - in desert, invader drop N of SR",
-      { groups: [], region: "Wailing Dunes" },
+      { groups: ["Drop"], region: "Wailing Dunes" },
     ],
     [
       "CL/(WD): Leontiel's Boots - in desert, invader drop N of SR",
-      { groups: [], region: "Wailing Dunes" },
+      { groups: ["Drop"], region: "Wailing Dunes" },
     ],
     [
       "FP/GCHG: Somber Smithing Stone [7] - E of GCHG, to S after jump",
@@ -14746,11 +14994,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FP/GCHG: Somber Smithing Stone [7] - enemy drop E of GCHG by jump",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/GCHG: Somber Smithing Stone [7] - enemy drop E of GCHG, to SE after jump",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/CR: Ancient Dragon Smithing Stone - SE of CR in skull",
@@ -14766,9 +15014,12 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FP/(CR): Rivers of Blood - invader drop",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
-    ["FP/(CR): Okina Mask - invader drop", { groups: ["Post Leyndell"], region: "Flame Peak" }],
+    [
+      "FP/(CR): Okina Mask - invader drop",
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
+    ],
     [
       "FP/CR: Ash of War: Troll's Roar - SE of CR on top of skull",
       { groups: ["Post Leyndell"], region: "Flame Peak" },
@@ -14777,33 +15028,30 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "FP/FF: Somber Smithing Stone [8] - scarab to W",
       { groups: ["Scarab", "Post Leyndell"], region: "Flame Peak" },
     ],
-    [
-      "FP/(CR): Sacred Tear - by statue",
-      { groups: ["Out of the Way", "Post Leyndell"], region: "Flame Peak" },
-    ],
+    ["FP/(CR): Sacred Tear - by statue", { groups: ["Post Leyndell"], region: "Flame Peak" }],
     [
       "FP/GG: Warming Stone x2 - to SW middle of path",
       { groups: ["Post Leyndell"], region: "Flame Peak" },
     ],
     [
-      "FP/CR: Somber Smithing Stone [7] 1 - enemy drop N of CR, group of 3 on rock",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
-    ],
-    [
-      "FP/CR: Somber Smithing Stone [7] 2 - enemy drop N of CR, group of 3 on rock",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
-    ],
-    [
-      "FP/CR: Somber Smithing Stone [7] 3 - enemy drop N of CR, group of 3 on rock",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      "FP/GCHG: Somber Smithing Stone [7] - enemy drop E of GCHG, to E after jump by rock",
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/GCHG: Somber Smithing Stone [7] - enemy drop E of GCHG, to E after jump under arch",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
-      "FP/GCHG: Somber Smithing Stone [7] - enemy drop E of GCHG, to E after jump by rock",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      "FP/CR: Somber Smithing Stone [7] 1 - enemy drop N of CR, group of 3 on rock",
+      { groups: ["Drop", "Post Leyndell"], isMissable: true, region: "Flame Peak" },
+    ],
+    [
+      "FP/CR: Somber Smithing Stone [7] 2 - enemy drop N of CR, group of 3 on rock",
+      { groups: ["Drop", "Post Leyndell"], isMissable: true, region: "Flame Peak" },
+    ],
+    [
+      "FP/CR: Somber Smithing Stone [7] 3 - enemy drop N of CR, group of 3 on rock",
+      { groups: ["Drop", "Post Leyndell"], isMissable: true, region: "Flame Peak" },
     ],
     [
       "FP/GCHG: Invigorating White Cured Meat x3 - E of GCHG, to E by small tree",
@@ -14815,19 +15063,19 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FP/GG: Somber Smithing Stone [7] - enemy drop to SW on cliff",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/GCHG: Somber Smithing Stone [7] - enemy drop E of GCHG, to E behind tree giant",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/GG: Somber Smithing Stone [7] - enemy drop to W, enemy up on ledge",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/GG: Somber Smithing Stone [7] - enemy drop to W, lower enemy",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/FF: Remembrance of the Fire Giant - mainboss drop",
@@ -14864,11 +15112,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FP/FF: Somber Smithing Stone [7] - enemy drop near basin overlooking chain from MotG, follow N path to lower area",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "FP/FF: Somber Smithing Stone [7] - enemy drop to NE past seedtree near statue",
-      { groups: ["Post Leyndell"], region: "Flame Peak" },
+      { groups: ["Drop", "Post Leyndell"], region: "Flame Peak" },
     ],
     [
       "ARR/CBME: Rauh Ruins Spiritspring Stone - drop to E till cliff then up ledge to N",
@@ -14891,12 +15139,12 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
     ],
     [
-      "ARR/CMBE: Talisman of All Crucibles - in chest to N downstairs, outside to S, drop right of elevator, follow path to elevator, continue down S pillar walkway, inside hole on left",
+      "ARR/CBME: Talisman of All Crucibles - in chest to N downstairs, outside to S, drop right of elevator, follow path to elevator, continue down S pillar walkway, inside hole on left",
       { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/RARW: Spirit Calculus x3 - enemy drop to W up stairs, on right",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/RARW: Greater Potentate's Cookbook [9] - to W up stairs, outside to N, rot area, right path, right room, outside to NE",
@@ -14944,11 +15192,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "ARR/RARW: Silver Horn Tender - enemy drop to W up stairs, outside to N, down right of rot area, down left path, up elevator, SE enemy",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/RARW: Revered Spirit Ash - enemy drop to W up stairs, outside to N, down right of rot area, down left path, up elevator, SE enemy",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/RARW: Somber Smithing Stone [9] - to W up stairs, outside to N, down right of rot area, down left path, lowest area W of tower on rocks",
@@ -14973,7 +15221,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "ARR/RARW: Sacred Bloody Flesh x5 - enemy drop to W up stairs, outside to N, down right of rot area, right across bridge middle of pillars",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/RARE: Shadow Realm Rune [7] - to NW, up root on right side",
@@ -14998,11 +15246,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "ARR/RARE: Devonia's Hammer - enemy drop to NW on rock",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/RARE: Crucible Hammer-Helm - enemy drop to NW on rock",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/ARGS: Divine Beast Tornado - boss drop to NE",
@@ -15010,7 +15258,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "ARR/VMT: Scadutree Fragment - enemy drop to SE down elevator follow path, left at intersection, to S in pond",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/VMT: Throwing Dagger x5 - E corner of giant room second floor",
@@ -15066,23 +15314,23 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "ARR/VMT: Silver Horn Tender - enemy drop down SW path, NW enemy down stairs",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/VMT: Revered Spirit Ash - enemy drop down SW path, NW enemy down stairs",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/VMT: Spirit Calculus x3 - enemy drop down SW path, go right, left at door, SW enemy below",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/VMT: Golden Horn Tender - enemy drop in W hall from giant room second floor",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/VMT: Scadutree Fragment - enemy drop in W hall from giant room second floor",
-      { groups: ["DLC"], region: "Ancient Ruins of Rauh" },
+      { groups: ["DLC", "Drop"], region: "Ancient Ruins of Rauh" },
     ],
     [
       "ARR/RARE: Ancient Ruins Cross Message - near cross",
@@ -15224,11 +15472,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RB/(TTR): Silver Horn Tender - enemy drop to S after going up first stairs",
-      { groups: ["DLC"], region: "Rauh Base" },
+      { groups: ["DLC", "Drop"], region: "Rauh Base" },
     ],
     [
       "RB/(TTR): Rauh Burrow x4 - enemy drop to S after going up first stairs",
-      { groups: ["DLC"], region: "Rauh Base" },
+      { groups: ["DLC", "Drop"], region: "Rauh Base" },
     ],
     [
       "RB/ARB: Smithing Stone [8] x4 - to SW, up on a hill right side of ravine, NW of FRC below",
@@ -15240,11 +15488,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RB/TTR: Antiquity Scholar's Cookbook [1] - enemy drop in cave NE of rot area",
-      { groups: ["DLC"], region: "Rauh Base" },
+      { groups: ["DLC", "Drop"], region: "Rauh Base" },
     ],
     [
       "RB/TTR: Fire Spritestone x3 - enemy drop in cave NE of rot area",
-      { groups: ["DLC"], region: "Rauh Base" },
+      { groups: ["DLC", "Drop"], region: "Rauh Base" },
     ],
     [
       "RB/ARB: Rauh Burrow - to SW on ground just past some pillars",
@@ -15277,11 +15525,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RB/TRF: Bloodfiend's Sacred Spear - enemy drop W of TRF, in pond",
-      { groups: ["DLC"], region: "Rauh Base" },
+      { groups: ["DLC", "Drop"], region: "Rauh Base" },
     ],
     [
       "RB/ARB: Sacred Bloody Flesh x5 - enemy drop to NW, in cave near W side of bridge",
-      { groups: ["DLC"], region: "Rauh Base" },
+      { groups: ["DLC", "Drop"], region: "Rauh Base" },
     ],
     [
       "RB/ARB: Ash of War: Scattershot Throw - scarab to NE, on pillar",
@@ -15371,7 +15619,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "CC/CCC: Deep-Purple Lily x3 - to S on corpse inside fissure",
       { groups: ["DLC"], region: "Cerulean Coast" },
     ],
-    ["CC/CCC: Hefty Cracked Pot - enemy drop to S", { groups: ["DLC"], region: "Cerulean Coast" }],
+    [
+      "CC/CCC: Hefty Cracked Pot - enemy drop to S",
+      { groups: ["DLC", "Drop"], region: "Cerulean Coast" },
+    ],
     [
       "CC/CCC: Whiteflesh Mushroom x4 - to S, on path towards fissure",
       { groups: ["DLC"], region: "Cerulean Coast" },
@@ -15390,12 +15641,12 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: ["DLC"], region: "Cerulean Coast" },
     ],
     [
-      "CC/CC: Smithing Stone [6] x4 - to NE, on corpse by grafted gravestone",
+      "CC/CCW: Smithing Stone [6] x4 - to NE, on corpse by grafted gravestone",
       { groups: ["DLC"], region: "Cerulean Coast" },
     ],
     [
-      "CC/CC: Starlight Shards - enemy drop to NE in ravine by grafted gravestone",
-      { groups: ["DLC"], region: "Cerulean Coast" },
+      "CC/CCW: Starlight Shards - enemy drop to NE in ravine by grafted gravestone",
+      { groups: ["DLC", "Drop"], region: "Cerulean Coast" },
     ],
     [
       "CC/CCW: Scadutree Fragment - to N, in small cave through ravine",
@@ -15485,11 +15736,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CHG/CHG: Scadutree Fragment - enemy drop to W in pond by giant gravestone",
-      { groups: ["DLC"], region: "Charo's Hidden Grave" },
+      { groups: ["DLC", "Drop"], region: "Charo's Hidden Grave" },
     ],
     [
       "CHG/CHG: Tibia's Cookbook - enemy drop to SW in river",
-      { groups: ["DLC"], region: "Charo's Hidden Grave" },
+      { groups: ["DLC", "Drop"], region: "Charo's Hidden Grave" },
     ],
     [
       "CHG/CHG: Great Grave Glovewort - to SE on giant coffin after drop",
@@ -15553,7 +15804,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "ER/ERC: Smithing Stone [8] x3 - enemy drop to S down below after rock pillars",
-      { groups: ["DLC"], region: "Ellac River" },
+      { groups: ["DLC", "Drop"], region: "Ellac River" },
     ],
     [
       "ER/ERC: Shadow Realm Rune [2] - to NW on rock under EG",
@@ -15562,7 +15813,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["ER/ERC: Revered Spirit Ash - to NE by statue", { groups: ["DLC"], region: "Ellac River" }],
     [
       "ER/ERC: Horned Bairn - enemy drop to NW under EG",
-      { groups: ["DLC"], region: "Ellac River" },
+      { groups: ["DLC", "Drop"], region: "Ellac River" },
     ],
     [
       "ER/ERD: Viridian Hidden Tear - furnace golem to SE",
@@ -15601,7 +15852,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       { groups: ["DLC"], region: "Scadu Altus" },
     ],
     [
-      "SA/(RR): Rabbath's Rise Spiritspring Stone - stone to S",
+      "SA/(RR): Rabbath's Rise Spiritspring Stone - stone in rise behind illusory wall",
       { groups: ["DLC"], region: "Scadu Altus" },
     ],
     [
@@ -15618,11 +15869,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SA/(CC): Prayer Room Key - invader drop",
-      { groups: ["DLC"], isMissable: true, region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], isMissable: true, region: "Scadu Altus" },
     ],
     [
       "SA/(CC): Ash of War: Flame Skewer - invader drop",
-      { groups: ["DLC"], isMissable: true, region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], isMissable: true, region: "Scadu Altus" },
     ],
     [
       "SA/HC: New Cross Map - given by Hornsent",
@@ -15646,7 +15897,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SA/HC: Smithing Stone [8] x9 - enemy drop to NW down in river",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     ["SA/CC: Larval Tear - blue graves S of CC", { groups: ["DLC"], region: "Scadu Altus" }],
     [
@@ -15754,7 +16005,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SA/HC: Black Steel Twinblade - enemy drop to N in upper W camp, top area",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/FR: Battlefield Priest's Cookbook [2] - in chest to S inside, very top of tower",
@@ -15844,39 +16095,39 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ["SA/FR: Blessing of Marika - SE of FR", { groups: ["DLC"], region: "Scadu Altus" }],
     [
       "SA/FR: Broken Rune x5 - enemy drop NE of FR, by cliff",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/FR: Shadow Realm Rune [2] - enemy drop NE of FR, by cliff",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/FR: Shadow Realm Rune [3] - enemy drop NE of FR, by cliff",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/FR: Broken Rune x4 - enemy drop E of FR, in corner",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/FR: Shadow Realm Rune [1] x2 - enemy drop E of FR, in corner",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/FR: Shadow Realm Rune [4] - enemy drop E of FR, in corner",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/(FR): Blessed Bone Shard x3 - enemy drop by gallows",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/FR: Blessed Bone Shard x4 - enemy drop to SE, right before going inside",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/(FR): Iris of Occultation - enemy drop down chute by gallows",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/MR: Fire Knight's Cookbook [1] - to W in camp tent",
@@ -15892,11 +16143,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SA/(MR): Golden Horn Tender - enemy drop upper SE side",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/(MR): Scadutree Fragment - enemy drop upper SE side",
-      { groups: ["DLC"], region: "Scadu Altus" },
+      { groups: ["DLC", "Drop"], region: "Scadu Altus" },
     ],
     [
       "SA/(MR): Shadow Sunflower x4 - bottom of hole under balcony",
@@ -16151,7 +16402,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CE/CEC: Moonrithyll's Knight Sword - hostile npc drop to SE, at church building entrance",
-      { groups: ["DLC"], region: "Castle Ensis" },
+      { groups: ["DLC", "Drop"], region: "Castle Ensis" },
     ],
     [
       "CE/CF: Black Pyrefly x3 - to NE on left side of bridge",
@@ -16241,11 +16492,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "CE/CF: Somber Smithing Stone [9] - enemy drop to NE just over bridge",
-      { groups: ["DLC"], region: "Castle Ensis" },
+      { groups: ["DLC", "Drop"], region: "Castle Ensis" },
     ],
     [
       "CE/CF: Royal Magic Grease x3 - enemy drop to NE just over bridge",
-      { groups: ["DLC"], region: "Castle Ensis" },
+      { groups: ["DLC", "Drop"], region: "Castle Ensis" },
     ],
     [
       "CE/CLC: Remembrance of the Twin Moon Knight - mainboss drop",
@@ -16320,11 +16571,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "AW/DF: Swollen Grape - enemy drop to SW, E enemy",
-      { groups: ["DLC"], region: "Abyssal Woods" },
+      { groups: ["DLC", "Drop"], region: "Abyssal Woods" },
     ],
     [
       "AW/DF: Swollen Grape - enemy drop to SW, W enemy",
-      { groups: ["DLC"], region: "Abyssal Woods" },
+      { groups: ["DLC", "Drop"], region: "Abyssal Woods" },
     ],
     [
       "AW/MM: Mad Craftsman's Cookbook [2] - head up NE path from MM, at top go SE, behind tree at end",
@@ -16336,11 +16587,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "AW/AW: Swollen Grape - enemy drop to SW in low vis area",
-      { groups: ["DLC"], region: "Abyssal Woods" },
+      { groups: ["DLC", "Drop"], region: "Abyssal Woods" },
     ],
     [
       "AW/AW: Swollen Grape - enemy drop to W down below",
-      { groups: ["DLC"], region: "Abyssal Woods" },
+      { groups: ["DLC", "Drop"], region: "Abyssal Woods" },
     ],
     ["AW/AW: Scadutree Fragment - to N, by W tree", { groups: ["DLC"], region: "Abyssal Woods" }],
     [
@@ -16361,11 +16612,11 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "AW/WT: Aged One's Exultation - enemy drop to S, E enemy in sneak bushes area",
-      { groups: ["DLC"], region: "Abyssal Woods" },
+      { groups: ["DLC", "Drop"], region: "Abyssal Woods" },
     ],
     [
       "AW/WT: Swollen Grape - enemy drop to S, W enemy in sneak bushes area",
-      { groups: ["DLC"], region: "Abyssal Woods" },
+      { groups: ["DLC", "Drop"], region: "Abyssal Woods" },
     ],
     [
       "AW/AW: Shadow Realm Rune [7] - to SE and left up hill, S of WT grace between 2 giant",
@@ -16388,7 +16639,10 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
       "AW/AC: Clarifying Boluses - SW of AC up on ledge behide medium tree",
       { groups: ["DLC"], region: "Abyssal Woods" },
     ],
-    ["AW/WT: Madding Hand - hostile npc drop to S", { groups: ["DLC"], region: "Abyssal Woods" }],
+    [
+      "AW/WT: Madding Hand - hostile npc drop to S",
+      { groups: ["DLC", "Drop"], region: "Abyssal Woods" },
+    ],
     [
       "AW/(AC): Frenzyflame Perfume Bottle - N side of church",
       { groups: ["DLC"], region: "Abyssal Woods" },
@@ -16529,7 +16783,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FRR: Crimson Seed Talisman +1 - use Hole-Laden Necklace at the hanging bell in the center",
-      { groups: ["DLC"], isMissable: true, region: "Finger Ruins of Rhia" },
+      { groups: ["DLC"], region: "Finger Ruins of Rhia" },
     ],
     [
       "RR/CWH: Furnace Visage 1 - to S in SW furnace golem bodies",
@@ -16705,17 +16959,20 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "RR/RRD: Scadutree Fragment - enemy drop RR swamp, W side of swamp",
-      { groups: ["DLC"], region: "Recluses' River" },
+      { groups: ["DLC", "Drop"], region: "Recluses' River" },
     ],
     [
       "RR/RRD: Scadutree Fragment - enemy drop RR swamp, E side of swamp",
-      { groups: ["DLC"], region: "Recluses' River" },
+      { groups: ["DLC", "Drop"], region: "Recluses' River" },
     ],
     ["ScV/SKBG: Scadutree Fragment - to SE", { groups: ["DLC"], region: "Scaduview" }],
-    ["ScV/(AS): Gaius's Greaves - enemy drop by shack", { groups: ["DLC"], region: "Scaduview" }],
+    [
+      "ScV/(AS): Gaius's Greaves - enemy drop by shack",
+      { groups: ["DLC", "Drop"], region: "Scaduview" },
+    ],
     [
       "ScV/(AS): Albinauric Bloodclot - enemy drop by shack",
-      { groups: ["DLC"], region: "Scaduview" },
+      { groups: ["DLC", "Drop"], region: "Scaduview" },
     ],
     ["ScV/(SC): Scadutree Fragment 1 - by chalice", { groups: ["DLC"], region: "Scaduview" }],
     ["ScV/(AS): Sharpshot Talisman - in shack", { groups: ["DLC"], region: "Scaduview" }],
@@ -16762,7 +17019,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "SA/(CMM): Claws of Night - invader drop under CMM",
-      { groups: ["DLC"], isMissable: true, region: "Cathedral of Manus Metyr" },
+      { groups: ["DLC", "Drop"], isMissable: true, region: "Cathedral of Manus Metyr" },
     ],
     [
       "SA/(CMM): Finger-Weaver's Cookbook [2] - left of hanging bell under CMM",
@@ -16770,7 +17027,7 @@ export const LOCATION_GROUPS: ReadonlyMap<string, LocationGroups> = new Map<stri
     ],
     [
       "FRD: Cerulean Seed Talisman +1 - use Hole-Laden Necklace at the hanging bell in the center",
-      { groups: ["DLC"], isMissable: true, region: "Finger Ruins of Dheo" },
+      { groups: ["DLC"], region: "Finger Ruins of Dheo" },
     ],
   ]
 );

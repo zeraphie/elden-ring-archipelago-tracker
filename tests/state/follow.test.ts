@@ -78,7 +78,7 @@ describe("followHistory, as the reduced tracker", () => {
     );
     await settle();
     expect(store.getState().connection).toMatchObject({ phase: "web only" });
-    expect(store.getState().received.map(({ value }) => value.item)).toEqual([72080, 71400, 69042]);
+    expect(store.getState().received.map(({ value }) => value.item)).toEqual([72081, 71401, 69042]);
     expect(store.getState().checked.length).toBe(5);
     expect(store.getState().roster[0]?.name).toBe("Tarnished");
     expect(storage.items.has(`tracker:${TRACKER}`)).toBe(true);

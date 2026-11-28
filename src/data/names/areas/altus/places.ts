@@ -86,7 +86,6 @@ export const ALTUS_PLACES: ReadonlyMap<string, string> = new Map<string, string>
   ["(VM)/SIC", "Subterranean Inquisition Chamber"],
 
   // The Shaded Castle.
-  ["TSC/CI", "Castellan's Hall"],
   ["TSC/SCIG", "Shaded Castle Inner Gate"],
   ["TSC/SCR", "Shaded Castle Ramparts"],
 

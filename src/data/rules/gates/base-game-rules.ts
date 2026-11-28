@@ -1,4 +1,4 @@
-/*! The base game's rules follow the Elden Ring apworld 0.1.4's set_rules and _key_rules, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! The base game's rules follow the Elden Ring apworld 0.2.0's set_rules and _key_rules, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 /**
  * ─ Base game rules ─
@@ -8,16 +8,23 @@
  * Mountaintops' medallion, the soft-logic gates, and those a room's options
  * add, for bell bearings, early legacy dungeons and Varré's medal. They're
  * built from the options, in set_rules' order, since several take a count from
- * them. A rule on a region the room doesn't have never applies, which stands
- * in for the apworld's base_enabled check.
+ * them. None hold with the base game off, even where its regions are kept for
+ * its items.
  */
 
 import { greatRunes, keyOrShards, type KeyRuleOptions } from "./key-rules.js";
-import { isPurebloodMedalRandomized, type RegionGraphOptions } from "../regions/region-graph.js";
+import {
+  isBaseOn,
+  isDlcOn,
+  isPurebloodMedalRandomized,
+  type RegionGraphOptions,
+} from "../regions/region-graph.js";
 import { area, item, location, type Rule, type Weighted } from "../rules.js";
 
 /** The options these rules read, with the apworld's names. */
 export interface BaseGameRuleOptions extends RegionGraphOptions, KeyRuleOptions {
+  /** On to make sure no way through needs a death. */
+  readonly deathless: number | boolean;
   readonly soft_logic: number | boolean;
   readonly great_runes_required_leyndell: number;
   /** 0 for none. */
@@ -39,11 +46,16 @@ const RADAHN_REMEMBRANCE = "CL/(WD): Remembrance of the Starscourge - mainboss d
 
 /** The base game's rules on a region's way in, for a room's options, by the region each leads to. */
 export function baseGameEntrances(options: BaseGameRuleOptions): (readonly [string, Rule])[] {
+  if (!isBaseOn(options)) {
+    return [];
+  }
   const keysFor = (needs: number, masterKey: string) => keysOrMasterKey(needs, masterKey, options);
   const rold = keyOrShards("Rold Medallion", options);
   const entrances: (readonly [string, Rule])[] = [
     // _key_rules: each count includes the keys the imp statues before it took.
     ["Fringefolk Hero's Grave", keysFor(3, "Limgrave Master Key")],
+    // Leaving Siofra River for Caelid's ravine.
+    ["Great-Jar", { kind: "all", rules: [keysFor(12, "Siofra Master Key"), area("Siofra River")] }],
     ["Academy Crystal Cave", keysFor(16, "Liurnia Master Key")],
     ["Old Altus Tunnel", keysFor(25, "Altus Master Key")],
     ["Unsightly Catacombs", keysFor(25, "Altus Master Key")],
@@ -52,8 +64,31 @@ export function baseGameEntrances(options: BaseGameRuleOptions): (readonly [stri
     ["Spiritcaller Cave", keysFor(41, "Mountaintops Master Key")],
     ["Cave of the Forlorn", keysFor(45, "Snowfield Master Key")],
   ];
+  const gelmirWithKey: Rule = {
+    kind: "all",
+    rules: [item("Drawing-Room Key"), area("Mt. Gelmir")],
+  };
+  entrances.push(
+    // Without a death, the manor is entered only with its key, from Mt. Gelmir.
+    [
+      "Volcano Manor",
+      options.deathless
+        ? gelmirWithKey
+        : { kind: "any", rules: [gelmirWithKey, area("Raya Lucaria Academy Main")] },
+    ],
+    [
+      "Deeproot Depths",
+      {
+        kind: "any",
+        rules: [area("Nokron, Eternal City"), area("Subterranean Shunning-Grounds")],
+      },
+    ]
+  );
   if (options.soft_logic) {
-    entrances.push(["Caelid", area("Altus Plateau")]);
+    entrances.push(
+      ["Caelid", area("Altus Plateau")],
+      ["Dragonbarrow", area("Leyndell, Royal Capital")]
+    );
   }
   entrances.push(
     ["Wailing Dunes", area("Altus Plateau")],
@@ -63,15 +98,6 @@ export function baseGameEntrances(options: BaseGameRuleOptions): (readonly [stri
     ["Nokron, Eternal City Start", location(RADAHN_REMEMBRANCE)],
     ["Deeproot Depths Upper", area("Frenzied Flame Proscription")],
     ["Moonlight Altar", item("Dark Moon Ring")],
-    // From Raya Lucaria, an imp statue leads back into the manor's main hall.
-    [
-      "Volcano Manor",
-      { kind: "any", rules: [item("Drawing-Room Key"), area("Volcano Manor Dungeon")] },
-    ],
-    [
-      "Volcano Manor Dungeon",
-      { kind: "any", rules: [area("Raya Lucaria Academy Main"), area("Volcano Manor")] },
-    ],
     ["Leyndell, Royal Capital", greatRunes(options.great_runes_required_leyndell)],
     ["Mountaintops of the Giants", rold]
   );
@@ -103,7 +129,7 @@ export function baseGameEntrances(options: BaseGameRuleOptions): (readonly [stri
       ["Farum Azula Main", bellBearings("Somberstone", 4)],
       ["Leyndell, Ashen Capital", bellBearings("Somberstone", 5)]
     );
-    if (options.enable_dlc && options.dlc_start === 0) {
+    if (isDlcOn(options)) {
       // Starting in the base game, the DLC takes every bell bearing.
       entrances.push([
         "Gravesite Plain",
@@ -111,7 +137,6 @@ export function baseGameEntrances(options: BaseGameRuleOptions): (readonly [stri
       ]);
     }
   }
-  // The rules the apworld's soft_logic_enabled guards hold, as it's on whenever it generates.
   if (options.early_legacy_dungeons) {
     const rustyKey = keyOrShards("Rusty Key", options);
     entrances.push(
@@ -126,9 +151,10 @@ export function baseGameEntrances(options: BaseGameRuleOptions): (readonly [stri
 
 // The rules on Mohgwyn Palace and the DLC's way in that hang on Varré's medal
 // and on when Mohgwyn opens. Gravesite Plain asks for Wailing Dunes, and the
-// Rold Medallion too when Mohgwyn opens from the Snowfield.
+// Rold Medallion too when Mohgwyn opens from the Snowfield. With the base game
+// on, the DLC being on means it comes after the base game.
 function purebloodMedalEntrances(options: BaseGameRuleOptions, rold: Rule): [string, Rule][] {
-  const isBaseFirst = Boolean(options.enable_dlc) && options.dlc_start === 0;
+  const isBaseFirst = isDlcOn(options);
   const snowfield = area("Consecrated Snowfield");
   const dunes = area("Wailing Dunes");
   if (!isPurebloodMedalRandomized(options)) {
@@ -137,7 +163,7 @@ function purebloodMedalEntrances(options: BaseGameRuleOptions, rold: Rule): [str
           ["Mohgwyn Palace", snowfield],
           ["Gravesite Plain", dunes],
         ]
-      : [];
+      : [["Mohgwyn Palace", snowfield]];
   }
   const medal = item("Pureblood Knight's Medal");
   if (!isBaseFirst) {

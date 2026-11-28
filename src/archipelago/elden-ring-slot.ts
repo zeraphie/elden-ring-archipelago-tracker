@@ -27,8 +27,11 @@ export interface RulesSlotData {
 // location names, or each key's shards. Every option the rules take must be here.
 const OPTION_KINDS = {
   world_logic: "number",
+  deathless: "flag",
   enable_dlc: "flag",
   dlc_start: "number",
+  add_base_items: "flag",
+  add_dlc_items: "flag",
   dlc_timing: "number",
   missable_location_behavior: "number",
   excluded_location_behavior: "number",
@@ -45,6 +48,7 @@ const OPTION_KINDS = {
   seperate_imbued_key: "flag",
   enemy_rando: "flag",
   rykard_encounter: "flag",
+  final_boss_order: "number",
 } as const satisfies Record<keyof WorldRuleOptions, "number" | "flag" | "names" | "shards">;
 
 /** Each check in an Elden Ring slot's room, by id, named by the game's data package; undefined in any other shape. */

@@ -92,9 +92,21 @@ describe("prioritySpots", () => {
     expect(prioritySpots(open, GROUPS).size).toBe(0);
   });
 
-  test("tops up Gravesite Plain with the Scadutree Fragment when the DLC is on and it has none", () => {
+  test("tops up Gravesite Plain with the Scadutree Fragment, not Limgrave, when the base game is off and it has none", () => {
+    const slot = {
+      options: { ...OPTIONS, enable_dlc: 1, dlc_start: 1 },
+      locationIdsToName: roomOf(),
+    };
+    const spots = prioritySpots(slot, GROUPS);
+    expect(spots.has("GP/TPC: Scadutree Fragment - by cross")).toBe(true);
+    expect(spots.has("LG/(SGr): Finger Severer - beside grace")).toBe(false);
+  });
+
+  test("tops up only Limgrave while the base game is on, the DLC on too", () => {
     const slot = { options: { ...OPTIONS, enable_dlc: 1 }, locationIdsToName: roomOf() };
-    expect(prioritySpots(slot, GROUPS).has("GP/TPC: Scadutree Fragment - by cross")).toBe(true);
+    const spots = prioritySpots(slot, GROUPS);
+    expect(spots.has("LG/(SGr): Finger Severer - beside grace")).toBe(true);
+    expect(spots.has("GP/TPC: Scadutree Fragment - by cross")).toBe(false);
   });
 
   test("adds the generator's extra copies", () => {

@@ -15,6 +15,8 @@ base_bosses = [
     ERBossInfo("God-Devouring Serpent (VM)", [], 16000801, None, allow_rykard=True, locations=[]),
     ERBossInfo("Rykard, Lord of Blasphemy (VM)", ["Volcano Manor"], 16000800, 16000800, allow_rykard=True,
                locations=["VM/AP: Rykard's Great Rune - mainboss drop"]),
+    ERBossInfo("Black Knife Assassin (AP/SCV)", ["Altus Plateau", "Dungeon", "Cave"], 31190800, 31190800, dungeon=True,
+               locations=["AP/(SCV): Concealing Veil - boss drop"]),
 ]
 `;
 
@@ -23,7 +25,7 @@ describe("goalBossesFrom", () => {
 
   test("keeps only the bosses with a defeat flag that can't be missed", () => {
     expect(bosses.map((boss) => boss.flag)).toEqual([
-      18000850, 1042360800, 14000800, 11000800, 16000800,
+      18000850, 1042360800, 14000800, 11000800, 16000800, 31190800,
     ]);
   });
 
@@ -49,17 +51,18 @@ describe("goalBossesFrom", () => {
 });
 
 describe("bossArenasFrom", () => {
-  const { arenas, rykard, serpent } = bossArenasFrom(callsIn(SOURCE, "ERBossInfo"));
+  const { arenas, rykard, serpent, assassin } = bossArenasFrom(callsIn(SOURCE, "ERBossInfo"));
 
   test("keeps every boss's arena by its id, missable and flagless ones too", () => {
     expect(arenas.map((arena) => arena.id)).toEqual([
-      18000850, 1042360800, 31000800, 14000801, 14000800, 11000800, 16000801, 16000800,
+      18000850, 1042360800, 31000800, 14000801, 14000800, 11000800, 16000801, 16000800, 31190800,
     ]);
     expect(arenas[1]?.drops).toEqual(["LG/TFS: Golden Halberd - first field boss"]);
   });
 
-  test("finds Rykard and the serpent by the names bosses.py finds them by", () => {
+  test("finds Rykard, the serpent and the Invisible Assassin by the names bosses.py finds them by", () => {
     expect(rykard).toBe(16000800);
     expect(serpent).toBe(16000801);
+    expect(assassin).toBe(31190800);
   });
 });

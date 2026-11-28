@@ -1,4 +1,4 @@
-/*! Key spots' names are built on the Elden Ring apworld 0.1.4's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Key spots' names are built on the Elden Ring apworld 0.2.0's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 import type { KeySpot } from "../../key-spots.js";
 
@@ -31,6 +31,14 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "BTS/BTS: Divine Beast Head - boss drop",
     { place: "End of Belurat", encounter: "Divine Beast Dancing Lion" },
+  ],
+  [
+    "BTS/BTS: Golden Horn Tender - enemy drop NE of shortcut elevator",
+    { place: "Sloped bridge north east of the shortcut elevator", encounter: "Shadowpot" },
+  ],
+  [
+    "BTS/BTS: Revered Spirit Ash - enemy drop NE of shortcut elevator",
+    { place: "Sloped bridge north east of the shortcut elevator", encounter: "Shadowpot" },
   ],
   [
     "SK/DCE: Remembrance of the Impaler - mainboss drop",
@@ -82,8 +90,22 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "Below Spiral Rise, past the window", encounter: "Statue" },
   ],
   [
+    "EI/FR: Revered Spirit Ash - enemy drop outside to SW, across broken bridge, by left fountain",
+    {
+      place: "Fountain past the broken bridge south west of First Rise",
+      encounter: "Fat Hornsent Inquisitor",
+    },
+  ],
+  [
     "SK/SKMG: Scadutree Fragment x2 - boss drop",
     { place: "Shadow Keep Main Gate", encounter: "Golden Hippopotamus" },
+  ],
+  [
+    'SK/MGP: "Domain of Dragons" Painting - painting to SE, to right at top of stairs, down ladder, under waterfall',
+    {
+      place: "Under the waterfall south east of Main Gate Plaza",
+      encounter: "Domain of Dragons Painting",
+    },
   ],
   [
     "SK/CDE: Scadutree Fragment - on the statue hand in church",
@@ -95,14 +117,14 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   ],
   [
     "GP/PT: Silver Horn Tender - enemy drop W of PT, near graves",
-    { place: "Graveyard west of Prospect Town", encounter: "Shadowpot" },
+    { place: "West of Prospect Town, by the graves", encounter: "Shadowpot" },
   ],
   [
     "GP/PT: Scadutree Fragment - enemy drop W of PT, near graves",
-    { place: "Graveyard west of Prospect Town", encounter: "Shadowpot" },
+    { place: "West of Prospect Town, by the graves", encounter: "Shadowpot" },
   ],
   [
-    "GP/CRT: Revered Spirit Ash - to SE, overlooking WNM",
+    "GP/CT: Revered Spirit Ash - to SE, overlooking WNM",
     {
       place: "South east of Cliffroad Terminus, above the Western Nameless Mausoleum",
       encounter: "Revered Spirit Ash",
@@ -124,6 +146,10 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "GP/BG: Dragon Heart - boss drop E of BG",
     { place: "East of Belurat Gaol", encounter: "Ghostflame Dragon" },
+  ],
+  [
+    'GP/(AS): "Incursion" Painting - painting',
+    { place: "Gravesite Artist's Shack", encounter: "Incursion Painting" },
   ],
   [
     "GP/(WNM): Greatsword of Solitude - boss drop",
@@ -170,11 +196,15 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   ],
   [
     "GP/SR: Silver Horn Tender - enemy drop NE of SR, near graves",
-    { place: "Graveyard north east of Scorched Ruins", encounter: "Shadowpot" },
+    { place: "North east of Scorched Ruins, by the graves", encounter: "Shadowpot" },
   ],
   [
     "GP/SR: Scadutree Fragment - enemy drop NE of SR, near graves",
-    { place: "Graveyard north east of Scorched Ruins", encounter: "Shadowpot" },
+    { place: "North east of Scorched Ruins, by the graves", encounter: "Shadowpot" },
+  ],
+  [
+    'GP/SR: "The Sacred Tower" Painting - painting to NE in cave',
+    { place: "Cave north east of Scorched Ruins", encounter: "The Sacred Tower Painting" },
   ],
   [
     "GP/CF: Scadutree Fragment - to S, in front of statue",
@@ -241,6 +271,10 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "North of Second Floor Chamber", encounter: "Chandelier" },
   ],
   [
+    "MM/SFC: Revered Spirit Ash - enemy drop to W, in library by S wall",
+    { place: "Library west of Second Floor Chamber", encounter: "Fat Hornsent Inquisitor" },
+  ],
+  [
     "GP/(FRC): Death Knight's Twin Axes - boss drop",
     { place: "Fog Rift Catacombs", encounter: "Death Knight" },
   ],
@@ -298,6 +332,30 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "Lamenter's Gaol, past the locked door", encounter: "Chest" },
   ],
   [
+    "GP/(RFLI): Anvil Hammer - forge altar reward",
+    { place: "Ruined Forge Lava Intake", encounter: "Forge altar" },
+  ],
+  [
+    "GP/(RFLI): Ancient Dragon Smithing Stone - forge altar reward",
+    { place: "Ruined Forge Lava Intake", encounter: "Forge altar" },
+  ],
+  [
+    "SA/(RFSP): Ancient Meteoric Ore Greatsword - forge altar reward, up second gate",
+    { place: "Ruined Forge of Starfall Past", encounter: "Forge altar" },
+  ],
+  [
+    "SA/(RFSP): Ancient Dragon Smithing Stone - forge altar reward, up second gate",
+    { place: "Ruined Forge of Starfall Past", encounter: "Forge altar" },
+  ],
+  [
+    "RB/(TRF): Ancient Dragon Smithing Stone - forge altar reward",
+    { place: "Taylew's Ruined Forge", encounter: "Forge altar" },
+  ],
+  [
+    "RB/(TRF): Taylew the Golem Smith - forge altar reward",
+    { place: "Taylew's Ruined Forge", encounter: "Forge altar" },
+  ],
+  [
     "ER/(RC): Bloodfiend Hexer's Ashes - boss drop",
     { place: "Rivermouth Cave", encounter: "Chief Bloodfiend" },
   ],
@@ -318,12 +376,20 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "North west of Rauh Ancient Ruins, West", encounter: "Monument" },
   ],
   [
-    "ARR/CMBE: Talisman of All Crucibles - in chest to N downstairs, outside to S, drop right of elevator, follow path to elevator, continue down S pillar walkway, inside hole on left",
+    "ARR/CBME: Talisman of All Crucibles - in chest to N downstairs, outside to S, drop right of elevator, follow path to elevator, continue down S pillar walkway, inside hole on left",
     { place: "Pillar walkway below Church of the Bud, Main Entrance", encounter: "Chest" },
   ],
   [
     "ARR/RARW: Revered Spirit Ash - to W up stairs, outside to N in gazebo",
     { place: "North of Rauh Ancient Ruins, West", encounter: "Gazebo" },
+  ],
+  [
+    "ARR/RARW: Silver Horn Tender - enemy drop to W up stairs, outside to N, down right of rot area, down left path, up elevator, SE enemy",
+    { place: "Top of the stone elevator west of Rauh Ancient Ruins, West", encounter: "Shadowpot" },
+  ],
+  [
+    "ARR/RARW: Revered Spirit Ash - enemy drop to W up stairs, outside to N, down right of rot area, down left path, up elevator, SE enemy",
+    { place: "Top of the stone elevator west of Rauh Ancient Ruins, West", encounter: "Shadowpot" },
   ],
   [
     "ARR/ARGS: Divine Beast Tornado - boss drop to NE",
@@ -339,6 +405,14 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "ARR/RARE: Scadutree Fragment - by cross",
     { place: "Rauh Ancient Ruins, East", encounter: "Miquella's Cross" },
+  ],
+  [
+    "ARR/VMT: Silver Horn Tender - enemy drop down SW path, NW enemy down stairs",
+    { place: "Down the stairs south west of Viaduct Minor Tower", encounter: "Shadowpot" },
+  ],
+  [
+    "ARR/VMT: Revered Spirit Ash - enemy drop down SW path, NW enemy down stairs",
+    { place: "Down the stairs south west of Viaduct Minor Tower", encounter: "Shadowpot" },
   ],
   [
     "ARR/VMT: Golden Horn Tender - enemy drop in W hall from giant room second floor",
@@ -371,6 +445,10 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "RB/(TTR): Scadutree Fragment - hanging off lower level of bridge",
     { place: "Under the bridge at Temple Town Ruins", encounter: "Scadutree Fragment" },
+  ],
+  [
+    "RB/TTR: Revered Spirit Ash - S of TTR",
+    { place: "South of Temple Town Ruins", encounter: "Corpse" },
   ],
   [
     "RB/(TTR): Two-Handed Sword Talisman - in chest top of ruins",
@@ -462,8 +540,8 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "South east of Moorth Ruins", encounter: "Spiritspring" },
   ],
   [
-    "SA/(RR): Rabbath's Rise Spiritspring Stone - stone to S",
-    { place: "South of Rabbath's Rise", encounter: "Spiritspring" },
+    "SA/(RR): Rabbath's Rise Spiritspring Stone - stone in rise behind illusory wall",
+    { place: "Behind an illusory wall in Rabbath's Rise", encounter: "Spiritspring" },
   ],
   [
     "SK/SKMG: Aspects of the Crucible: Thorns - boss drop",
@@ -678,6 +756,10 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     "JP/JPM: Somber Ancient Dragon Smithing Stone - boss drop to S",
     { place: "South of Jagged Peak Mountainside", encounter: "Ancient Dragon Senessax" },
   ],
+  [
+    "FRR: Crimson Seed Talisman +1 - use Hole-Laden Necklace at the hanging bell in the center",
+    { place: "Middle of the Finger Ruins of Rhia", encounter: "Hole-Laden Necklace" },
+  ],
   ["RR/(VF): Revered Spirit Ash - by statue", { place: "Village of Flies", encounter: "Statue" }],
   [
     "RR/RRD: Scadutree Fragment - lower RR, up river in coffin",
@@ -758,5 +840,9 @@ export const REALM_OF_SHADOW_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "SB/TWS: Miquella's Great Rune - mainboss drop",
     { place: "Scadutree Base", encounter: "Scadutree Avatar" },
+  ],
+  [
+    "FRD: Cerulean Seed Talisman +1 - use Hole-Laden Necklace at the hanging bell in the center",
+    { place: "Middle of the Finger Ruins of Dheo", encounter: "Hole-Laden Necklace" },
   ],
 ]);

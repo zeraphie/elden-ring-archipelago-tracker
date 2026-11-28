@@ -111,10 +111,11 @@ describe("goalMenu", () => {
     expect(menu.needed).toEqual([]);
   });
 
-  test("the Elden Beast's way passes the bosses whose arenas lie on it, not Godfrey's or Morgott's", () => {
+  test("the Elden Beast's way passes the bosses whose arenas lie on it, Morgott's under enemy rando's gates, but not Godfrey's", () => {
     const menu = goalMenu(roomOf("Early legacy dungeons", ELDEN_BEAST), new Map(), new Set());
     expect(bossesIn(menu.needed)).toEqual([
       DRACONIC_TREE_SENTINEL,
+      MORGOTT,
       FIRE_GIANT,
       GODSKIN_DUO,
       MALIKETH,

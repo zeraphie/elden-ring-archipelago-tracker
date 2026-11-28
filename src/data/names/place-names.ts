@@ -50,8 +50,6 @@ export const DESCRIPTION_EXCEPTIONS: ReadonlyMap<string, ReadonlyMap<string, str
     "LL/(SR): Seluvis's Introduction - talk to Seluvis after talking to Blaidd in SR",
     new Map([["LL/SR", regionName("SR")]]),
   ],
-  // NEW is a slip for MEW, the Minor Erdtree the spot is under.
-  ["CL/MEW: Cracked Pot - N of NEW on root", new Map([["CL/NEW", placeName("CL/MEW")]])],
 ]);
 
 /** The names a location's description is read with: every place's, and its own exceptions over them. */

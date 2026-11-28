@@ -131,7 +131,7 @@ export default {
     },
     {
       what: "whether a room has the base game worked out by hand",
-      pattern: /!\(options\.dlc_start === 1 &&/,
+      pattern: /!\(Boolean\(options\.dlc_start\) &&/,
       home: "src/data/rules/regions/region-graph.ts",
       instead: "`isBaseOn()`",
     },

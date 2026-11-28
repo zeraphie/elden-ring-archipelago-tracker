@@ -1,5 +1,5 @@
 {
-  "about": "Goal test fixture: slot_data's goal flags from seeds generated locally with Archipelago 0.6.8 and the Elden Ring apworld 0.1.4, with which boss drops are checks in each room (location names Copyright (c) 2026 Bedrock, Modified MIT, see src/data/apworld-licence.txt).",
+  "about": "Goal test fixture: slot_data's goal flags from seeds generated locally with Archipelago 0.6.8 and the Elden Ring apworld 0.2.0, with which boss drops are checks in each room (location names Copyright (c) 2026 Bedrock, Modified MIT, see src/data/apworld-licence.txt).",
   "rooms": [
     {
       "label": "Izzy's preset",

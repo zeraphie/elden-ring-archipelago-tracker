@@ -3,7 +3,7 @@ import { regionName, shortRegionName } from "../../regions.js";
 /** The Realm of Shadow's places by key. */
 export const REALM_OF_SHADOW_PLACES: ReadonlyMap<string, string> = new Map<string, string>([
   // The Gravesite Plain, where CC is the Church of Consolation, SR the Scorched Ruins, PT
-  // Prospect Town and SP the Suppressing Pillar; HC, CE and FRF are only in descriptions.
+  // Prospect Town and SP the Suppressing Pillar; HC, CE, FRF and CRT are only in descriptions.
   ["GP/AS", `${shortRegionName("GP")} Artist's Shack`],
   ["GP/BG", "Belurat Gaol"],
   ["GP/CB", "Church of Benediction"],
@@ -11,6 +11,7 @@ export const REALM_OF_SHADOW_PLACES: ReadonlyMap<string, string> = new Map<strin
   ["GP/CE", regionName("CE")],
   ["GP/CF", "Castle Front"],
   ["GP/CRT", "Cliffroad Terminus"],
+  ["GP/CT", "Cliffroad Terminus"],
   ["GP/EG", "Ellac Greatbridge"],
   ["GP/FRF", "Fog Rift Fort"],
   ["GP/GN", "Greatbridge, North"],
@@ -95,10 +96,9 @@ export const REALM_OF_SHADOW_PLACES: ReadonlyMap<string, string> = new Map<strin
   ["EI/OW", "Enir-Ilim: Outer Wall"],
   ["EI/SR", "Spiral Rise"],
 
-  // The Ancient Ruins of Rauh, where CMBE is the main entrance's code with two letters swapped.
+  // The Ancient Ruins of Rauh.
   ["ARR/ARGS", "Ancient Ruins, Grand Stairway"],
   ["ARR/CBME", "Church of the Bud, Main Entrance"],
-  ["ARR/CMBE", "Church of the Bud, Main Entrance"],
   ["ARR/RARE", "Rauh Ancient Ruins, East"],
   ["ARR/RARW", "Rauh Ancient Ruins, West"],
   ["ARR/VMT", "Viaduct Minor Tower"],
@@ -167,13 +167,12 @@ export const REALM_OF_SHADOW_PLACES: ReadonlyMap<string, string> = new Map<strin
   ["MM/ML", "Midra's Library"],
   ["MM/SFC", "Second Floor Chamber"],
 
-  // The Shadow Keep and its storehouse, where SFF and SFiF both start from the First Floor.
+  // The Shadow Keep and its storehouse.
   ["SK/CDE", "Church District Entrance"],
   ["SK/DCE", "Dark Chamber Entrance"],
   ["SK/MGP", "Main Gate Plaza"],
   ["SK/SBS", "Storehouse, Back Section"],
   ["SK/SC", "Sunken Chapel"],
-  ["SK/SFF", "Storehouse, First Floor"],
   ["SK/SFiF", "Storehouse, First Floor"],
   ["SK/SFoF", "Storehouse, Fourth Floor"],
   ["SK/SKMG", "Shadow Keep Main Gate"],

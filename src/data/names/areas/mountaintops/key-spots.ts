@@ -1,4 +1,4 @@
-/*! Key spots' names are built on the Elden Ring apworld 0.1.4's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Key spots' names are built on the Elden Ring apworld 0.2.0's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 import type { KeySpot } from "../../key-spots.js";
 import { placeName } from "../../place-names.js";
@@ -351,6 +351,13 @@ export const MOUNTAINTOPS_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "MotG/(CS): Veteran's Prosthesis - mainboss drop",
     { place: "Castle Sol", encounter: "Commander Niall" },
+  ],
+  [
+    'MotG/(CS): "Sorcerer" Painting - painting NW of main gate, inside up ladder, follow SW path across bridge, down ladder',
+    {
+      place: "Castle Sol, across the bridge north west of the main gate",
+      encounter: "Sorcerer Painting",
+    },
   ],
   [
     "MotG/GG: Ash of War: Prelate's Charge - scarab E of GG high on thorn",

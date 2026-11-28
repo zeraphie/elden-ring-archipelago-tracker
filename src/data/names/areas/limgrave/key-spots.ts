@@ -1,4 +1,4 @@
-/*! Key spots' names are built on the Elden Ring apworld 0.1.4's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Key spots' names are built on the Elden Ring apworld 0.2.0's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 import type { KeySpot } from "../../key-spots.js";
 import { placeName } from "../../place-names.js";
@@ -151,6 +151,10 @@ export const LIMGRAVE_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "Below Liftside Chamber", encounter: "Scarab" },
   ],
   [
+    'SV/LC: "Prophecy" Painting - in a room to S',
+    { place: "Room south of Liftside Chamber", encounter: "Prophecy Painting" },
+  ],
+  [
     "SV/RT: Pickled Turtle Neck x3 - shortcut elevator to SE, to NE, right of painting, up stairs to SE room, jump over wall with sandbags, follow path up ladder and drop down, in chest",
     { place: "Past the room east of Rampart Tower", encounter: "Chest" },
   ],
@@ -267,6 +271,10 @@ export const LIMGRAVE_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "LG/AS: Somber Smithing Stone [1] - scarab W of AS",
     { place: `West of ${placeName("LG/AS")}`, encounter: "Scarab" },
+  ],
+  [
+    'LG/(AS): "Homing Instinct" Painting - painting',
+    { place: "Limgrave Artist's Shack", encounter: "Homing Instinct Painting" },
   ],
   [
     "LG/SB: Short Sword - Nomadic Merchant to E",

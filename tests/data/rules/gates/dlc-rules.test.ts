@@ -14,9 +14,12 @@ import {
   type Options,
 } from "../../../fixtures/rooms.js";
 
-const IZZY: Options = PRESETS["Izzy's preset"];
-const DEFAULT: Options = PRESETS.Default;
-const LONG: Options = PRESETS["[Long]"];
+// Izzy's preset has the DLC's items alone. These tests want the DLC itself on, after the base game,
+// and leave out enemy rando, whose boss gates sit on some of the same ways in.
+const IZZY: Options = { ...PRESETS["Izzy's preset"], add_dlc_items: 0, enemy_rando: 0 };
+const DEFAULT: Options = { ...PRESETS.Default, enemy_rando: 0 };
+// No 0.2.0 preset with the base game first has spiritspring stones, so Default gets them.
+const SPIRITSPRINGS: Options = { ...PRESETS.Default, spiritspring_stones: 1 };
 const DLC_ONLY: Options = PRESETS["[Short] DLC Only"];
 const MEDIUM: Options = PRESETS["[Medium]"];
 const TOGETHER: Options = { ...IZZY, seperate_imbued_key: 0 };
@@ -64,6 +67,24 @@ describe("the DLC's rules", () => {
     expect(regionGraph(MEDIUM).regions.has("Enir-Ilim")).toBe(false);
   });
 
+  test("with the DLC's items alone, as in Izzy's preset, the Four Belfries take three and none of the DLC's other rules apply, though its regions are there", () => {
+    const itemsAlone: Options = PRESETS["Izzy's preset"];
+    expect(dlcEntrances(itemsAlone).map(([region]) => region)).toEqual([
+      CHAPEL,
+      "The Four Belfries (Nokron)",
+      "The Four Belfries (Farum Azula)",
+    ]);
+    expect(regionGraph(itemsAlone).regions.has("Enir-Ilim")).toBe(true);
+  });
+
+  test("with the base game off, Rauh's limited ruins are the only way in its keys hold", () => {
+    const withBase: Options = { ...DLC_ONLY, add_base_items: 1 };
+    expect(dlcEntrances(withBase).map(([region]) => region)).toEqual(
+      expect.not.arrayContaining([CHAPEL])
+    );
+    expect(dlcEntrances(DLC_ONLY)[0]?.[0]).toBe("Rauh Ruins Limited");
+  });
+
   test("with the keys together, Rauh's limited ruins take four, or one with the DLC alone, or the way round", () => {
     const aroundRauh = area("Ancient Ruins of Rauh");
     expect(needsFor("Rauh Ruins Limited", TOGETHER)).toEqual(
@@ -83,7 +104,7 @@ describe("the DLC's rules", () => {
 
   test("with spiritspring stones, Scadu Altus also takes the Fort of Reprimand's stone or Rellana beaten", () => {
     const lock = "Ensis & Scadu Altus Lock";
-    expect(needsFor("Scadu Altus", LONG, lock)).toEqual(
+    expect(needsFor("Scadu Altus", SPIRITSPRINGS, lock)).toEqual(
       any(
         item("Fort of Reprimand Spiritspring Stone"),
         location("CE/CLC: Remembrance of the Twin Moon Knight - mainboss drop")

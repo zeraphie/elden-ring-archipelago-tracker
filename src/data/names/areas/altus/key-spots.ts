@@ -1,4 +1,4 @@
-/*! Key spots' names are built on the Elden Ring apworld 0.1.4's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Key spots' names are built on the Elden Ring apworld 0.2.0's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 import type { KeySpot } from "../../key-spots.js";
 import { placeName } from "../../place-names.js";
@@ -85,6 +85,13 @@ export const ALTUS_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
   [
     "TSC/SCIG: Briar Greatshield - boss drop",
     { place: "End of the Shaded Castle", encounter: "Elemer of the Briar" },
+  ],
+  [
+    'TSC/SCR: "Champion\'s Song" Painting - follow E wall, painting in wood structure down in pit',
+    {
+      place: "Wooden structure by the east outer wall, down from Shaded Castle Ramparts",
+      encounter: "Champion's Song Painting",
+    },
   ],
   [
     "AP/SHG: Black Knife - boss drop guarding SHG",

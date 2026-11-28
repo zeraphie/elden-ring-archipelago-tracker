@@ -10,7 +10,13 @@
 import { LOCATION_GROUPS } from "../data/checks/location-groups.js";
 import { readLocationName } from "../data/names/location-name.js";
 import { SIMULATED_ITEMS } from "../state/utils/simulate.js";
-import { ROOM_CHECKS, ROOM_GOAL, ROOM_LOCATIONS, ROOM_OPTIONS } from "./room-data.js";
+import {
+  ROOM_CHECKS,
+  ROOM_GOAL,
+  ROOM_LOCATIONS,
+  ROOM_OPTIONS,
+  type CheckRun,
+} from "./room-data.js";
 
 /** The name of the demo's own slot, which the tracker opens on. */
 export const DEMO_SLOT = "Tarnished";
@@ -37,18 +43,22 @@ export function demoItemNames(): ReadonlyMap<number, string> {
   );
 }
 
-/** Every check in the room's name, by id, as the Elden Ring data package gives them. */
-export function demoLocationNames(): ReadonlyMap<number, string> {
+/** Every check in the room's name, by id, as the Elden Ring data package gives them; the room's own checks unless handed others. */
+export function demoLocationNames(
+  checks: readonly CheckRun[] = ROOM_CHECKS
+): ReadonlyMap<number, string> {
   return new Map(
-    ROOM_CHECKS.flatMap(([first, count]) =>
+    checks.flatMap(([first, count]) =>
       Array.from({ length: count }, (_, i) => [first + i, locationName(first + i)] as const)
     )
   );
 }
 
-/** The demo's slot_data, in the shape the apworld writes it, as far as the tracker reads it. */
-export function demoSlotData(): Readonly<Record<string, unknown>> {
-  const names = [...demoLocationNames()];
+/** The demo's slot_data, in the shape the apworld writes it, as far as the tracker reads it; for the room's own checks unless handed others. */
+export function demoSlotData(
+  checks: readonly CheckRun[] = ROOM_CHECKS
+): Readonly<Record<string, unknown>> {
+  const names = [...demoLocationNames(checks)];
   return {
     options: {
       ...ROOM_OPTIONS,
@@ -59,7 +69,7 @@ export function demoSlotData(): Readonly<Record<string, unknown>> {
     goal: ROOM_GOAL,
     slot: DEMO_SLOT,
     locationIdsToKeys: Object.fromEntries(
-      ROOM_CHECKS.flatMap(([first, count, tile]) =>
+      checks.flatMap(([first, count, tile]) =>
         Array.from({ length: count }, (_, i) => [first + i, tile === "" ? "" : `${tile},`] as const)
       )
     ),

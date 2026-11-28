@@ -1,4 +1,4 @@
-/*! Boss names, defeat flags and arenas from the Elden Ring apworld 0.1.4's bosses.py, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Boss names, defeat flags and arenas from the Elden Ring apworld 0.2.0's bosses.py, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 // Written by tools/write-bosses.ts from the apworld's bosses.py: run `bun run bosses` again rather than editing it.
 
@@ -2329,3 +2329,6 @@ export const RYKARD_ID = 16000800;
 
 /** The game's id for the God-Devouring Serpent, before enemy rando moves it. */
 export const SERPENT_ID = 16000801;
+
+/** The game's id for the Invisible Assassin, the Black Knife Assassin of Sage's Cave, before enemy rando moves it. */
+export const ASSASSIN_ID = 31190800;

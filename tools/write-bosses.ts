@@ -29,17 +29,19 @@ export interface GoalBoss {
   readonly drops: readonly string[];
 }
 
-/** Every boss's arena from bosses.py, and the ids Rykard and the serpent have before enemy rando moves them. */
+/** Every boss's arena from bosses.py, and the ids Rykard, the serpent and the Invisible Assassin have before enemy rando moves them. */
 export interface BossArenas {
   readonly arenas: readonly { readonly id: number; readonly drops: readonly string[] }[];
   readonly rykard: number;
   readonly serpent: number;
+  readonly assassin: number;
 }
 
 const OUTPUT = "src/data/bosses/bosses.ts";
-// The names bosses.py finds Rykard and the serpent by.
+// The names bosses.py finds Rykard, the serpent and the Invisible Assassin by.
 const RYKARD = "Rykard, Lord of Blasphemy (VM)";
 const SERPENT = "God-Devouring Serpent (VM)";
+const ASSASSIN = "Black Knife Assassin (AP/SCV)";
 
 // The apworld's names where the game spells them otherwise: a typo, with the
 // region bracket it lacks, and ", The" where the game says ", the".
@@ -76,7 +78,7 @@ export function goalBossesFrom(calls: readonly SourceCall[]): GoalBoss[] {
   return bosses;
 }
 
-/** Every boss's arena from bosses.py's ERBossInfo calls, and the ids Rykard and the serpent start with. */
+/** Every boss's arena from bosses.py's ERBossInfo calls, and the ids Rykard, the serpent and the Invisible Assassin start with. */
 export function bossArenasFrom(calls: readonly SourceCall[]): BossArenas {
   const ids = new Map<string, number>();
   const arenas = calls.map(({ args }) => {
@@ -84,7 +86,8 @@ export function bossArenasFrom(calls: readonly SourceCall[]): BossArenas {
     ids.set(pythonString(quoted), Number(id));
     return { id: Number(id), drops: dropsOf(args) };
   });
-  return { arenas, rykard: ids.get(RYKARD) ?? Number.NaN, serpent: ids.get(SERPENT) ?? Number.NaN };
+  const idOf = (name: string): number => ids.get(name) ?? Number.NaN;
+  return { arenas, rykard: idOf(RYKARD), serpent: idOf(SERPENT), assassin: idOf(ASSASSIN) };
 }
 
 // A boss's locations=[...]: what its defeat drops, by Archipelago name.
@@ -96,14 +99,14 @@ function dropsOf(args: readonly string[]): string[] {
 /** The source of src/data/bosses/bosses.ts for these bosses and arenas. */
 export function bossesModule(
   bosses: readonly GoalBoss[],
-  { arenas, rykard, serpent }: BossArenas
+  { arenas, rykard, serpent, assassin }: BossArenas
 ): string {
   const rows = bosses.map(
     ({ flag, name, where, drops }) =>
       `  [${flag}, { name: ${JSON.stringify(name)}, where: ${where === undefined ? "undefined" : JSON.stringify(where)}, drops: ${JSON.stringify(drops)} }],`
   );
   const arenaRows = arenas.map(({ id, drops }) => `  [${id}, ${JSON.stringify(drops)}],`);
-  return `/*! Boss names, defeat flags and arenas from the Elden Ring apworld 0.1.4's bosses.py, ${APWORLD_LICENCE} */
+  return `/*! Boss names, defeat flags and arenas from the Elden Ring apworld 0.2.0's bosses.py, ${APWORLD_LICENCE} */
 
 // Written by tools/write-bosses.ts from the apworld's bosses.py: run \`bun run bosses\` again rather than editing it.
 
@@ -129,6 +132,9 @@ export const RYKARD_ID = ${rykard};
 
 /** The game's id for the God-Devouring Serpent, before enemy rando moves it. */
 export const SERPENT_ID = ${serpent};
+
+/** The game's id for the Invisible Assassin, the Black Knife Assassin of Sage's Cave, before enemy rando moves it. */
+export const ASSASSIN_ID = ${assassin};
 `;
 }
 

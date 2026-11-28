@@ -3,10 +3,10 @@
  * Ring data package checksum its rooms carry.
  */
 export const RULES_APWORLD = {
-  release: "0.1.4",
+  release: "0.2.0",
   // Nothing tells a client a world's version, so a release is known by this: taken from a seed
   // generated on it, and the same in every room on it, whatever its options.
-  checksum: "aa7fdd7568d86f91512f039e1b5e2a7228a61f7a",
+  checksum: "9436636d90b7160542603fa065d3068ad97b8edc",
 } as const;
 
 /** The supported release's page, with its notes and downloads. */

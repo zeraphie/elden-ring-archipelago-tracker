@@ -15,8 +15,8 @@ const ADDED_ONE_BY_ONE: ReadonlySet<string> = new Set([
 ]);
 
 describe("KEY_SPOTS", () => {
-  test("holds the 834 key spots", () => {
-    expect(KEY_SPOTS.size).toBe(834);
+  test("holds the 860 key spots", () => {
+    expect(KEY_SPOTS.size).toBe(860);
   });
 
   test("every spot a host's groups can make a key check has a full name", () => {
@@ -53,10 +53,6 @@ describe("keySpot", () => {
     expect(keySpot("LG/(SE): Aspects of the Crucible: Tail - boss drop Evergaol")).toBe(
       KEY_SPOTS.get("LG/(SE): Aspects of the Crucible: Tail - boss drop Evergaol")
     );
-  });
-
-  test("a name the apworld ends with a space is found with it", () => {
-    expect(keySpot("LL/RVV: Golden Seed - seedtree to SW ")).toBeDefined();
   });
 
   test("the generator's extra copy of a key spot gives the spot's name", () => {

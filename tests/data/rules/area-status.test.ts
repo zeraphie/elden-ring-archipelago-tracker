@@ -12,6 +12,7 @@ import {
 import { PRESETS } from "../../fixtures/presets.js";
 import {
   all,
+  any,
   arenaDropping,
   count,
   everyItem,
@@ -76,8 +77,10 @@ describe("areaStatuses, end to end", () => {
   });
 
   test("a region counts its checked key checks, an extra copy in its spot's region", () => {
-    const keys = keyCheckNames("Izzy's preset");
-    const copy = keys.find((name) => withoutExtra(name).extra !== undefined) ?? "";
+    // None of the 0.2.0 seeds has the generator's copies, so the room gets one of its first spot.
+    const spots = keyCheckNames("Izzy's preset");
+    const copy = `${spots[0] ?? ""}, extra item 1`;
+    const keys = [...spots, copy];
     const room = roomReach(IZZY, ...everyItem(IZZY));
     const region = room.rules.regionOf(withoutExtra(copy).base) ?? "";
     const before = areaStatuses(room, keys, new Set()).get(region);
@@ -101,6 +104,8 @@ describe("areaStatuses, end to end", () => {
 
 describe("what stands in the way", () => {
   test("Leyndell names everything on its way in, the Dectus halves as well as its great runes", () => {
+    // Enemy rando's boss gate on Altus asks for its dragon or both Dectus halves.
+    const dectus = all(item("Dectus Medallion (Left)"), item("Dectus Medallion (Right)"));
     expect(regionNeeds("Leyndell, Royal Capital", roomReach(IZZY))).toEqual(
       all(
         item("Liurnia Lock"),
@@ -108,6 +113,7 @@ describe("what stands in the way", () => {
         item("Dectus Medallion (Left)"),
         item("Dectus Medallion (Right)"),
         item("Academy Glintstone Key"),
+        any(location("RSP/RSPO: Dragon Heart - boss drop"), dectus),
         count("Great Runes", 0, 2)
       )
     );
@@ -118,8 +124,9 @@ describe("what stands in the way", () => {
 
   test("a goal boss stands as its arena does, and nothing stands in the way once it can be fought", () => {
     const drops = BOSSES.get(MORGOTT)?.drops ?? [];
+    // Under enemy rando, the throne waits for the boss on the capital's rampart too.
     expect(bossNeeds(drops, roomReach(IZZY, ...TO_ALTUS, "Godrick's Great Rune"))).toEqual(
-      count("Great Runes", 1, 2)
+      all(count("Great Runes", 1, 2), location("LRC/WCR: Talisman Pouch - mainboss drop"))
     );
     const twoRunes = roomReach(IZZY, ...TO_ALTUS, "Godrick's Great Rune", "Rykard's Great Rune");
     expect(bossNeeds(drops, twoRunes)).toBeUndefined();

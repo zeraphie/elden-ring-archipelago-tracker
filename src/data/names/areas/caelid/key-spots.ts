@@ -1,4 +1,4 @@
-/*! Key spots' names are built on the Elden Ring apworld 0.1.4's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
+/*! Key spots' names are built on the Elden Ring apworld 0.2.0's location names, Copyright (c) 2026 Bedrock, under its Modified MIT License, in src/data/apworld-licence.txt. */
 
 import type { KeySpot } from "../../key-spots.js";
 import { placeName } from "../../place-names.js";
@@ -10,6 +10,10 @@ export const CAELID_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "South of Southern Aeonia Swamp Bank", encounter: "Golden Seed tree" },
   ],
   ["CL/(CP): Sacred Tear - by statue", { place: "Church of the Plague", encounter: "Sacred Tear" }],
+  [
+    'CL/(STS): "Redmane" Painting - upstairs from SUS grace to right',
+    { place: "Up the stairs from Sellia Under-Stair, on the right", encounter: "Redmane Painting" },
+  ],
   [
     "CL/(STS): Golden Seed - seedtree by SB grace",
     { place: "Sellia, by Sellia Backstreets", encounter: "Golden Seed tree" },
@@ -282,7 +286,7 @@ export const CAELID_KEY_SPOTS: ReadonlyMap<string, KeySpot> = new Map([
     { place: "Sellia Crystal Tunnel", encounter: "Fallingstar Beast" },
   ],
   [
-    "CL/DW: Map: Dragonbarrow - map pillar to E",
+    "DB/DW: Map: Dragonbarrow - map pillar to E",
     { place: "East of Dragonbarrow West", encounter: "Map fragment" },
   ],
   [
